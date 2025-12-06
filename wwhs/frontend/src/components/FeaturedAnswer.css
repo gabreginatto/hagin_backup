@@ -1,0 +1,234 @@
+.featured-answer {
+  width: 100%;
+  max-width: 720px;
+  margin: 2rem auto;
+  animation: slideUp 0.5s ease-out;
+}
+
+.answer-frame {
+  position: relative;
+  background: var(--cream);
+  border: 3px solid var(--leather);
+  border-radius: 4px;
+  padding: 2rem;
+  box-shadow:
+    0 8px 32px var(--shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.frame-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--gold);
+}
+
+.frame-corner.top-left {
+  top: -3px;
+  left: -3px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.frame-corner.top-right {
+  top: -3px;
+  right: -3px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.frame-corner.bottom-left {
+  bottom: -3px;
+  left: -3px;
+  border-right: none;
+  border-top: none;
+}
+
+.frame-corner.bottom-right {
+  bottom: -3px;
+  right: -3px;
+  border-left: none;
+  border-top: none;
+}
+
+.answer-content {
+  position: relative;
+}
+
+.answer-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: var(--leather);
+  color: var(--amber-glow);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  margin-bottom: 1rem;
+}
+
+.answer-text {
+  font-family: var(--font-body);
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--ink);
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: none;
+}
+
+.answer-source {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-light);
+}
+
+.source-series {
+  font-weight: 500;
+  color: var(--leather);
+}
+
+.source-time {
+  font-style: italic;
+}
+
+/* Audio Player */
+.audio-player {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--parchment-dark);
+}
+
+.play-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--leather);
+  border: 2px solid var(--gold-dim);
+  border-radius: 50%;
+  color: var(--amber-glow);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.play-button:hover {
+  background: var(--leather-light);
+  border-color: var(--gold);
+  transform: scale(1.05);
+}
+
+.play-button.playing {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.play-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.play-loading {
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top-color: var(--amber-glow);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.player-track {
+  flex: 1;
+  position: relative;
+  height: 8px;
+  background: var(--parchment-dark);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.player-slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.player-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+  border-radius: 4px;
+  pointer-events: none;
+  transition: width 0.1s linear;
+}
+
+.player-time {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  white-space: nowrap;
+  min-width: 80px;
+  text-align: right;
+}
+
+/* Waveform Decoration */
+.waveform-decoration {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4px;
+  height: 24px;
+  margin-top: 1rem;
+  opacity: 0.4;
+}
+
+.wave-bar {
+  width: 3px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 2px;
+  animation: waveform 1.2s ease-in-out infinite;
+}
+
+@media (max-width: 600px) {
+  .answer-frame {
+    padding: 1.5rem;
+  }
+
+  .answer-text {
+    font-size: 1.15rem;
+  }
+
+  .audio-player {
+    flex-wrap: wrap;
+  }
+
+  .player-track {
+    order: 3;
+    width: 100%;
+    flex: none;
+    margin-top: 0.5rem;
+  }
+
+  .player-time {
+    order: 2;
+  }
+}

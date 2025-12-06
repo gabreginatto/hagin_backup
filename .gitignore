@@ -1,0 +1,52 @@
+# Audio files (stored in GCS, too large for git)
+audio/
+
+# Backup scripts (not needed in repo)
+backup_scripts/
+
+# Batch scripts (local only)
+batch/
+
+# Credentials and tokens (NEVER commit)
+credentials.json
+token.json
+client_secret*.webloc
+*.webloc
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Environment files
+.env
+.env.local
+*.local
+
+# Vector data (stored in GCS)
+vectors/
+*.npz
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Node (handled by subdirectory gitignores)
+node_modules/
+
+# Transcripts (stored in GCS)
+transcripts/

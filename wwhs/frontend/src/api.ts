@@ -1,0 +1,44 @@
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8080'
+
+export interface SearchResult {
+  text: string
+  file: string
+  start_time: string
+  start_seconds: number
+  series: string
+  score: number
+  audio_url?: string
+}
+
+export interface SearchResponse {
+  top_result: SearchResult
+  similar_results: SearchResult[]
+}
+
+export async function searchApi(query: string): Promise<SearchResponse> {
+  const response = await fetch(`${API_BASE}/api/search`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ query }),
+  })
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ detail: 'Search failed' }))
+    throw new Error(error.detail || 'Search failed')
+  }
+
+  return response.json()
+}
+
+export async function getAudioUrl(filename: string): Promise<string> {
+  const response = await fetch(`${API_BASE}/api/audio/${encodeURIComponent(filename)}`)
+
+  if (!response.ok) {
+    throw new Error('Failed to get audio URL')
+  }
+
+  const data = await response.json()
+  return data.url
+}
