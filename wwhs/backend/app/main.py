@@ -83,7 +83,6 @@ async def search(request: SearchRequest):
 
     try:
         # 1. Embed the query using Gemini
-        # We use the same model as ingestion: text-embedding-004
         result = genai.embed_content(
             model="models/text-embedding-004",
             content=request.query,
@@ -98,8 +97,38 @@ async def search(request: SearchRequest):
         top_result = results[0] if results else None
         similar_results = results[1:] if len(results) > 1 else []
 
+        # 3. Synthesize answer using Gemini 2.0 Flash Lite
+        answer = None
+        if results:
+            try:
+                model = genai.GenerativeModel('gemini-2.5-flash-lite')
+
+                # Build context from top results
+                context_parts = []
+                for i, r in enumerate(results[:3], 1):
+                    source = r.get('file', '').replace('.mp3', '')
+                    context_parts.append(f"[Source {i}: {source}]\n{r['text']}")
+                context = "\n\n".join(context_parts)
+
+                prompt = f"""You are answering questions based on Kenneth Hagin's teachings.
+Use ONLY the provided teaching excerpts to answer. Be concise and direct.
+If the excerpts don't contain relevant information, say so.
+
+Question: {request.query}
+
+Teaching excerpts:
+{context}
+
+Answer (2-4 sentences, cite which source if quoting):"""
+
+                response = model.generate_content(prompt)
+                answer = response.text
+            except Exception as e:
+                print(f"LLM synthesis error: {e}")
+                # Continue without answer if LLM fails
+
         return {
-            "answer": None,  # Could add LLM synthesis here later
+            "answer": answer,
             "top_result": top_result,
             "similar_results": similar_results
         }

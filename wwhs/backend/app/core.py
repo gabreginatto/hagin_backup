@@ -6,7 +6,7 @@ from functools import lru_cache
 
 # --- CONFIG ---
 BASE_DIR = Path(__file__).parent.parent
-DATA_PATH = BASE_DIR / "data" / "embeddings.npz"
+DATA_PATH = BASE_DIR / "data" / "embeddings_windowed.npz"  # 90s windows with 50% overlap
 
 # Configure Gemini
 GENAI_API_KEY = os.getenv("GEMINI_API_KEY")
