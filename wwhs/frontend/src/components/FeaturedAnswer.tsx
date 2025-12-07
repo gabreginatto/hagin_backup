@@ -1,16 +1,18 @@
 import { useState, useRef, useEffect } from 'react'
-import type { SearchResult } from '../api'
+import { type SearchResult, getAudioUrl } from '../api'
 import './FeaturedAnswer.css'
 
 interface FeaturedAnswerProps {
   result: SearchResult
+  answer: string | null
 }
 
-export default function FeaturedAnswer({ result }: FeaturedAnswerProps) {
+export default function FeaturedAnswer({ result, answer }: FeaturedAnswerProps) {
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const [isLoading, setIsLoading] = useState(false)
+  const [audioUrl, setAudioUrl] = useState<string | undefined>(result.audio_url)
   const audioRef = useRef<HTMLAudioElement>(null)
 
   useEffect(() => {
@@ -19,17 +21,45 @@ export default function FeaturedAnswer({ result }: FeaturedAnswerProps) {
     setCurrentTime(0)
     setDuration(0)
     setIsLoading(false)
+    setAudioUrl(result.audio_url)
   }, [result])
 
-  const handlePlayPause = () => {
-    if (!audioRef.current || !result.audio_url) return
+  const handlePlayPause = async () => {
+    if (!audioRef.current) return
 
     if (isPlaying) {
       audioRef.current.pause()
     } else {
       setIsLoading(true)
-      audioRef.current.currentTime = result.start_seconds
-      audioRef.current.play().catch(() => setIsLoading(false))
+      try {
+        if (!audioUrl && result.file) {
+          const url = await getAudioUrl(result.file)
+          setAudioUrl(url)
+
+          if (audioRef.current) {
+            audioRef.current.src = url
+            // Wait for the audio to be ready before seeking
+            await new Promise((resolve) => {
+              const onCanPlay = () => {
+                audioRef.current?.removeEventListener('canplay', onCanPlay)
+                resolve(true)
+              }
+              audioRef.current?.addEventListener('canplay', onCanPlay)
+            })
+          }
+        }
+
+        if (audioRef.current) {
+          // Check if we need to seek (initial play)
+          if (audioRef.current.currentTime === 0 && result.start_seconds) {
+            audioRef.current.currentTime = result.start_seconds
+          }
+          await audioRef.current.play()
+        }
+      } catch (error) {
+        console.error("Playback failed", error)
+        setIsLoading(false)
+      }
     }
   }
 
@@ -55,6 +85,7 @@ export default function FeaturedAnswer({ result }: FeaturedAnswerProps) {
   }
 
   const formatTime = (seconds: number): string => {
+    if (!seconds && seconds !== 0) return "0:00"
     const mins = Math.floor(seconds / 60)
     const secs = Math.floor(seconds % 60)
     return `${mins}:${secs.toString().padStart(2, '0')}`
@@ -65,83 +96,81 @@ export default function FeaturedAnswer({ result }: FeaturedAnswerProps) {
   return (
     <article className="featured-answer">
       <div className="answer-frame">
-        <div className="frame-corner top-left" />
-        <div className="frame-corner top-right" />
-        <div className="frame-corner bottom-left" />
-        <div className="frame-corner bottom-right" />
+        <div className="answer-badge">Featured Answer</div>
 
-        <div className="answer-content">
-          <div className="answer-badge">Featured Answer</div>
+        <blockquote className="answer-text">
+          {answer || `"${result.text}"`}
+        </blockquote>
 
-          <blockquote className="answer-text">
-            "{result.text}"
-          </blockquote>
-
-          <div className="answer-source">
-            <span className="source-series">{seriesName}</span>
-            <span className="source-time">at {result.start_time}</span>
-          </div>
-
-          {result.audio_url && (
-            <div className="audio-player">
-              <audio
-                ref={audioRef}
-                src={result.audio_url}
-                onPlay={() => { setIsPlaying(true); setIsLoading(false); }}
-                onPause={() => setIsPlaying(false)}
-                onTimeUpdate={handleTimeUpdate}
-                onLoadedMetadata={handleLoadedMetadata}
-                onEnded={() => setIsPlaying(false)}
-                preload="metadata"
-              />
-
-              <button
-                className={`play-button ${isPlaying ? 'playing' : ''} ${isLoading ? 'loading' : ''}`}
-                onClick={handlePlayPause}
-                aria-label={isPlaying ? 'Pause' : 'Play'}
-              >
-                {isLoading ? (
-                  <span className="play-loading" />
-                ) : isPlaying ? (
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <rect x="6" y="4" width="4" height="16" />
-                    <rect x="14" y="4" width="4" height="16" />
-                  </svg>
-                ) : (
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <polygon points="5,3 19,12 5,21" />
-                  </svg>
-                )}
-              </button>
-
-              <div className="player-track">
-                <input
-                  type="range"
-                  className="player-slider"
-                  min="0"
-                  max={duration || 100}
-                  value={currentTime}
-                  onChange={handleSeek}
-                  disabled={!duration}
-                />
-                <div
-                  className="player-progress"
-                  style={{ width: `${duration ? (currentTime / duration) * 100 : 0}%` }}
-                />
-              </div>
-
-              <div className="player-time">
-                {formatTime(currentTime)} / {formatTime(duration)}
-              </div>
-            </div>
-          )}
+        <div className="answer-source">
+          <span className="source-series">{seriesName}</span>
+          <span className="source-time">at {result.start_time}</span>
         </div>
-      </div>
 
-      <div className="waveform-decoration">
-        {[...Array(12)].map((_, i) => (
-          <span key={i} className="wave-bar" style={{ animationDelay: `${i * 0.1}s` }} />
-        ))}
+        <div className="audio-player">
+          <audio
+            ref={audioRef}
+            src={audioUrl}
+            onPlay={() => { setIsPlaying(true); setIsLoading(false); }}
+            onPause={() => setIsPlaying(false)}
+            onTimeUpdate={handleTimeUpdate}
+            onLoadedMetadata={handleLoadedMetadata}
+            onEnded={() => setIsPlaying(false)}
+            preload="metadata"
+          />
+
+          <button
+            className={`play-button ${isPlaying ? 'playing' : ''}`}
+            onClick={handlePlayPause}
+            disabled={isLoading && !isPlaying} // Only disable if loading and not playing (initial load)
+            aria-label={isPlaying ? 'Pause' : 'Play'}
+          >
+            {isLoading ? (
+              <div className="button-loading" style={{ width: 24, height: 24, borderTopColor: 'var(--accent)' }} />
+            ) : isPlaying ? (
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            )}
+          </button>
+
+          <div className="player-content">
+            {/* Visualizer when playing */}
+            <div className={`visualizer ${isPlaying ? 'active' : ''}`}>
+              <div className="bar"></div>
+              <div className="bar"></div>
+              <div className="bar"></div>
+              <div className="bar"></div>
+              <div className="bar"></div>
+              <div className="bar"></div>
+              <div className="bar"></div>
+              <div className="bar"></div>
+            </div>
+
+            <div className="player-track">
+              <input
+                type="range"
+                min={0}
+                max={duration || 100}
+                value={currentTime}
+                onChange={handleSeek}
+                className="player-slider"
+              />
+              <div
+                className="player-progress"
+                style={{ width: `${(currentTime / (duration || 1)) * 100}%` }}
+              />
+            </div>
+            <div className="player-time">
+              {formatTime(currentTime)} / {formatTime(duration)}
+            </div>
+          </div>
+        </div>
       </div>
     </article>
   )

@@ -1,134 +1,102 @@
-@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  /* Vintage Library Palette */
-  --parchment: #F5F0E6;
-  --parchment-dark: #EDE4D3;
-  --leather: #4A3728;
-  --leather-light: #6B5344;
-  --amber: #D4A574;
-  --amber-glow: #E8C49A;
-  --ink: #2C2418;
-  --ink-light: #5C4D3D;
-  --gold: #C9A962;
-  --gold-dim: #8B7745;
-  --cream: #FDF8F0;
-  --shadow: rgba(44, 36, 24, 0.15);
-  --radio-red: #B54D42;
+  --bg: #000000;
+  --surface-primary: #121212;
+  --surface-secondary: #1E1E1E;
+  --surface-tertiary: #2C2C2C;
 
-  /* Typography */
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'Crimson Pro', Georgia, serif;
+  --text-white: #FFFFFF;
+  --text-gray: #8E8E93;
+  /* iOS Gray */
+  --text-dark-gray: #48484A;
+
+  --accent: #0A84FF;
+  /* iOS Blue */
+  --accent-gradient: linear-gradient(180deg, #3B82F6, #6366F1);
+  --success: #30D158;
+  --danger: #FF453A;
+
+  --radius-app: 32px;
+  --radius-card: 20px;
+  --radius-pill: 9999px;
+
+  --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+
+  --safe-area-top: env(safe-area-inset-top, 20px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 20px);
 }
 
 * {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  /* Feels more native */
+}
+
+/* Allow text selection only on paragraphs/answers for utility */
+p,
+.answer-text,
+.card-text {
+  user-select: text;
+}
+
+html,
+body {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  font-size: 18px;
-}
-
-body {
-  font-family: var(--font-body);
-  background: var(--leather);
-  color: var(--ink);
-  min-height: 100vh;
-  line-height: 1.6;
+  height: 100dvh;
+  /* Dynamic viewport height */
+  width: 100vw;
+  background: #000;
+  color: var(--text-white);
+  font-family: var(--font-stack);
+  overflow: hidden;
+  /* Prevent body scroll, we handle it in #root */
   -webkit-font-smoothing: antialiased;
 }
 
-/* Paper texture overlay */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background:
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  opacity: 0.03;
-  pointer-events: none;
-  z-index: 1000;
-}
-
 #root {
-  min-height: 100vh;
+  height: 100%;
+  width: 100%;
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+  background: #000;
+  /* Outer void */
 }
 
-/* Scrollbar styling */
+/* Custom Scrollbar (Hidden mostly for app feel) */
 ::-webkit-scrollbar {
-  width: 8px;
+  display: none;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--leather);
+/* --- ANIMATIONS (Restored for Equalizer) --- */
+
+@keyframes equalizer {
+  0% {
+    height: 4px;
+  }
+
+  50% {
+    height: 100%;
+  }
+
+  /* or 24px */
+  100% {
+    height: 4px;
+  }
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--gold-dim);
-  border-radius: 4px;
-}
+@keyframes equalizerHigh {
+  0% {
+    height: 8px;
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--gold);
-}
+  50% {
+    height: 100%;
+  }
 
-/* Selection */
-::selection {
-  background: var(--amber);
-  color: var(--ink);
-}
-
-/* Focus styles */
-:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
-
-/* Animations */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
-}
-
-@keyframes waveform {
-  0%, 100% { transform: scaleY(0.3); }
-  50% { transform: scaleY(1); }
-}
-
-@keyframes glow {
-  0%, 100% { box-shadow: 0 0 5px var(--amber), 0 0 10px var(--amber-glow); }
-  50% { box-shadow: 0 0 15px var(--amber), 0 0 25px var(--amber-glow); }
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes radioOn {
-  0% { filter: brightness(0.3); }
-  50% { filter: brightness(1.2); }
-  100% { filter: brightness(1); }
-}
-
-/* Utility classes */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  100% {
+    height: 8px;
+  }
 }

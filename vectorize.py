@@ -6,11 +6,12 @@ Outputs to .npz format for fast loading in the webapp.
 """
 
 import json
+import logging
+import sys
 import numpy as np
 from pathlib import Path
 from datetime import datetime
 from typing import Optional
-from tqdm import tqdm
 from google.cloud import storage
 import vertexai
 from vertexai.language_models import TextEmbeddingModel
@@ -23,6 +24,22 @@ from config import (
     GCS_VECTORS_PREFIX,
     TRANSCRIPTS_DIR,
 )
+
+# Setup logging - writes to both file and console
+LOG_FILE = Path(__file__).parent / "vectorize.log"
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s | %(levelname)s | %(message)s',
+    datefmt='%Y-%m-%d %H:%M:%S',
+    handlers=[
+        logging.FileHandler(LOG_FILE, mode='w'),  # Overwrite each run
+        logging.StreamHandler(sys.stdout)
+    ]
+)
+logger = logging.getLogger(__name__)
+
+# Force unbuffered output
+sys.stdout.reconfigure(line_buffering=True)
 
 # Initialize Vertex AI
 vertexai.init(project=GCP_PROJECT_ID, location=GCP_LOCATION)
@@ -92,17 +109,23 @@ def load_transcripts_from_local() -> list[dict]:
 
 def load_transcripts_from_gcs() -> list[dict]:
     """Load transcripts directly from GCS bucket."""
+    logger.info("Connecting to GCS...")
     client = storage.Client(project=GCP_PROJECT_ID)
     bucket = client.bucket(GCS_BUCKET_NAME)
 
     documents = []
+    logger.info(f"Listing blobs from gs://{GCS_BUCKET_NAME}/{GCS_TRANSCRIPTS_PREFIX}...")
     blobs = list(bucket.list_blobs(prefix=GCS_TRANSCRIPTS_PREFIX))
     json_blobs = [b for b in blobs if b.name.endswith(".json")]
 
-    print(f"Found {len(json_blobs)} transcript files in GCS")
+    total_files = len(json_blobs)
+    logger.info(f"Found {total_files} transcript files in GCS")
 
-    for blob in tqdm(json_blobs, desc="Loading transcripts from GCS"):
+    for idx, blob in enumerate(json_blobs, 1):
         try:
+            short_name = blob.name.split("/")[-1]
+            logger.info(f"[{idx}/{total_files}] Loading: {short_name}")
+
             content = blob.download_as_string()
             data = json.loads(content)
 
@@ -112,6 +135,7 @@ def load_transcripts_from_gcs() -> list[dict]:
             path_parts = blob.name.replace(GCS_TRANSCRIPTS_PREFIX, "").split("/")
             series = path_parts[0] if len(path_parts) > 1 else "Unknown Series"
 
+            segments_count = 0
             for i, segment in enumerate(data.get("segments", [])):
                 text = segment.get("text", "").strip()
                 if not text or len(text) < 20:
@@ -127,10 +151,15 @@ def load_transcripts_from_gcs() -> list[dict]:
                     "segment_index": i,
                 }
                 documents.append(doc)
+                segments_count += 1
+
+            logger.info(f"[{idx}/{total_files}] Loaded {segments_count} segments from {short_name}")
+
         except Exception as e:
-            print(f"Error loading {blob.name}: {e}")
+            logger.error(f"[{idx}/{total_files}] ERROR loading {blob.name}: {e}")
             continue
 
+    logger.info(f"Finished loading. Total documents: {len(documents)}")
     return documents
 
 
@@ -169,51 +198,63 @@ def vectorize_transcripts(
         batch_size: Number of texts to embed per API call (max 250 for Vertex AI)
         upload_to_gcs: Whether to upload results to GCS after processing
     """
-    print("=" * 60)
-    print("Kenneth Hagin Transcripts - Vertex AI Vectorizer")
-    print("=" * 60)
-    print(f"Project: {GCP_PROJECT_ID}")
-    print(f"Location: {GCP_LOCATION}")
-    print(f"Source: {source}")
-    print("=" * 60)
+    logger.info("=" * 60)
+    logger.info("Kenneth Hagin Transcripts - Vertex AI Vectorizer")
+    logger.info("=" * 60)
+    logger.info(f"Project: {GCP_PROJECT_ID}")
+    logger.info(f"Location: {GCP_LOCATION}")
+    logger.info(f"Source: {source}")
+    logger.info(f"Log file: {LOG_FILE}")
+    logger.info("=" * 60)
 
     # Load existing vectors for incremental processing
+    logger.info("Loading existing vectors (if any)...")
     existing_embeddings, existing_metadata, processed_ids = load_existing_vectors()
 
     # Load documents from source
-    print(f"\nLoading transcripts from {source}...")
+    logger.info(f"Loading transcripts from {source}...")
     if source == "gcs":
         all_documents = load_transcripts_from_gcs()
     else:
         all_documents = load_transcripts_from_local()
 
-    print(f"Found {len(all_documents)} total segments")
+    logger.info(f"Found {len(all_documents)} total segments")
 
     # Filter to only new documents
     new_documents = [doc for doc in all_documents if doc["id"] not in processed_ids]
-    print(f"New segments to vectorize: {len(new_documents)}")
+    logger.info(f"New segments to vectorize: {len(new_documents)}")
+    logger.info(f"Already processed segments: {len(processed_ids)}")
 
     if not new_documents:
-        print("No new documents to process!")
+        logger.info("No new documents to process!")
         if upload_to_gcs and LOCAL_NPZ_FILE.exists():
             upload_vectors_to_gcs()
         return
 
     # Initialize Vertex AI embedding model
-    print("\nInitializing Vertex AI text-embedding-004 model...")
+    logger.info("Initializing Vertex AI text-embedding-004 model...")
     model = TextEmbeddingModel.from_pretrained("text-embedding-004")
+    logger.info("Model loaded successfully")
 
     # Process in batches
-    print(f"\nCreating embeddings (batch size: {batch_size})...")
+    logger.info(f"Creating embeddings (batch size: {batch_size})...")
     new_embeddings = []
     new_metadata = []
 
     # Vertex AI has a limit of 250 texts per batch
     batch_size = min(batch_size, 250)
+    total_batches = (len(new_documents) + batch_size - 1) // batch_size
 
-    for i in tqdm(range(0, len(new_documents), batch_size), desc="Embedding"):
+    for batch_num, i in enumerate(range(0, len(new_documents), batch_size), 1):
         batch = new_documents[i:i + batch_size]
         texts = [doc["text"] for doc in batch]
+
+        # Log batch info
+        first_doc = batch[0]
+        last_doc = batch[-1]
+        logger.info(f"[Batch {batch_num}/{total_batches}] Embedding {len(batch)} segments...")
+        logger.info(f"  First: {first_doc['file_name']} segment {first_doc['segment_index']}")
+        logger.info(f"  Last: {last_doc['file_name']} segment {last_doc['segment_index']}")
 
         try:
             embeddings = create_embeddings_batch(texts, model)
@@ -225,13 +266,17 @@ def vectorize_transcripts(
                 new_metadata.append(meta)
                 processed_ids.add(doc["id"])
 
+            logger.info(f"[Batch {batch_num}/{total_batches}] Done. Total embedded so far: {len(new_embeddings)}")
+
         except Exception as e:
-            print(f"\nError processing batch {i}: {e}")
+            logger.error(f"[Batch {batch_num}/{total_batches}] ERROR: {e}")
             # Save progress on error
+            logger.info("Saving progress after error...")
             save_processed_ids(processed_ids)
             continue
 
     # Combine with existing vectors
+    logger.info("Combining with existing vectors...")
     if len(existing_embeddings) > 0:
         all_embeddings = np.vstack([existing_embeddings, np.array(new_embeddings, dtype=np.float32)])
         all_metadata = existing_metadata + new_metadata
@@ -240,31 +285,35 @@ def vectorize_transcripts(
         all_metadata = new_metadata
 
     # Save to .npz format
-    print(f"\nSaving {len(all_metadata)} vectors to {LOCAL_NPZ_FILE}...")
+    logger.info(f"Saving {len(all_metadata)} vectors to {LOCAL_NPZ_FILE}...")
     np.savez_compressed(
         LOCAL_NPZ_FILE,
         embeddings=all_embeddings
     )
+    logger.info("Vectors saved")
 
     # Save metadata separately (JSON for readability)
+    logger.info(f"Saving metadata to {LOCAL_METADATA_FILE}...")
     with open(LOCAL_METADATA_FILE, "w", encoding="utf-8") as f:
         json.dump(all_metadata, f, ensure_ascii=False)
+    logger.info("Metadata saved")
 
     # Save processed IDs for incremental updates
     save_processed_ids(processed_ids)
+    logger.info(f"Processed IDs saved ({len(processed_ids)} total)")
 
     # Calculate file sizes
     npz_size = LOCAL_NPZ_FILE.stat().st_size / (1024 * 1024)
     meta_size = LOCAL_METADATA_FILE.stat().st_size / (1024 * 1024)
 
-    print(f"\n{'=' * 60}")
-    print(f"VECTORIZATION COMPLETE")
-    print(f"{'=' * 60}")
-    print(f"Total segments: {len(all_metadata)}")
-    print(f"New segments added: {len(new_metadata)}")
-    print(f"Embedding dimensions: {all_embeddings.shape[1]}")
-    print(f"embeddings.npz size: {npz_size:.2f} MB")
-    print(f"metadata.json size: {meta_size:.2f} MB")
+    logger.info("=" * 60)
+    logger.info("VECTORIZATION COMPLETE")
+    logger.info("=" * 60)
+    logger.info(f"Total segments: {len(all_metadata)}")
+    logger.info(f"New segments added: {len(new_metadata)}")
+    logger.info(f"Embedding dimensions: {all_embeddings.shape[1]}")
+    logger.info(f"embeddings.npz size: {npz_size:.2f} MB")
+    logger.info(f"metadata.json size: {meta_size:.2f} MB")
 
     if upload_to_gcs:
         upload_vectors_to_gcs()
@@ -274,24 +323,26 @@ def vectorize_transcripts(
 
 def upload_vectors_to_gcs():
     """Upload vectors and metadata to GCS."""
-    print(f"\nUploading vectors to gs://{GCS_BUCKET_NAME}/{GCS_VECTORS_PREFIX}...")
+    logger.info(f"Uploading vectors to gs://{GCS_BUCKET_NAME}/{GCS_VECTORS_PREFIX}...")
 
     client = storage.Client(project=GCP_PROJECT_ID)
     bucket = client.bucket(GCS_BUCKET_NAME)
 
     # Upload .npz file
+    logger.info("Uploading embeddings.npz...")
     npz_blob = bucket.blob(f"{GCS_VECTORS_PREFIX}embeddings.npz")
     npz_blob.upload_from_filename(str(LOCAL_NPZ_FILE))
-    print(f"  Uploaded: embeddings.npz")
+    logger.info("Uploaded: embeddings.npz")
 
     # Upload metadata
+    logger.info("Uploading metadata.json...")
     meta_blob = bucket.blob(f"{GCS_VECTORS_PREFIX}metadata.json")
     meta_blob.upload_from_filename(str(LOCAL_METADATA_FILE))
-    print(f"  Uploaded: metadata.json")
+    logger.info("Uploaded: metadata.json")
 
-    print(f"\nVectors available at:")
-    print(f"  gs://{GCS_BUCKET_NAME}/{GCS_VECTORS_PREFIX}embeddings.npz")
-    print(f"  gs://{GCS_BUCKET_NAME}/{GCS_VECTORS_PREFIX}metadata.json")
+    logger.info(f"Vectors available at:")
+    logger.info(f"  gs://{GCS_BUCKET_NAME}/{GCS_VECTORS_PREFIX}embeddings.npz")
+    logger.info(f"  gs://{GCS_BUCKET_NAME}/{GCS_VECTORS_PREFIX}metadata.json")
 
 
 def download_vectors_from_gcs():

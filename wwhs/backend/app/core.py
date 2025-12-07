@@ -1,132 +1,97 @@
-"""
-Core configuration and vector loading logic.
-Supports loading from local files or GCS.
-"""
 import os
-import json
-import tempfile
-from pathlib import Path
-from io import BytesIO
 import numpy as np
-from dotenv import load_dotenv
-from google.cloud import storage
+import google.generativeai as genai
+from pathlib import Path
+from functools import lru_cache
 
-load_dotenv()
+# --- CONFIG ---
+BASE_DIR = Path(__file__).parent.parent
+DATA_PATH = BASE_DIR / "data" / "embeddings.npz"
 
-# Configuration
-GCS_BUCKET_NAME = os.getenv("GCS_BUCKET_NAME", "hagin-audio-archive")
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-DATA_DIR = Path(__file__).parent.parent / "data"
+# Configure Gemini
+GENAI_API_KEY = os.getenv("GEMINI_API_KEY")
+if GENAI_API_KEY:
+    genai.configure(api_key=GENAI_API_KEY)
 
-# GCS paths for vectors
-GCS_VECTORS_PREFIX = "vectors/"
-GCS_EMBEDDINGS_FILE = f"{GCS_VECTORS_PREFIX}embeddings.npz"
-GCS_METADATA_FILE = f"{GCS_VECTORS_PREFIX}metadata.json"
+class VectorStore:
+    def __init__(self):
+        self.embeddings = None
+        self.ids = None
+        self.texts = None
+        self.filenames = None
+        self.timestamps = None
+        self.series = None
+        self.loaded = False
 
-# Local fallback paths
-LOCAL_EMBEDDINGS_FILE = DATA_DIR / "embeddings.npz"
+    def load(self):
+        """Loads the compressed NPZ file into memory."""
+        if not DATA_PATH.exists():
+            print(f"WARNING: Vectors file not found at {DATA_PATH}")
+            return
 
-# Global state for loaded embeddings
-_embeddings_cache = None
-_storage_client = None
+        print(f"Loading vectors from {DATA_PATH}...")
+        data = np.load(DATA_PATH)
+        
+        # Load int8 embeddings and cast to float32 for calculation
+        # We divide by 127 to restore the approximate range [-1, 1]
+        self.embeddings = data['embeddings'].astype(np.float32) / 127.0
+        
+        self.ids = data['ids']
+        self.texts = data['texts']
+        self.filenames = data['filenames']
+        self.timestamps = data['timestamps_start']
+        self.series = data['series_names']
+        
+        self.loaded = True
+        print(f"Loaded {len(self.ids)} vectors.")
 
+    def search(self, query_vector: list[float], top_k: int = 5):
+        if not self.loaded:
+            return []
 
-def get_storage_client():
-    """Get or create a GCS storage client."""
-    global _storage_client
-    if _storage_client is None:
-        _storage_client = storage.Client()
-    return _storage_client
+        # Convert query to numpy array
+        q = np.array(query_vector, dtype=np.float32)
+        
+        # Compute Cosine Similarity
+        # Since vectors are normalized during ingestion, Dot Product == Cosine Similarity
+        scores = np.dot(self.embeddings, q)
+        
+        # Get top K indices
+        # argsort is ascending, so we take the last K and reverse them
+        top_indices = np.argsort(scores)[-top_k:][::-1]
+        
+        results = []
+        for idx in top_indices:
+            timestamp_val = self.timestamps[idx]
+            # Parse timestamp to get start_seconds (format: "HH:MM:SS" or seconds)
+            try:
+                if isinstance(timestamp_val, (int, float)):
+                    start_seconds = float(timestamp_val)
+                else:
+                    ts_str = str(timestamp_val)
+                    if ':' in ts_str:
+                        parts = ts_str.split(':')
+                        if len(parts) == 3:
+                            start_seconds = int(parts[0]) * 3600 + int(parts[1]) * 60 + float(parts[2])
+                        elif len(parts) == 2:
+                            start_seconds = int(parts[0]) * 60 + float(parts[1])
+                        else:
+                            start_seconds = float(ts_str)
+                    else:
+                        start_seconds = float(ts_str)
+            except:
+                start_seconds = 0.0
 
+            results.append({
+                "text": str(self.texts[idx]),
+                "file": str(self.filenames[idx]),
+                "start_time": str(timestamp_val),
+                "start_seconds": start_seconds,
+                "series": str(self.series[idx]),
+                "score": float(scores[idx]),
+            })
 
-def download_from_gcs(blob_name: str) -> bytes:
-    """Download a file from GCS and return its contents."""
-    client = get_storage_client()
-    bucket = client.bucket(GCS_BUCKET_NAME)
-    blob = bucket.blob(blob_name)
-    return blob.download_as_bytes()
+        return results
 
-
-def load_embeddings_from_gcs():
-    """Load embeddings from GCS (embeddings.npz + metadata.json)."""
-    print("Loading embeddings from GCS...")
-
-    # Download embeddings.npz
-    embeddings_bytes = download_from_gcs(GCS_EMBEDDINGS_FILE)
-    embeddings_data = np.load(BytesIO(embeddings_bytes))
-    vectors = embeddings_data["vectors"]
-
-    # Download metadata.json
-    metadata_bytes = download_from_gcs(GCS_METADATA_FILE)
-    metadata = json.loads(metadata_bytes.decode("utf-8"))
-
-    # Build arrays from metadata
-    n_segments = len(metadata)
-    texts = np.array([m["text"] for m in metadata])
-    files = np.array([m["file"] for m in metadata])
-    timestamps = np.array([m["start_time"] for m in metadata])
-    start_seconds = np.array([m["start_seconds"] for m in metadata], dtype=np.float32)
-    series = np.array([m.get("series", "") for m in metadata])
-
-    print(f"Loaded {len(vectors)} embeddings from GCS")
-
-    return {
-        "vectors": vectors,
-        "texts": texts,
-        "files": files,
-        "timestamps": timestamps,
-        "start_seconds": start_seconds,
-        "series": series,
-    }
-
-
-def load_embeddings_from_local():
-    """Load embeddings from local .npz file (legacy format)."""
-    if not LOCAL_EMBEDDINGS_FILE.exists():
-        raise FileNotFoundError(
-            f"Embeddings file not found at {LOCAL_EMBEDDINGS_FILE}. "
-            "Run ingest.py first or ensure GCS vectors are available."
-        )
-
-    print("Loading embeddings from local file...")
-    data = np.load(LOCAL_EMBEDDINGS_FILE, allow_pickle=True)
-
-    result = {
-        "vectors": data["vectors"],
-        "texts": data["texts"],
-        "files": data["files"],
-        "timestamps": data["timestamps"],
-        "start_seconds": data["start_seconds"],
-        "series": data["series"],
-    }
-
-    print(f"Loaded {len(result['vectors'])} embeddings from local file")
-    return result
-
-
-def load_embeddings():
-    """
-    Load embeddings, preferring GCS if available, falling back to local.
-    Caches result for reuse.
-    """
-    global _embeddings_cache
-
-    if _embeddings_cache is not None:
-        return _embeddings_cache
-
-    # Try GCS first
-    try:
-        _embeddings_cache = load_embeddings_from_gcs()
-        return _embeddings_cache
-    except Exception as e:
-        print(f"Failed to load from GCS: {e}")
-        print("Falling back to local embeddings...")
-
-    # Fall back to local
-    _embeddings_cache = load_embeddings_from_local()
-    return _embeddings_cache
-
-
-def get_embeddings():
-    """Get cached embeddings, loading if necessary."""
-    return load_embeddings()
+# Singleton instance
+store = VectorStore()

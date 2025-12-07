@@ -12,6 +12,7 @@ credentials.json
 token.json
 client_secret*.webloc
 *.webloc
+*-key.json
 
 # Python
 venv/

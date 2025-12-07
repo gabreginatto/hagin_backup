@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8080'
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
 export interface SearchResult {
   text: string
@@ -11,7 +11,8 @@ export interface SearchResult {
 }
 
 export interface SearchResponse {
-  top_result: SearchResult
+  answer: string | null  // LLM-synthesized answer
+  top_result: SearchResult | null
   similar_results: SearchResult[]
 }
 

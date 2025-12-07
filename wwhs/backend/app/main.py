@@ -1,110 +1,133 @@
-"""
-FastAPI application entry point.
-"""
-from fastapi import FastAPI, HTTPException
+import os
+import datetime
+from pathlib import Path
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+from google.cloud import storage
+from google.oauth2 import service_account
+import google.generativeai as genai
+from dotenv import load_dotenv
 
-from .search import search
-from .storage import generate_signed_url, check_file_exists
-from .core import load_embeddings
+# Load .env FIRST before anything else
+load_dotenv()
 
-app = FastAPI(
-    title="WWHS API",
-    description="What Would Hagin Say - Semantic search through Kenneth Hagin teachings",
-    version="1.0.0",
-)
+# Configure Gemini with API key IMMEDIATELY (before ADC can interfere)
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+if GEMINI_API_KEY:
+    genai.configure(api_key=GEMINI_API_KEY)
+else:
+    print("WARNING: GEMINI_API_KEY not set - search will fail!")
 
-# CORS for frontend
+from .core import store
+
+app = FastAPI(title="WWHS API")
+
+# --- CORS ---
+# Allow requests from localhost (dev) and your future Firebase domain
+origins = [
+    "http://localhost:5173",  # Vite dev server
+    "http://localhost:5174",
+    "http://localhost:5175",
+    "http://localhost:3000",
+    "https://hagin-archive.web.app"
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Configure properly for production
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+# --- GCS CONFIG ---
+BUCKET_NAME = os.getenv("GCS_BUCKET_NAME", "hagin-audio-archive")
+BASE_DIR = Path(__file__).parent.parent
+SERVICE_ACCOUNT_KEY = BASE_DIR / "wwhs-backend-key.json"
 
+# Initialize storage client with service account for signed URLs
+storage_client = None
+try:
+    if SERVICE_ACCOUNT_KEY.exists():
+        credentials = service_account.Credentials.from_service_account_file(str(SERVICE_ACCOUNT_KEY))
+        storage_client = storage.Client(credentials=credentials)
+        print(f"GCS client initialized with service account: {SERVICE_ACCOUNT_KEY}")
+    else:
+        storage_client = storage.Client()
+        print("GCS client initialized with ADC (signed URLs may not work)")
+except Exception as e:
+    print(f"Warning: Could not init GCS client: {e}")
+    storage_client = None
+
+# --- MODELS ---
 class SearchRequest(BaseModel):
     query: str
+    top_k: int = 5
 
-
-class SearchResult(BaseModel):
-    text: str
-    file: str
-    start_time: str
-    start_seconds: float
-    series: str
-    score: float
-    audio_url: str | None = None
-
-
-class SearchResponse(BaseModel):
-    top_result: SearchResult | None
-    similar_results: list[SearchResult]
-
+# --- ROUTES ---
 
 @app.on_event("startup")
-async def startup():
-    """Load embeddings on startup."""
-    load_embeddings()
-
+async def startup_event():
+    """Load vectors into memory on startup."""
+    store.load()
 
 @app.get("/health")
-async def health():
-    """Health check endpoint."""
-    return {"status": "ok"}
+def health_check():
+    return {"status": "ok", "vectors_loaded": store.loaded}
 
-
-@app.post("/api/search", response_model=SearchResponse)
-async def api_search(request: SearchRequest):
-    """
-    Search for relevant Hagin teachings.
-
-    Returns the top result with audio URL and similar results.
-    """
-    if not request.query.strip():
-        raise HTTPException(status_code=400, detail="Query cannot be empty")
+@app.post("/api/search")
+async def search(request: SearchRequest):
+    if not store.loaded:
+        raise HTTPException(status_code=503, detail="Search index not ready")
 
     try:
-        results = search(request.query, top_k=6)
+        # 1. Embed the query using Gemini
+        # We use the same model as ingestion: text-embedding-004
+        result = genai.embed_content(
+            model="models/text-embedding-004",
+            content=request.query,
+            task_type="retrieval_query"
+        )
+        query_vector = result['embedding']
+
+        # 2. Search local store
+        results = store.search(query_vector, top_k=request.top_k)
+
+        # Format response for frontend
+        top_result = results[0] if results else None
+        similar_results = results[1:] if len(results) > 1 else []
+
+        return {
+            "answer": None,  # Could add LLM synthesis here later
+            "top_result": top_result,
+            "similar_results": similar_results
+        }
+
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Search failed: {str(e)}")
-
-    if not results:
-        return SearchResponse(top_result=None, similar_results=[])
-
-    # Add signed URL to top result
-    top = results[0]
-    try:
-        top["audio_url"] = generate_signed_url(top["file"])
-    except Exception:
-        top["audio_url"] = None
-
-    # Add signed URLs to similar results too
-    similar = []
-    for r in results[1:]:
-        try:
-            r["audio_url"] = generate_signed_url(r["file"])
-        except Exception:
-            r["audio_url"] = None
-        similar.append(SearchResult(**r))
-
-    return SearchResponse(
-        top_result=SearchResult(**top),
-        similar_results=similar,
-    )
-
+        print(f"Search error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/api/audio/{filename:path}")
 async def get_audio_url(filename: str):
-    """
-    Get a signed URL for an audio file.
+    """Generates a signed URL for the audio file."""
+    if not storage_client:
+        raise HTTPException(status_code=500, detail="Storage service unavailable")
 
-    Returns a URL that can be used directly in an audio player.
-    """
-    if not check_file_exists(filename):
-        raise HTTPException(status_code=404, detail="Audio file not found")
+    try:
+        bucket = storage_client.bucket(BUCKET_NAME)
+        # Audio files are at the root of the bucket
+        blob = bucket.blob(filename)
 
-    url = generate_signed_url(filename)
-    return {"url": url, "filename": filename}
+        # Generate signed URL valid for 1 hour
+        url = blob.generate_signed_url(
+            version="v4",
+            expiration=datetime.timedelta(hours=1),
+            method="GET"
+        )
+
+        return {"url": url}
+
+    except Exception as e:
+        print(f"Audio URL error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))

@@ -1,7 +1,6 @@
 import { useState } from 'react'
-import { getAudioUrl } from '../api'
-import type { SearchResult } from '../api'
 import './ResultList.css'
+import { getAudioUrl, type SearchResult } from '../api'
 
 interface ResultListProps {
   results: SearchResult[]
@@ -9,45 +8,32 @@ interface ResultListProps {
 
 export default function ResultList({ results }: ResultListProps) {
   return (
-    <section className="result-list">
-      <h2 className="result-list-title">
-        <span className="title-line" />
-        Similar Passages
-        <span className="title-line" />
-      </h2>
-
+    <div className="result-list">
+      <h3 className="result-list-title">More Results</h3>
       <div className="results-grid">
         {results.map((result, index) => (
-          <ResultCard key={`${result.file}-${result.start_seconds}`} result={result} index={index} />
+          <ResultCard key={`${result.file}-${index}`} result={result} />
         ))}
       </div>
-    </section>
+    </div>
   )
 }
 
-interface ResultCardProps {
-  result: SearchResult
-  index: number
-}
-
-function ResultCard({ result, index }: ResultCardProps) {
-  const [audioUrl, setAudioUrl] = useState<string | null>(null)
-  const [isLoading, setIsLoading] = useState(false)
+function ResultCard({ result }: { result: SearchResult }) {
   const [isPlaying, setIsPlaying] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
   const [audio, setAudio] = useState<HTMLAudioElement | null>(null)
 
-  const seriesName = result.series || result.file.replace(/\.[^/.]+$/, '').replace(/_/g, ' ')
-  const relevancePercent = Math.round(result.score * 100)
+  const handlePlay = async (e: React.MouseEvent) => {
+    e.stopPropagation() // Prevent card click if we add card actions later
 
-  const handlePlay = async () => {
     if (isPlaying && audio) {
       audio.pause()
       setIsPlaying(false)
       return
     }
 
-    if (audioUrl && audio) {
-      audio.currentTime = result.start_seconds
+    if (audio) {
       audio.play()
       setIsPlaying(true)
       return
@@ -55,66 +41,62 @@ function ResultCard({ result, index }: ResultCardProps) {
 
     setIsLoading(true)
     try {
-      const url = await getAudioUrl(result.file)
-      setAudioUrl(url)
+      // In a real app, you might want to stop other playing audio here
+      // dispatch({ type: 'STOP_OTHERS' }) or similar via context
 
+      const url = await getAudioUrl(result.file)
       const newAudio = new Audio(url)
       newAudio.currentTime = result.start_seconds
-      newAudio.addEventListener('ended', () => setIsPlaying(false))
-      newAudio.addEventListener('pause', () => setIsPlaying(false))
-      setAudio(newAudio)
+
+      newAudio.onended = () => setIsPlaying(false)
+      newAudio.onpause = () => setIsPlaying(false)
 
       await newAudio.play()
+      setAudio(newAudio)
       setIsPlaying(true)
     } catch (err) {
-      console.error('Failed to load audio:', err)
+      console.error('Failed to play result:', err)
     } finally {
       setIsLoading(false)
     }
   }
 
+  const formatTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60)
+    const secs = Math.floor(seconds % 60)
+    return `${mins}:${secs.toString().padStart(2, '0')}`
+  }
+
+  // Clean series name (scraped filenames often have underscores)
+  const seriesName = result.file
+    .replace('.mp3', '')
+    .split('_')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ')
+
   return (
-    <article
-      className="result-card"
-      style={{ animationDelay: `${index * 0.1}s` }}
-    >
-      <div className="card-relevance">
-        <span className="relevance-value">{relevancePercent}%</span>
-        <span className="relevance-label">match</span>
-      </div>
-
-      <p className="card-text">{result.text}</p>
-
-      <div className="card-meta">
-        <span className="meta-series">{seriesName}</span>
-        <span className="meta-time">{result.start_time}</span>
-      </div>
-
+    <div className="result-card" onClick={handlePlay}> {/* Make whole card clickable */}
       <button
         className={`card-play-button ${isPlaying ? 'playing' : ''}`}
-        onClick={handlePlay}
-        disabled={isLoading}
-        aria-label={isPlaying ? 'Pause' : 'Play this passage'}
+        aria-label={isPlaying ? "Pause" : "Play"}
+      // No onClick here, letting the parent div handle it for bigger touch target
       >
         {isLoading ? (
-          <span className="card-loading" />
+          <div className="card-loading" />
         ) : isPlaying ? (
-          <>
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <rect x="6" y="4" width="4" height="16" />
-              <rect x="14" y="4" width="4" height="16" />
-            </svg>
-            Pause
-          </>
+          <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
         ) : (
-          <>
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="5,3 19,12 5,21" />
-            </svg>
-            Listen
-          </>
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
         )}
       </button>
-    </article>
+
+      <div className="card-content">
+        <p className="card-text">"{result.text}"</p>
+        <div className="card-meta">
+          <span className="meta-series">{seriesName}</span>
+          <span className="meta-time">{formatTime(result.start_seconds)}</span>
+        </div>
+      </div>
+    </div>
   )
 }

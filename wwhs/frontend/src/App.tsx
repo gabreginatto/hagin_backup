@@ -10,6 +10,7 @@ interface SearchState {
   loading: boolean
   topResult: SearchResult | null
   similarResults: SearchResult[]
+  answer: string | null
   error: string | null
 }
 
@@ -18,6 +19,7 @@ function App() {
     loading: false,
     topResult: null,
     similarResults: [],
+    answer: null,
     error: null,
   })
   const [hasSearched, setHasSearched] = useState(false)
@@ -29,11 +31,13 @@ function App() {
     setHasSearched(true)
 
     try {
+      // @ts-ignore - The api might have changed slightly but we just want these fields
       const response = await searchApi(query)
       setSearchState({
         loading: false,
-        topResult: response.top_result,
-        similarResults: response.similar_results,
+        topResult: response.top_result || null,
+        similarResults: response.similar_results || [],
+        answer: response.answer || null,
         error: null,
       })
     } catch (err) {
@@ -48,12 +52,10 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <div className="header-ornament left" />
         <div className="header-content">
           <h1 className="app-title">WWHS</h1>
           <p className="app-subtitle">What Would Hagin Say</p>
         </div>
-        <div className="header-ornament right" />
       </header>
 
       <main className="app-main">
@@ -64,12 +66,11 @@ function App() {
             <div className="welcome-message">
               <p className="welcome-text">
                 Search through Kenneth Hagin's teachings with AI-powered semantic search.
-                Ask any question about faith, healing, or the Word.
               </p>
               <div className="welcome-hints">
-                <span className="hint">"What does faith mean?"</span>
-                <span className="hint">"How to receive healing"</span>
-                <span className="hint">"Authority of the believer"</span>
+                <button className="hint" onClick={() => handleSearch("What is faith?")}>"What is faith?"</button>
+                <button className="hint" onClick={() => handleSearch("How to receive healing")}>"How to receive healing"</button>
+                <button className="hint" onClick={() => handleSearch("Authority of the believer")}>"Authority of the believer"</button>
               </div>
             </div>
           )}
@@ -77,7 +78,6 @@ function App() {
 
         {searchState.error && (
           <div className="error-message">
-            <span className="error-icon">⚠</span>
             {searchState.error}
           </div>
         )}
@@ -85,18 +85,18 @@ function App() {
         {searchState.loading && (
           <div className="loading-state">
             <div className="loading-radio">
-              <div className="radio-dial" />
+              {/* Reuse visualizer style for loading? Or just text */}
               <div className="radio-waves">
                 <span /><span /><span />
               </div>
             </div>
-            <p className="loading-text">Tuning in to the archives...</p>
+            <p className="loading-text">Searching Archives...</p>
           </div>
         )}
 
         {!searchState.loading && searchState.topResult && (
           <>
-            <FeaturedAnswer result={searchState.topResult} />
+            <FeaturedAnswer result={searchState.topResult} answer={searchState.answer} />
             {searchState.similarResults.length > 0 && (
               <ResultList results={searchState.similarResults} />
             )}
