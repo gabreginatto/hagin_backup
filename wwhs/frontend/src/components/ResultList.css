@@ -95,6 +95,10 @@
   gap: 8px;
 }
 
+.card-meta .favorite-btn {
+  margin-left: auto;
+}
+
 .meta-series {
   font-weight: 500;
   color: var(--text-gray);

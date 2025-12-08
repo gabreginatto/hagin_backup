@@ -1,25 +1,39 @@
 import { useState } from 'react'
 import './ResultList.css'
 import { getAudioUrl, type SearchResult } from '../api'
+import { FavoriteButton } from './FavoriteButton'
 
 interface ResultListProps {
   results: SearchResult[]
+  isFavorite?: (file: string, startSeconds: number) => boolean
+  onToggleFavorite?: (result: SearchResult) => void
 }
 
-export default function ResultList({ results }: ResultListProps) {
+export default function ResultList({ results, isFavorite, onToggleFavorite }: ResultListProps) {
   return (
     <div className="result-list">
       <h3 className="result-list-title">More Results</h3>
       <div className="results-grid">
         {results.map((result, index) => (
-          <ResultCard key={`${result.file}-${index}`} result={result} />
+          <ResultCard
+            key={`${result.file}-${index}`}
+            result={result}
+            isFavorite={isFavorite?.(result.file, result.start_seconds) ?? false}
+            onToggleFavorite={onToggleFavorite ? () => onToggleFavorite(result) : undefined}
+          />
         ))}
       </div>
     </div>
   )
 }
 
-function ResultCard({ result }: { result: SearchResult }) {
+interface ResultCardProps {
+  result: SearchResult
+  isFavorite: boolean
+  onToggleFavorite?: () => void
+}
+
+function ResultCard({ result, isFavorite, onToggleFavorite }: ResultCardProps) {
   const [isPlaying, setIsPlaying] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [audio, setAudio] = useState<HTMLAudioElement | null>(null)
@@ -95,6 +109,13 @@ function ResultCard({ result }: { result: SearchResult }) {
         <div className="card-meta">
           <span className="meta-series">{seriesName}</span>
           <span className="meta-time">{formatTime(result.start_seconds)}</span>
+          {onToggleFavorite && (
+            <FavoriteButton
+              isFavorite={isFavorite}
+              onToggle={onToggleFavorite}
+              size="small"
+            />
+          )}
         </div>
       </div>
     </div>

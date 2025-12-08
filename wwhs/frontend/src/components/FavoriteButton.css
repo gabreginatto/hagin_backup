@@ -1,0 +1,43 @@
+.favorite-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  color: var(--text-secondary);
+}
+
+.favorite-btn:hover {
+  background: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+}
+
+.favorite-btn.active {
+  color: #dc2626;
+}
+
+.favorite-btn.active:hover {
+  background: rgba(220, 38, 38, 0.15);
+}
+
+.favorite-btn svg {
+  transition: transform 0.2s ease;
+}
+
+.favorite-btn:active svg {
+  transform: scale(0.85);
+}
+
+.favorite-btn.medium svg {
+  width: 22px;
+  height: 22px;
+}
+
+.favorite-btn.small svg {
+  width: 18px;
+  height: 18px;
+}

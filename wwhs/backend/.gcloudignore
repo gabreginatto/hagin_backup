@@ -1,0 +1,14 @@
+.gcloudignore
+.git
+.gitignore
+.env
+.env.example
+venv/
+__pycache__/
+*.pyc
+*.pyo
+scripts/
+wwhs-backend-key.json
+data/embeddings.npz
+data/raw_embeddings.npz
+data/raw_metadata.json

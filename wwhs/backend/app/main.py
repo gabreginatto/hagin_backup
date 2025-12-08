@@ -1,4 +1,5 @@
 import os
+import json
 import datetime
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Query
@@ -30,7 +31,8 @@ origins = [
     "http://localhost:5174",
     "http://localhost:5175",
     "http://localhost:3000",
-    "https://hagin-archive.web.app"
+    "https://hagin-480221.web.app",
+    "https://hagin-480221.firebaseapp.com",
 ]
 
 app.add_middleware(
@@ -49,10 +51,18 @@ SERVICE_ACCOUNT_KEY = BASE_DIR / "wwhs-backend-key.json"
 # Initialize storage client with service account for signed URLs
 storage_client = None
 try:
-    if SERVICE_ACCOUNT_KEY.exists():
+    # First try: Load from GCS_SA_KEY env var (set via Secret Manager in Cloud Run)
+    gcs_sa_key_json = os.getenv("GCS_SA_KEY")
+    if gcs_sa_key_json:
+        key_data = json.loads(gcs_sa_key_json)
+        credentials = service_account.Credentials.from_service_account_info(key_data)
+        storage_client = storage.Client(credentials=credentials)
+        print("GCS client initialized with service account from Secret Manager")
+    # Second try: Load from local file (for local development)
+    elif SERVICE_ACCOUNT_KEY.exists():
         credentials = service_account.Credentials.from_service_account_file(str(SERVICE_ACCOUNT_KEY))
         storage_client = storage.Client(credentials=credentials)
-        print(f"GCS client initialized with service account: {SERVICE_ACCOUNT_KEY}")
+        print(f"GCS client initialized with service account file: {SERVICE_ACCOUNT_KEY}")
     else:
         storage_client = storage.Client()
         print("GCS client initialized with ADC (signed URLs may not work)")

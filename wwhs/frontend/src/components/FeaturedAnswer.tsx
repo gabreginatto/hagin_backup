@@ -1,13 +1,16 @@
 import { useState, useRef, useEffect } from 'react'
 import { type SearchResult, getAudioUrl } from '../api'
+import { FavoriteButton } from './FavoriteButton'
 import './FeaturedAnswer.css'
 
 interface FeaturedAnswerProps {
   result: SearchResult
   answer: string | null
+  isFavorite?: boolean
+  onToggleFavorite?: () => void
 }
 
-export default function FeaturedAnswer({ result, answer }: FeaturedAnswerProps) {
+export default function FeaturedAnswer({ result, answer, isFavorite = false, onToggleFavorite }: FeaturedAnswerProps) {
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
@@ -96,7 +99,12 @@ export default function FeaturedAnswer({ result, answer }: FeaturedAnswerProps) 
   return (
     <article className="featured-answer">
       <div className="answer-frame">
-        <div className="answer-badge">Featured Answer</div>
+        <div className="answer-header">
+          <div className="answer-badge">Featured Answer</div>
+          {onToggleFavorite && (
+            <FavoriteButton isFavorite={isFavorite} onToggle={onToggleFavorite} />
+          )}
+        </div>
 
         <blockquote className="answer-text">
           {answer || `"${result.text}"`}
