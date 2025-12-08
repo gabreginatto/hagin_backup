@@ -13,7 +13,7 @@ interface FeaturedAnswerProps {
 
 export default function FeaturedAnswer({ result, answer, isFavorite = false, onToggleFavorite }: FeaturedAnswerProps) {
   const [isLoading, setIsLoading] = useState(false)
-  const { isPlaying, play, pause } = useAudio()
+  const { isPlaying, play, pause, skip, cycleSpeed, playbackRate } = useAudio()
 
   const audioId = `featured-${result.file}-${result.start_seconds}`
   const playing = isPlaying(audioId)
@@ -63,6 +63,19 @@ export default function FeaturedAnswer({ result, answer, isFavorite = false, onT
         </div>
 
         <div className="audio-player">
+          {/* Skip Back Button */}
+          <button
+            className="skip-button"
+            onClick={() => skip(-10)}
+            disabled={!playing}
+            aria-label="Skip back 10 seconds"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+              <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+              <text x="12" y="15" fontSize="7" textAnchor="middle" fill="currentColor">10</text>
+            </svg>
+          </button>
+
           <button
             className={`play-button ${playing ? 'playing' : ''}`}
             onClick={handlePlayPause}
@@ -83,6 +96,19 @@ export default function FeaturedAnswer({ result, answer, isFavorite = false, onT
             )}
           </button>
 
+          {/* Skip Forward Button */}
+          <button
+            className="skip-button"
+            onClick={() => skip(30)}
+            disabled={!playing}
+            aria-label="Skip forward 30 seconds"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+              <path d="M12 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z"/>
+              <text x="12" y="15" fontSize="7" textAnchor="middle" fill="currentColor">30</text>
+            </svg>
+          </button>
+
           <div className="player-content">
             {/* Visualizer when playing */}
             <div className={`visualizer ${playing ? 'active' : ''}`}>
@@ -101,6 +127,15 @@ export default function FeaturedAnswer({ result, answer, isFavorite = false, onT
               <span className="player-start">Starting at {formatTime(result.start_seconds)}</span>
             </div>
           </div>
+
+          {/* Speed Control Button */}
+          <button
+            className="speed-button"
+            onClick={cycleSpeed}
+            aria-label={`Playback speed ${playbackRate}x`}
+          >
+            {playbackRate}x
+          </button>
         </div>
       </div>
     </article>

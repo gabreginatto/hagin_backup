@@ -73,7 +73,7 @@ except Exception as e:
 # --- MODELS ---
 class SearchRequest(BaseModel):
     query: str
-    top_k: int = 5
+    top_k: int = 20
 
 # --- ROUTES ---
 

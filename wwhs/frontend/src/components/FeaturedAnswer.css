@@ -217,3 +217,53 @@
   font-size: 0.75rem;
   color: var(--text-gray);
 }
+
+/* Skip buttons */
+.skip-button {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-gray);
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.skip-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--text-white);
+}
+
+.skip-button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.skip-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Speed button */
+.speed-button {
+  min-width: 48px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-white);
+  border-radius: var(--radius-pill);
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.speed-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
