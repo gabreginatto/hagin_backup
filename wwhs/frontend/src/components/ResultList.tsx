@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './ResultList.css'
 import { getAudioUrl, type SearchResult } from '../api'
 import { FavoriteButton } from './FavoriteButton'
+import { useAudio } from '../hooks/useAudio'
 
 interface ResultListProps {
   results: SearchResult[]
@@ -34,40 +35,24 @@ interface ResultCardProps {
 }
 
 function ResultCard({ result, isFavorite, onToggleFavorite }: ResultCardProps) {
-  const [isPlaying, setIsPlaying] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
-  const [audio, setAudio] = useState<HTMLAudioElement | null>(null)
+  const { isPlaying, play, pause } = useAudio()
+
+  const audioId = `result-${result.file}-${result.start_seconds}`
+  const playing = isPlaying(audioId)
 
   const handlePlay = async (e: React.MouseEvent) => {
-    e.stopPropagation() // Prevent card click if we add card actions later
+    e.stopPropagation()
 
-    if (isPlaying && audio) {
-      audio.pause()
-      setIsPlaying(false)
-      return
-    }
-
-    if (audio) {
-      audio.play()
-      setIsPlaying(true)
+    if (playing) {
+      pause()
       return
     }
 
     setIsLoading(true)
     try {
-      // In a real app, you might want to stop other playing audio here
-      // dispatch({ type: 'STOP_OTHERS' }) or similar via context
-
       const url = await getAudioUrl(result.file)
-      const newAudio = new Audio(url)
-      newAudio.currentTime = result.start_seconds
-
-      newAudio.onended = () => setIsPlaying(false)
-      newAudio.onpause = () => setIsPlaying(false)
-
-      await newAudio.play()
-      setAudio(newAudio)
-      setIsPlaying(true)
+      await play(audioId, url, result.start_seconds)
     } catch (err) {
       console.error('Failed to play result:', err)
     } finally {
@@ -91,13 +76,13 @@ function ResultCard({ result, isFavorite, onToggleFavorite }: ResultCardProps) {
   return (
     <div className="result-card" onClick={handlePlay}> {/* Make whole card clickable */}
       <button
-        className={`card-play-button ${isPlaying ? 'playing' : ''}`}
-        aria-label={isPlaying ? "Pause" : "Play"}
+        className={`card-play-button ${playing ? 'playing' : ''}`}
+        aria-label={playing ? "Pause" : "Play"}
       // No onClick here, letting the parent div handle it for bigger touch target
       >
         {isLoading ? (
           <div className="card-loading" />
-        ) : isPlaying ? (
+        ) : playing ? (
           <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
         ) : (
           <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>

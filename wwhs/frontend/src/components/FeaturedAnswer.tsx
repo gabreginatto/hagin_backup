@@ -1,6 +1,7 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState } from 'react'
 import { type SearchResult, getAudioUrl } from '../api'
 import { FavoriteButton } from './FavoriteButton'
+import { useAudio } from '../hooks/useAudio'
 import './FeaturedAnswer.css'
 
 interface FeaturedAnswerProps {
@@ -11,79 +12,25 @@ interface FeaturedAnswerProps {
 }
 
 export default function FeaturedAnswer({ result, answer, isFavorite = false, onToggleFavorite }: FeaturedAnswerProps) {
-  const [isPlaying, setIsPlaying] = useState(false)
-  const [currentTime, setCurrentTime] = useState(0)
-  const [duration, setDuration] = useState(0)
   const [isLoading, setIsLoading] = useState(false)
-  const [audioUrl, setAudioUrl] = useState<string | undefined>(result.audio_url)
-  const audioRef = useRef<HTMLAudioElement>(null)
+  const { isPlaying, play, pause } = useAudio()
 
-  useEffect(() => {
-    // Reset state when result changes
-    setIsPlaying(false)
-    setCurrentTime(0)
-    setDuration(0)
-    setIsLoading(false)
-    setAudioUrl(result.audio_url)
-  }, [result])
+  const audioId = `featured-${result.file}-${result.start_seconds}`
+  const playing = isPlaying(audioId)
 
   const handlePlayPause = async () => {
-    if (!audioRef.current) return
-
-    if (isPlaying) {
-      audioRef.current.pause()
+    if (playing) {
+      pause()
     } else {
       setIsLoading(true)
       try {
-        if (!audioUrl && result.file) {
-          const url = await getAudioUrl(result.file)
-          setAudioUrl(url)
-
-          if (audioRef.current) {
-            audioRef.current.src = url
-            // Wait for the audio to be ready before seeking
-            await new Promise((resolve) => {
-              const onCanPlay = () => {
-                audioRef.current?.removeEventListener('canplay', onCanPlay)
-                resolve(true)
-              }
-              audioRef.current?.addEventListener('canplay', onCanPlay)
-            })
-          }
-        }
-
-        if (audioRef.current) {
-          // Check if we need to seek (initial play)
-          if (audioRef.current.currentTime === 0 && result.start_seconds) {
-            audioRef.current.currentTime = result.start_seconds
-          }
-          await audioRef.current.play()
-        }
+        const url = result.audio_url || await getAudioUrl(result.file)
+        await play(audioId, url, result.start_seconds)
       } catch (error) {
         console.error("Playback failed", error)
+      } finally {
         setIsLoading(false)
       }
-    }
-  }
-
-  const handleTimeUpdate = () => {
-    if (audioRef.current) {
-      setCurrentTime(audioRef.current.currentTime)
-    }
-  }
-
-  const handleLoadedMetadata = () => {
-    if (audioRef.current) {
-      setDuration(audioRef.current.duration)
-      setIsLoading(false)
-    }
-  }
-
-  const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const time = parseFloat(e.target.value)
-    if (audioRef.current) {
-      audioRef.current.currentTime = time
-      setCurrentTime(time)
     }
   }
 
@@ -116,26 +63,15 @@ export default function FeaturedAnswer({ result, answer, isFavorite = false, onT
         </div>
 
         <div className="audio-player">
-          <audio
-            ref={audioRef}
-            src={audioUrl}
-            onPlay={() => { setIsPlaying(true); setIsLoading(false); }}
-            onPause={() => setIsPlaying(false)}
-            onTimeUpdate={handleTimeUpdate}
-            onLoadedMetadata={handleLoadedMetadata}
-            onEnded={() => setIsPlaying(false)}
-            preload="metadata"
-          />
-
           <button
-            className={`play-button ${isPlaying ? 'playing' : ''}`}
+            className={`play-button ${playing ? 'playing' : ''}`}
             onClick={handlePlayPause}
-            disabled={isLoading && !isPlaying} // Only disable if loading and not playing (initial load)
-            aria-label={isPlaying ? 'Pause' : 'Play'}
+            disabled={isLoading}
+            aria-label={playing ? 'Pause' : 'Play'}
           >
             {isLoading ? (
               <div className="button-loading" style={{ width: 24, height: 24, borderTopColor: 'var(--accent)' }} />
-            ) : isPlaying ? (
+            ) : playing ? (
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <rect x="6" y="4" width="4" height="16" rx="1" />
                 <rect x="14" y="4" width="4" height="16" rx="1" />
@@ -149,7 +85,7 @@ export default function FeaturedAnswer({ result, answer, isFavorite = false, onT
 
           <div className="player-content">
             {/* Visualizer when playing */}
-            <div className={`visualizer ${isPlaying ? 'active' : ''}`}>
+            <div className={`visualizer ${playing ? 'active' : ''}`}>
               <div className="bar"></div>
               <div className="bar"></div>
               <div className="bar"></div>
@@ -160,22 +96,9 @@ export default function FeaturedAnswer({ result, answer, isFavorite = false, onT
               <div className="bar"></div>
             </div>
 
-            <div className="player-track">
-              <input
-                type="range"
-                min={0}
-                max={duration || 100}
-                value={currentTime}
-                onChange={handleSeek}
-                className="player-slider"
-              />
-              <div
-                className="player-progress"
-                style={{ width: `${(currentTime / (duration || 1)) * 100}%` }}
-              />
-            </div>
-            <div className="player-time">
-              {formatTime(currentTime)} / {formatTime(duration)}
+            <div className="player-info">
+              <span className="player-status">{playing ? 'Now Playing' : 'Click to play'}</span>
+              <span className="player-start">Starting at {formatTime(result.start_seconds)}</span>
             </div>
           </div>
         </div>

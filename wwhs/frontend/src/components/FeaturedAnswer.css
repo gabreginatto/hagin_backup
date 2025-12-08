@@ -200,3 +200,20 @@
   align-self: flex-end;
   font-variant-numeric: tabular-nums;
 }
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.player-status {
+  font-size: 0.9rem;
+  color: var(--text-white);
+  font-weight: 500;
+}
+
+.player-start {
+  font-size: 0.75rem;
+  color: var(--text-gray);
+}

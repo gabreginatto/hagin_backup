@@ -5,9 +5,9 @@ import FeaturedAnswer from './components/FeaturedAnswer'
 import ResultList from './components/ResultList'
 import { FavoritesSection } from './components/FavoritesSection'
 import { useFavorites } from './hooks/useFavorites'
-import { searchApi, getAudioUrl } from './api'
+import { AudioProvider } from './hooks/useAudio'
+import { searchApi } from './api'
 import type { SearchResult } from './api'
-import type { FavoriteItem } from './utils/favorites'
 
 interface SearchState {
   loading: boolean
@@ -30,17 +30,6 @@ function App() {
   const [hasSearched, setHasSearched] = useState(false)
   const [viewMode, setViewMode] = useState<ViewMode>('search')
   const { favorites, addFavorite, removeFavorite, isFavorite } = useFavorites()
-
-  const handlePlayFavorite = async (item: FavoriteItem) => {
-    try {
-      const url = await getAudioUrl(item.file)
-      const audio = new Audio(url)
-      audio.currentTime = item.start_seconds
-      await audio.play()
-    } catch (err) {
-      console.error('Failed to play favorite:', err)
-    }
-  }
 
   const handleSearch = useCallback(async (query: string) => {
     if (!query.trim()) return
@@ -68,6 +57,7 @@ function App() {
   }, [])
 
   return (
+    <AudioProvider>
     <div className="app">
       <header className="app-header">
         <div className="header-content">
@@ -90,7 +80,6 @@ function App() {
           <FavoritesSection
             favorites={favorites}
             onRemove={removeFavorite}
-            onPlay={handlePlayFavorite}
           />
         ) : (
           <>
@@ -178,6 +167,7 @@ function App() {
         <p>Powered by faith and vectors</p>
       </footer>
     </div>
+    </AudioProvider>
   )
 }
 
