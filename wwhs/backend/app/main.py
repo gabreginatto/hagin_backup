@@ -77,6 +77,11 @@ class SearchRequest(BaseModel):
     query_history: Optional[List[str]] = None  # Full chain: ["faith", "healing"]
     top_k: int = 20
 
+class SummarizeRequest(BaseModel):
+    text: str
+    file: str
+    start_time: str
+
 # --- ROUTES ---
 
 @app.on_event("startup")
@@ -195,4 +200,25 @@ async def get_audio_url(filename: str):
 
     except Exception as e:
         print(f"Audio URL error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/api/summarize")
+async def summarize_excerpt(request: SummarizeRequest):
+    """Generate a summary of an audio excerpt using Gemini."""
+    try:
+        model = genai.GenerativeModel('gemini-2.5-flash-lite')
+
+        prompt = f"""Summarize this audio excerpt from a Kenneth Hagin teaching in 2-3 sentences.
+Focus on the main teaching point or insight. Be concise.
+
+Excerpt from "{request.file}" at {request.start_time}:
+"{request.text}"
+
+Summary:"""
+
+        response = model.generate_content(prompt)
+        return {"summary": response.text.strip()}
+
+    except Exception as e:
+        print(f"Summarize error: {e}")
         raise HTTPException(status_code=500, detail=str(e))

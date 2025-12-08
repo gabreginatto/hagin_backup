@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import './ResultList.css'
-import { getAudioUrl, type SearchResult } from '../api'
+import { getAudioUrl, summarizeApi, type SearchResult } from '../api'
 import { FavoriteButton } from './FavoriteButton'
 import { useAudio } from '../hooks/useAudio'
 
@@ -11,19 +11,67 @@ interface ResultListProps {
 }
 
 export default function ResultList({ results, isFavorite, onToggleFavorite }: ResultListProps) {
+  const [visibleCount, setVisibleCount] = useState(10)
+  const [expandedCardId, setExpandedCardId] = useState<string | null>(null)
+  const [summaries, setSummaries] = useState<Record<string, string>>({})
+  const [loadingSummary, setLoadingSummary] = useState<string | null>(null)
+
+  const visibleResults = results.slice(0, visibleCount)
+  const hasMore = results.length > visibleCount
+
+  const handleCardExpand = async (cardId: string, result: SearchResult) => {
+    // If already expanded, collapse
+    if (expandedCardId === cardId) {
+      setExpandedCardId(null)
+      return
+    }
+
+    // Expand the card
+    setExpandedCardId(cardId)
+
+    // Fetch summary if not cached
+    if (!summaries[cardId]) {
+      setLoadingSummary(cardId)
+      try {
+        const response = await summarizeApi(result.text, result.file, result.start_time)
+        setSummaries(prev => ({ ...prev, [cardId]: response.summary }))
+      } catch (err) {
+        console.error('Failed to get summary:', err)
+        setSummaries(prev => ({ ...prev, [cardId]: 'Failed to load summary.' }))
+      } finally {
+        setLoadingSummary(null)
+      }
+    }
+  }
+
   return (
     <div className="result-list">
-      <h3 className="result-list-title">More Results</h3>
+      <h3 className="result-list-title">Results</h3>
       <div className="results-grid">
-        {results.map((result, index) => (
-          <ResultCard
-            key={`${result.file}-${index}`}
-            result={result}
-            isFavorite={isFavorite?.(result.file, result.start_seconds) ?? false}
-            onToggleFavorite={onToggleFavorite ? () => onToggleFavorite(result) : undefined}
-          />
-        ))}
+        {visibleResults.map((result, index) => {
+          const cardId = `${result.file}-${result.start_seconds}`
+          return (
+            <ResultCard
+              key={`${cardId}-${index}`}
+              result={result}
+              isFavorite={isFavorite?.(result.file, result.start_seconds) ?? false}
+              onToggleFavorite={onToggleFavorite ? () => onToggleFavorite(result) : undefined}
+              isExpanded={expandedCardId === cardId}
+              onExpand={() => handleCardExpand(cardId, result)}
+              summary={summaries[cardId]}
+              loadingSummary={loadingSummary === cardId}
+            />
+          )
+        })}
       </div>
+      {hasMore && (
+        <button
+          className="show-more-btn"
+          onClick={() => setVisibleCount(20)}
+        >
+          Show More Results ({results.length - visibleCount} more)
+        </button>
+      )}
     </div>
   )
 }
@@ -32,11 +80,15 @@ interface ResultCardProps {
   result: SearchResult
   isFavorite: boolean
   onToggleFavorite?: () => void
+  isExpanded: boolean
+  onExpand: () => void
+  summary?: string
+  loadingSummary: boolean
 }
 
-function ResultCard({ result, isFavorite, onToggleFavorite }: ResultCardProps) {
+function ResultCard({ result, isFavorite, onToggleFavorite, isExpanded, onExpand, summary, loadingSummary }: ResultCardProps) {
   const [isLoading, setIsLoading] = useState(false)
-  const { isPlaying, play, pause } = useAudio()
+  const { isPlaying, play, pause, skip, cycleSpeed, currentSpeed } = useAudio()
 
   const audioId = `result-${result.file}-${result.start_seconds}`
   const playing = isPlaying(audioId)
@@ -60,6 +112,20 @@ function ResultCard({ result, isFavorite, onToggleFavorite }: ResultCardProps) {
     }
   }
 
+  const handleSkip = (e: React.MouseEvent, seconds: number) => {
+    e.stopPropagation()
+    skip(seconds)
+  }
+
+  const handleSpeed = (e: React.MouseEvent) => {
+    e.stopPropagation()
+    cycleSpeed()
+  }
+
+  const handleCardClick = () => {
+    onExpand()
+  }
+
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60)
     const secs = Math.floor(seconds % 60)
@@ -73,12 +139,14 @@ function ResultCard({ result, isFavorite, onToggleFavorite }: ResultCardProps) {
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ')
 
+  const showAdvancedControls = isExpanded || playing
+
   return (
-    <div className="result-card" onClick={handlePlay}> {/* Make whole card clickable */}
+    <div className={`result-card ${isExpanded ? 'expanded' : ''}`} onClick={handleCardClick}>
       <button
         className={`card-play-button ${playing ? 'playing' : ''}`}
         aria-label={playing ? "Pause" : "Play"}
-      // No onClick here, letting the parent div handle it for bigger touch target
+        onClick={handlePlay}
       >
         {isLoading ? (
           <div className="card-loading" />
@@ -90,7 +158,7 @@ function ResultCard({ result, isFavorite, onToggleFavorite }: ResultCardProps) {
       </button>
 
       <div className="card-content">
-        <p className="card-text">"{result.text}"</p>
+        <p className={`card-text ${isExpanded ? 'expanded' : ''}`}>"{result.text}"</p>
         <div className="card-meta">
           <span className="meta-series">{seriesName}</span>
           <span className="meta-time">{formatTime(result.start_seconds)}</span>
@@ -102,6 +170,108 @@ function ResultCard({ result, isFavorite, onToggleFavorite }: ResultCardProps) {
             />
           )}
         </div>
+
+        {/* Advanced Audio Player - shows when expanded or playing */}
+        {showAdvancedControls && (
+          <div className="audio-player">
+            {/* Skip Back Button */}
+            <button
+              className="skip-button"
+              onClick={(e) => handleSkip(e, -10)}
+              disabled={!playing}
+              aria-label="Skip back 10 seconds"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+                <text x="12" y="15" fontSize="7" textAnchor="middle" fill="currentColor">10</text>
+              </svg>
+            </button>
+
+            <button
+              className={`player-play-button ${playing ? 'playing' : ''}`}
+              onClick={handlePlay}
+              aria-label={playing ? 'Pause' : 'Play'}
+            >
+              {isLoading ? (
+                <div className="button-loading" />
+              ) : playing ? (
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="6" y="4" width="4" height="16" rx="1" />
+                  <rect x="14" y="4" width="4" height="16" rx="1" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              )}
+            </button>
+
+            {/* Skip Forward Button */}
+            <button
+              className="skip-button"
+              onClick={(e) => handleSkip(e, 30)}
+              disabled={!playing}
+              aria-label="Skip forward 30 seconds"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path d="M12 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z"/>
+                <text x="12" y="15" fontSize="7" textAnchor="middle" fill="currentColor">30</text>
+              </svg>
+            </button>
+
+            <div className="player-content">
+              {/* Visualizer when playing */}
+              <div className={`visualizer ${playing ? 'active' : ''}`}>
+                <div className="bar"></div>
+                <div className="bar"></div>
+                <div className="bar"></div>
+                <div className="bar"></div>
+                <div className="bar"></div>
+                <div className="bar"></div>
+                <div className="bar"></div>
+                <div className="bar"></div>
+              </div>
+
+              <div className="player-info">
+                <span className="player-status">{playing ? 'Now Playing' : 'Click to play'}</span>
+                <span className="player-start">Starting at {formatTime(result.start_seconds)}</span>
+              </div>
+            </div>
+
+            {/* Speed Control Button */}
+            <button
+              className="speed-button"
+              onClick={handleSpeed}
+              aria-label={`Playback speed ${currentSpeed}x`}
+            >
+              {currentSpeed}x
+            </button>
+          </div>
+        )}
+
+        {/* Summary Section */}
+        {isExpanded && (
+          <div className="card-summary">
+            {loadingSummary ? (
+              <div className="summary-loading">
+                <div className="summary-shimmer" />
+                <div className="summary-shimmer short" />
+              </div>
+            ) : summary ? (
+              <div className="summary-content">
+                <span className="summary-label">AI Summary</span>
+                <p className="summary-text">{summary}</p>
+              </div>
+            ) : null}
+          </div>
+        )}
+      </div>
+
+      {/* Expand indicator */}
+      <div className={`expand-indicator ${isExpanded ? 'expanded' : ''}`}>
+        <svg viewBox="0 0 24 24" width="16" height="16">
+          <path d="M7 10l5 5 5-5z" fill="currentColor"/>
+        </svg>
       </div>
     </div>
   )

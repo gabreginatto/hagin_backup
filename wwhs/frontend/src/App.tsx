@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react'
 import './App.css'
 import SearchInput from './components/SearchInput'
-import FeaturedAnswer from './components/FeaturedAnswer'
+import AnswerBox from './components/FeaturedAnswer'
 import ResultList from './components/ResultList'
 import { FavoritesSection } from './components/FavoritesSection'
 import { useFavorites } from './hooks/useFavorites'
@@ -132,44 +132,26 @@ function App() {
 
             {!searchState.loading && searchState.topResult && (
               <>
-                <FeaturedAnswer
-                  result={searchState.topResult}
-                  answer={searchState.answer}
-                  isFavorite={isFavorite(searchState.topResult.file, searchState.topResult.start_seconds)}
-                  onToggleFavorite={() => {
-                    const r = searchState.topResult!
-                    if (isFavorite(r.file, r.start_seconds)) {
-                      removeFavorite(`${r.file}_${r.start_seconds}`)
+                {searchState.answer && (
+                  <AnswerBox answer={searchState.answer} />
+                )}
+                <ResultList
+                  results={[searchState.topResult, ...searchState.similarResults]}
+                  isFavorite={isFavorite}
+                  onToggleFavorite={(result) => {
+                    if (isFavorite(result.file, result.start_seconds)) {
+                      removeFavorite(`${result.file}_${result.start_seconds}`)
                     } else {
                       addFavorite({
-                        text: r.text,
-                        file: r.file,
-                        start_time: r.start_time,
-                        start_seconds: r.start_seconds,
-                        series: r.series || r.file.replace(/\.[^/.]+$/, '')
+                        text: result.text,
+                        file: result.file,
+                        start_time: result.start_time,
+                        start_seconds: result.start_seconds,
+                        series: result.series || result.file.replace(/\.[^/.]+$/, '')
                       })
                     }
                   }}
                 />
-                {searchState.similarResults.length > 0 && (
-                  <ResultList
-                    results={searchState.similarResults}
-                    isFavorite={isFavorite}
-                    onToggleFavorite={(result) => {
-                      if (isFavorite(result.file, result.start_seconds)) {
-                        removeFavorite(`${result.file}_${result.start_seconds}`)
-                      } else {
-                        addFavorite({
-                          text: result.text,
-                          file: result.file,
-                          start_time: result.start_time,
-                          start_seconds: result.start_seconds,
-                          series: result.series || result.file.replace(/\.[^/.]+$/, '')
-                        })
-                      }
-                    }}
-                  />
-                )}
               </>
             )}
           </>

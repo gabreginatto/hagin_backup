@@ -47,3 +47,24 @@ export async function getAudioUrl(filename: string): Promise<string> {
   const data = await response.json()
   return data.url
 }
+
+export async function summarizeApi(text: string, file: string, startTime: string): Promise<{ summary: string }> {
+  const response = await fetch(`${API_BASE}/api/summarize`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      text,
+      file,
+      start_time: startTime
+    }),
+  })
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ detail: 'Summarize failed' }))
+    throw new Error(error.detail || 'Summarize failed')
+  }
+
+  return response.json()
+}
