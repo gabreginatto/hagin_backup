@@ -29,6 +29,7 @@ function App() {
   })
   const [hasSearched, setHasSearched] = useState(false)
   const [viewMode, setViewMode] = useState<ViewMode>('search')
+  const [queryHistory, setQueryHistory] = useState<string[]>([])
   const { favorites, addFavorite, removeFavorite, isFavorite } = useFavorites()
 
   const handleSearch = useCallback(async (query: string) => {
@@ -38,8 +39,7 @@ function App() {
     setHasSearched(true)
 
     try {
-      // @ts-ignore - The api might have changed slightly but we just want these fields
-      const response = await searchApi(query)
+      const response = await searchApi(query, queryHistory)
       setSearchState({
         loading: false,
         topResult: response.top_result || null,
@@ -47,6 +47,8 @@ function App() {
         answer: response.answer || null,
         error: null,
       })
+      // Append to query history after successful search
+      setQueryHistory(prev => [...prev, query])
     } catch (err) {
       setSearchState(prev => ({
         ...prev,
@@ -54,6 +56,12 @@ function App() {
         error: err instanceof Error ? err.message : 'Search failed',
       }))
     }
+  }, [queryHistory])
+
+  const handleClearContext = useCallback(() => {
+    setQueryHistory([])
+    setSearchState({ loading: false, topResult: null, similarResults: [], answer: null, error: null })
+    setHasSearched(false)
   }, [])
 
   return (
@@ -84,7 +92,12 @@ function App() {
         ) : (
           <>
             <section className="search-section">
-              <SearchInput onSearch={handleSearch} loading={searchState.loading} />
+              <SearchInput
+                onSearch={handleSearch}
+                loading={searchState.loading}
+                queryHistory={queryHistory}
+                onClearContext={handleClearContext}
+              />
 
               {!hasSearched && (
                 <div className="welcome-message">

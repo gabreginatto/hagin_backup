@@ -16,13 +16,17 @@ export interface SearchResponse {
   similar_results: SearchResult[]
 }
 
-export async function searchApi(query: string): Promise<SearchResponse> {
+export async function searchApi(query: string, queryHistory?: string[]): Promise<SearchResponse> {
   const response = await fetch(`${API_BASE}/api/search`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ query }),
+    body: JSON.stringify({
+      query,
+      query_history: queryHistory,
+      top_k: 20
+    }),
   })
 
   if (!response.ok) {

@@ -2,6 +2,7 @@ import os
 import json
 import datetime
 from pathlib import Path
+from typing import Optional, List
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -73,6 +74,7 @@ except Exception as e:
 # --- MODELS ---
 class SearchRequest(BaseModel):
     query: str
+    query_history: Optional[List[str]] = None  # Full chain: ["faith", "healing"]
     top_k: int = 20
 
 # --- ROUTES ---
@@ -92,10 +94,34 @@ async def search(request: SearchRequest):
         raise HTTPException(status_code=503, detail="Search index not ready")
 
     try:
+        # 0. Handle query refinement if there's history
+        search_query = request.query
+        if request.query_history and len(request.query_history) > 0:
+            try:
+                rewriter = genai.GenerativeModel('gemini-2.5-flash-lite')
+                history_text = " -> ".join(f'"{q}"' for q in request.query_history)
+                prompt = f"""You are a search query optimizer for a sermon archive.
+The user has been refining their search with this chain:
+{history_text} -> "{request.query}"
+
+Combine these into a single, concise keyword search query.
+Example:
+  Chain: "faith" -> "healing" -> "back pain"
+  Output: "faith healing back pain"
+
+Output only the new query string, nothing else."""
+
+                rewrite_response = rewriter.generate_content(prompt)
+                search_query = rewrite_response.text.strip().strip('"')
+                print(f"Query rewrite: {history_text} + '{request.query}' -> '{search_query}'")
+            except Exception as e:
+                print(f"Query rewrite failed, using fallback: {e}")
+                search_query = " ".join(request.query_history + [request.query])
+
         # 1. Embed the query using Gemini
         result = genai.embed_content(
             model="models/text-embedding-004",
-            content=request.query,
+            content=search_query,
             task_type="retrieval_query"
         )
         query_vector = result['embedding']
