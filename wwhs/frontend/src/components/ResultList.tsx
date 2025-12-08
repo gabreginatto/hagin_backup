@@ -88,7 +88,7 @@ interface ResultCardProps {
 
 function ResultCard({ result, isFavorite, onToggleFavorite, isExpanded, onExpand, summary, loadingSummary }: ResultCardProps) {
   const [isLoading, setIsLoading] = useState(false)
-  const { isPlaying, play, pause, skip, cycleSpeed, currentSpeed } = useAudio()
+  const { isPlaying, play, pause, skip, cycleSpeed, playbackRate, currentTime } = useAudio()
 
   const audioId = `result-${result.file}-${result.start_seconds}`
   const playing = isPlaying(audioId)
@@ -171,29 +171,30 @@ function ResultCard({ result, isFavorite, onToggleFavorite, isExpanded, onExpand
           )}
         </div>
 
-        {/* Advanced Audio Player - shows when expanded or playing */}
+        {/* Sleek Voice Note Audio Player */}
         {showAdvancedControls && (
-          <div className="audio-player">
-            {/* Skip Back Button */}
+          <div className="audio-player-sleek">
+            {/* Skip Back 30s */}
             <button
-              className="skip-button"
-              onClick={(e) => handleSkip(e, -10)}
+              className="sleek-skip-btn"
+              onClick={(e) => handleSkip(e, -30)}
               disabled={!playing}
-              aria-label="Skip back 10 seconds"
+              aria-label="Skip back 30 seconds"
             >
-              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
                 <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
-                <text x="12" y="15" fontSize="7" textAnchor="middle" fill="currentColor">10</text>
               </svg>
+              <span>30</span>
             </button>
 
+            {/* Play/Pause Button */}
             <button
-              className={`player-play-button ${playing ? 'playing' : ''}`}
+              className={`sleek-play-btn ${playing ? 'playing' : ''}`}
               onClick={handlePlay}
               aria-label={playing ? 'Pause' : 'Play'}
             >
               {isLoading ? (
-                <div className="button-loading" />
+                <div className="sleek-loading" />
               ) : playing ? (
                 <svg viewBox="0 0 24 24" fill="currentColor">
                   <rect x="6" y="4" width="4" height="16" rx="1" />
@@ -206,45 +207,48 @@ function ResultCard({ result, isFavorite, onToggleFavorite, isExpanded, onExpand
               )}
             </button>
 
-            {/* Skip Forward Button */}
+            {/* Skip Forward 30s */}
             <button
-              className="skip-button"
+              className="sleek-skip-btn"
               onClick={(e) => handleSkip(e, 30)}
               disabled={!playing}
               aria-label="Skip forward 30 seconds"
             >
-              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
                 <path d="M12 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z"/>
-                <text x="12" y="15" fontSize="7" textAnchor="middle" fill="currentColor">30</text>
               </svg>
+              <span>30</span>
             </button>
 
-            <div className="player-content">
-              {/* Visualizer when playing */}
-              <div className={`visualizer ${playing ? 'active' : ''}`}>
-                <div className="bar"></div>
-                <div className="bar"></div>
-                <div className="bar"></div>
-                <div className="bar"></div>
-                <div className="bar"></div>
-                <div className="bar"></div>
-                <div className="bar"></div>
-                <div className="bar"></div>
-              </div>
-
-              <div className="player-info">
-                <span className="player-status">{playing ? 'Now Playing' : 'Click to play'}</span>
-                <span className="player-start">Starting at {formatTime(result.start_seconds)}</span>
-              </div>
+            {/* Waveform Visualizer - Hero Element */}
+            <div className={`sleek-visualizer ${playing ? 'active' : ''}`}>
+              <div className="bar" style={{ height: '35%' }}></div>
+              <div className="bar" style={{ height: '55%' }}></div>
+              <div className="bar" style={{ height: '75%' }}></div>
+              <div className="bar" style={{ height: '45%' }}></div>
+              <div className="bar" style={{ height: '90%' }}></div>
+              <div className="bar" style={{ height: '60%' }}></div>
+              <div className="bar" style={{ height: '80%' }}></div>
+              <div className="bar" style={{ height: '50%' }}></div>
+              <div className="bar" style={{ height: '95%' }}></div>
+              <div className="bar" style={{ height: '65%' }}></div>
+              <div className="bar" style={{ height: '85%' }}></div>
+              <div className="bar" style={{ height: '40%' }}></div>
+              <div className="bar" style={{ height: '70%' }}></div>
+              <div className="bar" style={{ height: '55%' }}></div>
+              <div className="bar" style={{ height: '30%' }}></div>
             </div>
 
-            {/* Speed Control Button */}
+            {/* Timer */}
+            <span className="sleek-time">{formatTime(playing ? currentTime : result.start_seconds)}</span>
+
+            {/* Speed Control */}
             <button
-              className="speed-button"
+              className="sleek-speed-btn"
               onClick={handleSpeed}
-              aria-label={`Playback speed ${currentSpeed}x`}
+              aria-label={`Playback speed ${playbackRate}x`}
             >
-              {currentSpeed}x
+              {playbackRate}x
             </button>
           </div>
         )}
@@ -267,12 +271,14 @@ function ResultCard({ result, isFavorite, onToggleFavorite, isExpanded, onExpand
         )}
       </div>
 
-      {/* Expand indicator */}
-      <div className={`expand-indicator ${isExpanded ? 'expanded' : ''}`}>
-        <svg viewBox="0 0 24 24" width="16" height="16">
-          <path d="M7 10l5 5 5-5z" fill="currentColor"/>
-        </svg>
-      </div>
+      {/* Expand indicator - hidden when player is showing */}
+      {!showAdvancedControls && (
+        <div className={`expand-indicator ${isExpanded ? 'expanded' : ''}`}>
+          <svg viewBox="0 0 24 24" width="16" height="16">
+            <path d="M7 10l5 5 5-5z" fill="currentColor"/>
+          </svg>
+        </div>
+      )}
     </div>
   )
 }

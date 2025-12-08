@@ -178,16 +178,20 @@
   opacity: 0.8;
 }
 
-/* Audio Player (Advanced Controls) */
-.audio-player {
+/* Sleek Voice Note Audio Player */
+.audio-player-sleek {
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: rgba(0, 0, 0, 0.2);
-  padding: 12px;
-  border-radius: var(--radius-card);
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 8px 12px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
   margin-top: 12px;
+  height: 48px;
   animation: fadeIn 0.2s ease;
+  flex-wrap: nowrap;
+  overflow: hidden;
 }
 
 @keyframes fadeIn {
@@ -195,11 +199,12 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-.player-play-button {
-  width: 48px;
-  height: 48px;
-  background: var(--text-white);
-  color: black;
+/* Sleek Play Button */
+.sleek-play-btn {
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  color: var(--text-white);
   border-radius: 50%;
   border: none;
   display: flex;
@@ -207,150 +212,160 @@
   justify-content: center;
   flex-shrink: 0;
   cursor: pointer;
-  transition: transform 0.1s ease;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.15s ease;
+  padding: 0;
 }
 
-.player-play-button:active {
-  transform: scale(0.95);
+.sleek-play-btn:hover {
+  color: var(--accent);
 }
 
-.player-play-button.playing {
-  background: var(--accent);
-  color: white;
+.sleek-play-btn:active {
+  transform: scale(0.92);
 }
 
-.player-play-button svg {
-  width: 20px;
-  height: 20px;
+.sleek-play-btn.playing {
+  color: var(--accent);
+}
+
+.sleek-play-btn svg {
+  width: 18px;
+  height: 18px;
   fill: currentColor;
 }
 
-.button-loading {
-  width: 20px;
-  height: 20px;
-  border: 2px solid rgba(0, 0, 0, 0.2);
+.sleek-loading {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
   border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
 
-/* Skip buttons */
-.skip-button {
-  width: 36px;
-  height: 36px;
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text-gray);
-  border-radius: 50%;
-  border: none;
+/* Sleek Visualizer - Hero Element */
+.sleek-visualizer {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.skip-button:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.2);
-  color: var(--text-white);
-}
-
-.skip-button:disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
-}
-
-.skip-button svg {
-  width: 18px;
-  height: 18px;
-}
-
-/* Player content area */
-.player-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
+  gap: 3px;
+  height: 32px;
   min-width: 0;
 }
 
-/* Visualizer */
-.visualizer {
-  height: 20px;
-  display: flex;
-  align-items: flex-end;
-  gap: 3px;
-}
-
-.bar {
-  flex: 1;
-  background: #333;
-  height: 4px;
-  border-radius: 2px;
-  transition: all 0.2s ease;
-  will-change: height;
-}
-
-.visualizer.active .bar {
-  background: var(--accent);
-  animation: equalizer 1s ease-in-out infinite;
-}
-
-.visualizer.active .bar:nth-child(1) { animation-duration: 0.6s; }
-.visualizer.active .bar:nth-child(2) { animation-duration: 0.9s; }
-.visualizer.active .bar:nth-child(3) { animation-duration: 1.1s; animation-name: equalizerHigh; }
-.visualizer.active .bar:nth-child(4) { animation-duration: 0.7s; }
-.visualizer.active .bar:nth-child(5) { animation-duration: 1.0s; animation-name: equalizerHigh; }
-.visualizer.active .bar:nth-child(6) { animation-duration: 0.8s; }
-.visualizer.active .bar:nth-child(7) { animation-duration: 1.2s; }
-.visualizer.active .bar:nth-child(8) { animation-duration: 0.75s; }
-
-@keyframes equalizer {
-  0%, 100% { height: 4px; }
-  50% { height: 16px; }
-}
-
-@keyframes equalizerHigh {
-  0%, 100% { height: 4px; }
-  50% { height: 20px; }
-}
-
-.player-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.player-status {
-  font-size: 0.85rem;
-  color: var(--text-white);
-  font-weight: 500;
-}
-
-.player-start {
-  font-size: 0.7rem;
-  color: var(--text-gray);
-}
-
-/* Speed button */
-.speed-button {
-  min-width: 44px;
-  height: 28px;
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text-white);
-  border-radius: var(--radius-pill);
-  border: none;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
+.sleek-visualizer .bar {
+  width: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1.5px;
+  transition: background 0.2s ease;
   flex-shrink: 0;
 }
 
-.speed-button:hover {
-  background: rgba(255, 255, 255, 0.2);
+.sleek-visualizer.active .bar {
+  background: var(--accent);
+  animation: sleekEqualizer 0.8s ease-in-out infinite;
+}
+
+.sleek-visualizer.active .bar:nth-child(1) { animation-duration: 0.65s; animation-delay: 0s; }
+.sleek-visualizer.active .bar:nth-child(2) { animation-duration: 0.85s; animation-delay: 0.05s; }
+.sleek-visualizer.active .bar:nth-child(3) { animation-duration: 0.7s; animation-delay: 0.1s; }
+.sleek-visualizer.active .bar:nth-child(4) { animation-duration: 0.9s; animation-delay: 0.03s; }
+.sleek-visualizer.active .bar:nth-child(5) { animation-duration: 0.6s; animation-delay: 0.08s; }
+.sleek-visualizer.active .bar:nth-child(6) { animation-duration: 0.75s; animation-delay: 0.12s; }
+.sleek-visualizer.active .bar:nth-child(7) { animation-duration: 0.95s; animation-delay: 0.02s; }
+.sleek-visualizer.active .bar:nth-child(8) { animation-duration: 0.7s; animation-delay: 0.07s; }
+.sleek-visualizer.active .bar:nth-child(9) { animation-duration: 0.55s; animation-delay: 0.15s; }
+.sleek-visualizer.active .bar:nth-child(10) { animation-duration: 0.8s; animation-delay: 0.04s; }
+.sleek-visualizer.active .bar:nth-child(11) { animation-duration: 0.65s; animation-delay: 0.11s; }
+.sleek-visualizer.active .bar:nth-child(12) { animation-duration: 0.85s; animation-delay: 0.06s; }
+.sleek-visualizer.active .bar:nth-child(13) { animation-duration: 0.72s; animation-delay: 0.09s; }
+.sleek-visualizer.active .bar:nth-child(14) { animation-duration: 0.88s; animation-delay: 0.01s; }
+.sleek-visualizer.active .bar:nth-child(15) { animation-duration: 0.78s; animation-delay: 0.13s; }
+
+@keyframes sleekEqualizer {
+  0%, 100% {
+    transform: scaleY(0.3);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* Timer */
+.sleek-time {
+  font-size: 0.8rem;
+  color: var(--text-gray);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  min-width: 36px;
+  text-align: center;
+}
+
+/* Speed Button */
+.sleek-speed-btn {
+  min-width: 36px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-gray);
+  border-radius: 12px;
+  border: none;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  padding: 0 8px;
+}
+
+.sleek-speed-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text-white);
+}
+
+.sleek-speed-btn:active {
+  transform: scale(0.95);
+}
+
+/* Skip Buttons */
+.sleek-skip-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  background: transparent;
+  color: var(--text-gray);
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.sleek-skip-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.sleek-skip-btn span {
+  font-size: 0.55rem;
+  font-weight: 600;
+}
+
+.sleek-skip-btn:hover:not(:disabled) {
+  color: var(--text-white);
+}
+
+.sleek-skip-btn:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.sleek-skip-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
 }
 
 /* Summary Section */
