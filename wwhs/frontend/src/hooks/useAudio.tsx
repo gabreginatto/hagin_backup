@@ -7,20 +7,27 @@ interface AudioState {
   playbackRate: number
   currentTime: number
   duration: number
+  currentTrackFile: string | null
+  currentTrackStartTime: number
 }
 
 interface AudioContextValue {
   currentPlayingId: string | null
   isPlaying: (id: string) => boolean
-  play: (id: string, url: string, startSeconds?: number) => Promise<void>
+  play: (id: string, url: string, startSeconds?: number, trackFile?: string) => Promise<void>
   pause: () => void
+  resume: () => void
   stop: () => void
   skip: (seconds: number) => void
+  seek: (time: number) => void
   setSpeed: (rate: number) => void
   cycleSpeed: () => void
   playbackRate: number
   currentTime: number
   duration: number
+  currentTrackFile: string | null
+  currentTrackStartTime: number
+  isCurrentlyPlaying: boolean
 }
 
 const SPEED_OPTIONS = [1, 1.25, 1.5, 2]
@@ -34,7 +41,9 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     audio: null,
     playbackRate: 1,
     currentTime: 0,
-    duration: 0
+    duration: 0,
+    currentTrackFile: null,
+    currentTrackStartTime: 0
   })
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
@@ -50,7 +59,9 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       audio: null,
       playbackRate: 1,
       currentTime: 0,
-      duration: 0
+      duration: 0,
+      currentTrackFile: null,
+      currentTrackStartTime: 0
     })
   }, [])
 
@@ -61,9 +72,24 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     setState(prev => ({ ...prev, isPlaying: false }))
   }, [])
 
+  const resume = useCallback(async () => {
+    if (audioRef.current) {
+      await audioRef.current.play()
+      setState(prev => ({ ...prev, isPlaying: true }))
+    }
+  }, [])
+
   const skip = useCallback((seconds: number) => {
     if (audioRef.current) {
       const newTime = Math.max(0, Math.min(audioRef.current.duration, audioRef.current.currentTime + seconds))
+      audioRef.current.currentTime = newTime
+      setState(prev => ({ ...prev, currentTime: newTime }))
+    }
+  }, [])
+
+  const seek = useCallback((time: number) => {
+    if (audioRef.current) {
+      const newTime = Math.max(0, Math.min(audioRef.current.duration || time, time))
       audioRef.current.currentTime = newTime
       setState(prev => ({ ...prev, currentTime: newTime }))
     }
@@ -88,7 +114,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
-  const play = useCallback(async (id: string, url: string, startSeconds?: number) => {
+  const play = useCallback(async (id: string, url: string, startSeconds?: number, trackFile?: string) => {
     // If same audio is playing, just resume
     if (state.currentId === id && audioRef.current) {
       await audioRef.current.play()
@@ -137,7 +163,9 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       isPlaying: true,
       currentId: id,
       audio,
-      currentTime: startSeconds || 0
+      currentTime: startSeconds || 0,
+      currentTrackFile: trackFile || null,
+      currentTrackStartTime: startSeconds || 0
     }))
 
     await audio.play()
@@ -153,13 +181,18 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       isPlaying,
       play,
       pause,
+      resume,
       stop,
       skip,
+      seek,
       setSpeed,
       cycleSpeed,
       playbackRate: state.playbackRate,
       currentTime: state.currentTime,
-      duration: state.duration
+      duration: state.duration,
+      currentTrackFile: state.currentTrackFile,
+      currentTrackStartTime: state.currentTrackStartTime,
+      isCurrentlyPlaying: state.isPlaying
     }}>
       {children}
     </AudioContext.Provider>

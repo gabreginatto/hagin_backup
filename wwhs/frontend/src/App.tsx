@@ -1,67 +1,72 @@
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useRef, useEffect } from 'react'
 import './App.css'
 import SearchInput from './components/SearchInput'
-import AnswerBox from './components/FeaturedAnswer'
 import ResultList from './components/ResultList'
 import { FavoritesSection } from './components/FavoritesSection'
+import { GlobalAudioPlayer } from './components/GlobalAudioPlayer'
 import { useFavorites } from './hooks/useFavorites'
 import { AudioProvider } from './hooks/useAudio'
 import { searchApi } from './api'
 import type { SearchResult } from './api'
 
-interface SearchState {
-  loading: boolean
-  topResult: SearchResult | null
-  similarResults: SearchResult[]
+interface ConversationTurn {
+  id: string
+  query: string
   answer: string | null
-  error: string | null
+  results: SearchResult[]
+  timestamp: Date
 }
 
 type ViewMode = 'search' | 'favorites'
 
 function App() {
-  const [searchState, setSearchState] = useState<SearchState>({
-    loading: false,
-    topResult: null,
-    similarResults: [],
-    answer: null,
-    error: null,
-  })
-  const [hasSearched, setHasSearched] = useState(false)
+  const [conversation, setConversation] = useState<ConversationTurn[]>([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [viewMode, setViewMode] = useState<ViewMode>('search')
-  const [queryHistory, setQueryHistory] = useState<string[]>([])
+  const [expandedResults, setExpandedResults] = useState<string | null>(null)
   const { favorites, addFavorite, removeFavorite, isFavorite } = useFavorites()
+  const conversationEndRef = useRef<HTMLDivElement>(null)
+
+  // Auto-scroll to bottom when new messages arrive
+  useEffect(() => {
+    if (conversationEndRef.current) {
+      conversationEndRef.current.scrollIntoView({ behavior: 'smooth' })
+    }
+  }, [conversation, loading])
+
+  const queryHistory = conversation.map(turn => turn.query)
 
   const handleSearch = useCallback(async (query: string) => {
     if (!query.trim()) return
 
-    setSearchState(prev => ({ ...prev, loading: true, error: null }))
-    setHasSearched(true)
+    setLoading(true)
+    setError(null)
 
     try {
       const response = await searchApi(query, queryHistory)
-      setSearchState({
-        loading: false,
-        topResult: response.top_result || null,
-        similarResults: response.similar_results || [],
+      const newTurn: ConversationTurn = {
+        id: `turn-${Date.now()}`,
+        query,
         answer: response.answer || null,
-        error: null,
-      })
-      // Append to query history after successful search
-      setQueryHistory(prev => [...prev, query])
+        results: response.top_result
+          ? [response.top_result, ...(response.similar_results || [])]
+          : response.similar_results || [],
+        timestamp: new Date(),
+      }
+      setConversation(prev => [...prev, newTurn])
+      setExpandedResults(newTurn.id) // Auto-expand latest results
     } catch (err) {
-      setSearchState(prev => ({
-        ...prev,
-        loading: false,
-        error: err instanceof Error ? err.message : 'Search failed',
-      }))
+      setError(err instanceof Error ? err.message : 'Search failed')
+    } finally {
+      setLoading(false)
     }
   }, [queryHistory])
 
   const handleClearContext = useCallback(() => {
-    setQueryHistory([])
-    setSearchState({ loading: false, topResult: null, similarResults: [], answer: null, error: null })
-    setHasSearched(false)
+    setConversation([])
+    setError(null)
+    setExpandedResults(null)
   }, [])
 
   return (
@@ -90,71 +95,114 @@ function App() {
             onRemove={removeFavorite}
           />
         ) : (
-          <>
-            <section className="search-section">
-              <SearchInput
-                onSearch={handleSearch}
-                loading={searchState.loading}
-                queryHistory={queryHistory}
-                onClearContext={handleClearContext}
-              />
+          <div className="chat-container">
+            {/* Welcome message when no conversation */}
+            {conversation.length === 0 && !loading && (
+              <div className="welcome-message">
+                <p className="welcome-text">
+                  Search through Kenneth Hagin's teachings with AI-powered semantic search.
+                </p>
+                <div className="welcome-hints">
+                  <button className="hint" onClick={() => handleSearch("What is faith?")}>"What is faith?"</button>
+                  <button className="hint" onClick={() => handleSearch("How to receive healing")}>"How to receive healing"</button>
+                  <button className="hint" onClick={() => handleSearch("Authority of the believer")}>"Authority of the believer"</button>
+                </div>
+              </div>
+            )}
 
-              {!hasSearched && (
-                <div className="welcome-message">
-                  <p className="welcome-text">
-                    Search through Kenneth Hagin's teachings with AI-powered semantic search.
-                  </p>
-                  <div className="welcome-hints">
-                    <button className="hint" onClick={() => handleSearch("What is faith?")}>"What is faith?"</button>
-                    <button className="hint" onClick={() => handleSearch("How to receive healing")}>"How to receive healing"</button>
-                    <button className="hint" onClick={() => handleSearch("Authority of the believer")}>"Authority of the believer"</button>
+            {/* Conversation thread */}
+            <div className="conversation-thread">
+              {conversation.map((turn) => (
+                <div key={turn.id} className="conversation-turn">
+                  {/* User query bubble */}
+                  <div className="chat-bubble user-bubble">
+                    <span className="bubble-text">{turn.query}</span>
+                  </div>
+
+                  {/* AI response */}
+                  <div className="chat-bubble ai-bubble">
+                    {turn.answer && (
+                      <p className="ai-answer">{turn.answer}</p>
+                    )}
+
+                    {/* Sources toggle */}
+                    {turn.results.length > 0 && (
+                      <button
+                        className={`sources-toggle ${expandedResults === turn.id ? 'expanded' : ''}`}
+                        onClick={() => setExpandedResults(expandedResults === turn.id ? null : turn.id)}
+                      >
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        <span>{turn.results.length} sources</span>
+                        <svg className="chevron" viewBox="0 0 24 24" width="16" height="16">
+                          <path d="M7 10l5 5 5-5z" fill="currentColor"/>
+                        </svg>
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Expandable results */}
+                  {expandedResults === turn.id && turn.results.length > 0 && (
+                    <div className="turn-results">
+                      <ResultList
+                        results={turn.results}
+                        isFavorite={isFavorite}
+                        onToggleFavorite={(result) => {
+                          if (isFavorite(result.file, result.start_seconds)) {
+                            removeFavorite(`${result.file}_${result.start_seconds}`)
+                          } else {
+                            addFavorite({
+                              text: result.text,
+                              file: result.file,
+                              start_time: result.start_time,
+                              start_seconds: result.start_seconds,
+                              series: result.series || result.file.replace(/\.[^/.]+$/, '')
+                            })
+                          }
+                        }}
+                      />
+                    </div>
+                  )}
+                </div>
+              ))}
+
+              {/* Loading state */}
+              {loading && (
+                <div className="conversation-turn">
+                  <div className="chat-bubble ai-bubble loading">
+                    <div className="typing-indicator">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
                   </div>
                 </div>
               )}
-            </section>
 
-            {searchState.error && (
-              <div className="error-message">
-                {searchState.error}
-              </div>
-            )}
-
-            {searchState.loading && (
-              <div className="loading-state">
-                <div className="loading-radio">
-                  <div className="radio-waves">
-                    <span /><span /><span />
-                  </div>
+              {/* Error state */}
+              {error && (
+                <div className="error-message">
+                  {error}
                 </div>
-                <p className="loading-text">Searching Archives...</p>
-              </div>
-            )}
+              )}
 
-            {!searchState.loading && searchState.topResult && (
-              <>
-                {searchState.answer && (
-                  <AnswerBox answer={searchState.answer} />
-                )}
-                <ResultList
-                  results={[searchState.topResult, ...searchState.similarResults]}
-                  isFavorite={isFavorite}
-                  onToggleFavorite={(result) => {
-                    if (isFavorite(result.file, result.start_seconds)) {
-                      removeFavorite(`${result.file}_${result.start_seconds}`)
-                    } else {
-                      addFavorite({
-                        text: result.text,
-                        file: result.file,
-                        start_time: result.start_time,
-                        start_seconds: result.start_seconds,
-                        series: result.series || result.file.replace(/\.[^/.]+$/, '')
-                      })
-                    }
-                  }}
+              <div ref={conversationEndRef} />
+            </div>
+
+            {/* Fixed Footer: Global Player + Search Input */}
+            <div className="fixed-footer">
+              <GlobalAudioPlayer />
+              <div className="chat-input-container">
+                <SearchInput
+                  onSearch={handleSearch}
+                  loading={loading}
+                  queryHistory={queryHistory}
+                  onClearContext={handleClearContext}
                 />
-              </>
-            )}
-          </>
+              </div>
+            </div>
+          </div>
         )}
       </main>
 
