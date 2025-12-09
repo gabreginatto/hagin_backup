@@ -4,9 +4,11 @@ import SearchInput from './components/SearchInput'
 import ResultList from './components/ResultList'
 import { FavoritesSection } from './components/FavoritesSection'
 import { GlobalAudioPlayer } from './components/GlobalAudioPlayer'
+import { UserProfile } from './components/UserProfile'
 import { useFavorites } from './hooks/useFavorites'
 import { useRecentQueries } from './hooks/useRecentQueries'
 import { AudioProvider } from './hooks/useAudio'
+import { AuthProvider, useAuth } from './contexts/AuthContext'
 import { searchApi } from './api'
 import type { SearchResult } from './api'
 
@@ -18,9 +20,9 @@ interface ConversationTurn {
   timestamp: Date
 }
 
-type ViewMode = 'search' | 'favorites'
+type ViewMode = 'search' | 'favorites' | 'profile'
 
-function App() {
+function AppContent() {
   const [conversation, setConversation] = useState<ConversationTurn[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -28,6 +30,7 @@ function App() {
   const [expandedResults, setExpandedResults] = useState<string | null>(null)
   const { favorites, addFavorite, removeFavorite, isFavorite } = useFavorites()
   const { recentQueries, saveQuery } = useRecentQueries()
+  const { user } = useAuth()
   const conversationEndRef = useRef<HTMLDivElement>(null)
 
   // Auto-scroll to bottom when new messages arrive
@@ -102,15 +105,34 @@ function App() {
             </svg>
             {favorites.length > 0 && <span className="favorites-count">{favorites.length}</span>}
           </button>
+          <button
+            className={`profile-nav-btn ${viewMode === 'profile' ? 'active' : ''}`}
+            onClick={() => setViewMode(viewMode === 'profile' ? 'search' : 'profile')}
+          >
+            {user?.photoURL ? (
+              <img src={user.photoURL} alt="" className="nav-avatar" />
+            ) : (
+              <svg viewBox="0 0 24 24" fill={viewMode === 'profile' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" width="20" height="20">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+              </svg>
+            )}
+          </button>
         </div>
       </header>
 
       <main className="app-main">
-        {viewMode === 'favorites' ? (
-          <FavoritesSection
-            favorites={favorites}
-            onRemove={removeFavorite}
-          />
+        {viewMode === 'profile' ? (
+          <UserProfile />
+        ) : viewMode === 'favorites' ? (
+          <div className="favorites-container">
+            <FavoritesSection
+              favorites={favorites}
+              onRemove={removeFavorite}
+            />
+            <div className="favorites-player-dock">
+              <GlobalAudioPlayer />
+            </div>
+          </div>
         ) : (
           <div className="chat-container">
             {/* Welcome message when no conversation */}
@@ -221,6 +243,14 @@ function App() {
       </footer>
     </div>
     </AudioProvider>
+  )
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
   )
 }
 

@@ -107,6 +107,39 @@
   padding: 0 4px;
 }
 
+/* Profile Nav Button */
+.profile-nav-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--text-gray);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+  padding: 0;
+  overflow: hidden;
+}
+
+.profile-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.profile-nav-btn.active {
+  color: var(--accent);
+}
+
+.nav-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+}
+
 .app-title {
   font-size: 2rem;
   /* Big but fits */
@@ -384,6 +417,40 @@
 
 .chat-input-container .search-form {
   margin: 0;
+}
+
+/* Favorites Container with Floating Player */
+.favorites-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  position: relative;
+  padding-bottom: 90px; /* Space for floating player */
+}
+
+.favorites-player-dock {
+  position: fixed;
+  bottom: calc(var(--safe-area-bottom) + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 440px;
+  z-index: 50;
+}
+
+/* Floating player style override for favorites view */
+.favorites-player-dock .docked-player {
+  border-radius: 16px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(
+    165deg,
+    rgba(38, 38, 42, 0.98) 0%,
+    rgba(24, 24, 28, 0.99) 100%
+  );
 }
 
 /* Animations */
