@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import './ResultList.css'
 import { getAudioUrl, summarizeApi, type SearchResult } from '../api'
 import { FavoriteButton } from './FavoriteButton'
@@ -17,8 +17,31 @@ export default function ResultList({ results, isFavorite, onToggleFavorite }: Re
   const [loadingSummary, setLoadingSummary] = useState<string | null>(null)
   const { play, isPlaying } = useAudio()
 
+  const carouselRef = useRef<HTMLDivElement>(null)
+  const sentinelRef = useRef<HTMLDivElement>(null)
+
   const visibleResults = results.slice(0, visibleCount)
   const hasMore = results.length > visibleCount
+
+  // IntersectionObserver for infinite scroll
+  useEffect(() => {
+    if (!sentinelRef.current || !hasMore) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && hasMore) {
+          setVisibleCount(prev => prev + 10)
+        }
+      },
+      {
+        threshold: 0.5,
+        root: carouselRef.current
+      }
+    )
+
+    observer.observe(sentinelRef.current)
+    return () => observer.disconnect()
+  }, [hasMore, visibleCount])
 
   // Find the selected result for the detail tray
   const selectedResult = selectedSummaryId
@@ -69,7 +92,7 @@ export default function ResultList({ results, isFavorite, onToggleFavorite }: Re
       <h3 className="result-list-title">Results</h3>
 
       {/* Horizontal Carousel */}
-      <div className="results-carousel">
+      <div className="results-carousel" ref={carouselRef}>
         {visibleResults.map((result, index) => {
           const cardId = `${result.file}-${result.start_seconds}`
           const audioId = `result-${result.file}-${result.start_seconds}`
@@ -79,6 +102,7 @@ export default function ResultList({ results, isFavorite, onToggleFavorite }: Re
             <ResultCard
               key={`${cardId}-${index}`}
               result={result}
+              sourceIndex={index + 1}
               isPlaying={playing}
               isSelected={selectedSummaryId === cardId}
               isFavorite={isFavorite?.(result.file, result.start_seconds) ?? false}
@@ -88,6 +112,14 @@ export default function ResultList({ results, isFavorite, onToggleFavorite }: Re
             />
           )
         })}
+        {/* Sentinel element for infinite scroll */}
+        {hasMore && (
+          <div
+            ref={sentinelRef}
+            className="scroll-sentinel"
+            aria-hidden="true"
+          />
+        )}
       </div>
 
       {/* Detail Tray - Shows AI Summary below carousel */}
@@ -117,21 +149,13 @@ export default function ResultList({ results, isFavorite, onToggleFavorite }: Re
           </div>
         </div>
       )}
-
-      {hasMore && (
-        <button
-          className="show-more-btn"
-          onClick={() => setVisibleCount(prev => prev + 10)}
-        >
-          Show More Results ({results.length - visibleCount} more)
-        </button>
-      )}
     </div>
   )
 }
 
 interface ResultCardProps {
   result: SearchResult
+  sourceIndex: number
   isPlaying: boolean
   isSelected: boolean
   isFavorite: boolean
@@ -142,6 +166,7 @@ interface ResultCardProps {
 
 function ResultCard({
   result,
+  sourceIndex,
   isPlaying,
   isSelected,
   isFavorite,
@@ -186,6 +211,9 @@ function ResultCard({
       className={`carousel-card ${isPlaying ? 'playing' : ''} ${isSelected ? 'selected' : ''}`}
       onClick={handlePlay}
     >
+      {/* Source Number Badge */}
+      <div className="card-source-badge">{sourceIndex}</div>
+
       {/* Series Badge */}
       <div className="card-badge">{seriesName}</div>
 

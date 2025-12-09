@@ -65,6 +65,31 @@
   border-color: rgba(255, 255, 255, 0.2);
 }
 
+/* Source Number Badge - Top Right Corner */
+.card-source-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    rgba(251, 146, 60, 0.25) 0%,
+    rgba(245, 158, 11, 0.2) 100%
+  );
+  color: #fbbf24;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: 'SF Mono', 'Menlo', 'Monaco', monospace;
+  border: 1px solid rgba(251, 146, 60, 0.35);
+  border-radius: 6px;
+  z-index: 2;
+}
+
 /* Series Badge */
 .card-badge {
   font-size: 0.65rem;
@@ -75,6 +100,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: calc(100% - 36px); /* Leave space for source badge */
 }
 
 /* Quote Text */
@@ -323,28 +349,11 @@
   100% { background-position: 200% 0; }
 }
 
-/* Show More Button */
-.show-more-btn {
-  width: 100%;
-  margin-top: 16px;
-  padding: 14px 24px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius-card, 12px);
-  color: var(--text-white);
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.show-more-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.15);
-}
-
-.show-more-btn:active {
-  transform: scale(0.98);
+/* Scroll Sentinel for Infinite Scroll */
+.scroll-sentinel {
+  min-width: 40px;
+  height: 100%;
+  flex-shrink: 0;
 }
 
 /* FavoriteButton size override for larger touch targets */

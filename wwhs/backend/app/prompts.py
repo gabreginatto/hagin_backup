@@ -26,7 +26,8 @@ DEEP_DIVE_TASK = """
 1. **Detailed but Structured:** The user asked to "Expand". Explain the 'Why' and 'How' of the concept.
 2. **Formatting:** Use short paragraphs and bold text to keep it readable on a phone screen. Do not write a wall of text.
 3. **Evidence:** You MUST include direct quotes from the provided excerpts to back up your points.
-4. **Connect the Dots:** Use transition phrases like "It's also important to notice..." or "A key example he gives is..."
+4. **Citations:** When quoting or referencing a source, add [1], [2], [3] etc. at the end matching the source order. Example: "Faith is the substance of things hoped for" [1].
+5. **Connect the Dots:** Use transition phrases like "It's also important to notice..." or "A key example he gives is..."
 """
 
 # 4. JSON FORMAT INSTRUCTIONS

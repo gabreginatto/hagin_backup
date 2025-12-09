@@ -1,17 +1,17 @@
 import { useState, useCallback, useRef, useEffect } from 'react'
-import ReactMarkdown from 'react-markdown'
 import './App.css'
 import SearchInput from './components/SearchInput'
 import ResultList from './components/ResultList'
 import { SuggestionChips } from './components/SuggestionChips'
+import { AnswerText } from './components/AnswerText'
 import { FavoritesSection } from './components/FavoritesSection'
 import { GlobalAudioPlayer } from './components/GlobalAudioPlayer'
 import { UserProfile } from './components/UserProfile'
 import { useFavorites } from './hooks/useFavorites'
 import { useRecentQueries } from './hooks/useRecentQueries'
-import { AudioProvider } from './hooks/useAudio'
+import { AudioProvider, useAudio } from './hooks/useAudio'
 import { AuthProvider, useAuth } from './contexts/AuthContext'
-import { searchApi } from './api'
+import { searchApi, getAudioUrl } from './api'
 import type { SearchResult } from './api'
 
 interface ConversationTurn {
@@ -35,6 +35,7 @@ function AppContent() {
   const { favorites, addFavorite, removeFavorite, isFavorite } = useFavorites()
   const { recentQueries, saveQuery } = useRecentQueries()
   const { user } = useAuth()
+  const { play } = useAudio()
   const conversationEndRef = useRef<HTMLDivElement>(null)
 
   // Auto-scroll to bottom when new messages arrive
@@ -85,6 +86,18 @@ function AppContent() {
     }
   }, [handleSearch])
 
+  // Handle citation clicks - play audio from source
+  const handleSourceClick = useCallback(async (result: SearchResult) => {
+    try {
+      // Use same ID format as ResultList so card shows "playing" state
+      const audioId = `result-${result.file}-${result.start_seconds}`
+      const url = await getAudioUrl(result.file)
+      await play(audioId, url, result.start_seconds, result.file)
+    } catch (err) {
+      console.error('Failed to play source:', err)
+    }
+  }, [play])
+
   const handleClearContext = useCallback(() => {
     setConversation([])
     setError(null)
@@ -92,7 +105,6 @@ function AppContent() {
   }, [])
 
   return (
-    <AudioProvider>
     <div className="app">
       <header className="app-header">
         <div className="header-content">
@@ -188,7 +200,11 @@ function AppContent() {
                   <div className="chat-bubble ai-bubble">
                     {turn.answer && (
                       <div className="ai-answer">
-                        <ReactMarkdown>{turn.answer}</ReactMarkdown>
+                        <AnswerText
+                          text={turn.answer}
+                          results={turn.results}
+                          onSourceClick={handleSourceClick}
+                        />
                       </div>
                     )}
                   </div>
@@ -267,14 +283,15 @@ function AppContent() {
         <p>Powered by faith and vectors</p>
       </footer>
     </div>
-    </AudioProvider>
   )
 }
 
 function App() {
   return (
     <AuthProvider>
-      <AppContent />
+      <AudioProvider>
+        <AppContent />
+      </AudioProvider>
     </AuthProvider>
   )
 }
