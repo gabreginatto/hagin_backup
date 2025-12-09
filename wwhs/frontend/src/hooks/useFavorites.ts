@@ -1,34 +1,69 @@
 import { useState, useEffect, useCallback } from 'react'
+import { collection, onSnapshot, setDoc, deleteDoc, doc } from 'firebase/firestore'
+import { db, firebaseEnabled } from '../config/firebase'
+import { useAuth } from '../contexts/AuthContext'
 import type { FavoriteItem } from '../utils/favorites'
 import {
   getFavorites,
-  saveFavorite,
-  removeFavorite,
-  isFavorite
+  saveFavorite as saveToLocalStorage,
+  removeFavorite as removeFromLocalStorage
 } from '../utils/favorites'
 
 export function useFavorites() {
+  const { user } = useAuth()
   const [favorites, setFavorites] = useState<FavoriteItem[]>([])
 
-  // Load on mount
   useEffect(() => {
-    setFavorites(getFavorites())
-  }, [])
+    // Only use Firestore if Firebase is enabled and user is logged in
+    if (firebaseEnabled && db && user) {
+      // Firestore realtime listener for logged-in users
+      const favoritesRef = collection(db, 'users', user.uid, 'favorites')
+      const unsubscribe = onSnapshot(favoritesRef, (snapshot) => {
+        const items = snapshot.docs.map(doc => ({
+          id: doc.id,
+          ...doc.data()
+        })) as FavoriteItem[]
+        // Sort by savedAt descending (newest first)
+        items.sort((a, b) => b.savedAt - a.savedAt)
+        setFavorites(items)
+      })
+      return unsubscribe
+    } else {
+      // localStorage for guests or when Firebase is disabled
+      setFavorites(getFavorites())
+    }
+  }, [user])
 
-  const addFavorite = useCallback((item: Omit<FavoriteItem, 'id' | 'savedAt'>) => {
-    const newItem = saveFavorite(item)
-    setFavorites(getFavorites())
+  const addFavorite = useCallback(async (item: Omit<FavoriteItem, 'id' | 'savedAt'>) => {
+    const id = `${item.file}_${item.start_seconds}`
+    const newItem: FavoriteItem = { ...item, id, savedAt: Date.now() }
+
+    if (user) {
+      // Firestore
+      await setDoc(doc(db, 'users', user.uid, 'favorites', id), newItem)
+    } else {
+      // localStorage
+      saveToLocalStorage(item)
+      setFavorites(getFavorites())
+    }
     return newItem
-  }, [])
+  }, [user])
 
-  const removeFavoriteById = useCallback((id: string) => {
-    removeFavorite(id)
-    setFavorites(getFavorites())
-  }, [])
+  const removeFavoriteById = useCallback(async (id: string) => {
+    if (user) {
+      // Firestore
+      await deleteDoc(doc(db, 'users', user.uid, 'favorites', id))
+    } else {
+      // localStorage
+      removeFromLocalStorage(id)
+      setFavorites(getFavorites())
+    }
+  }, [user])
 
   const checkIsFavorite = useCallback((file: string, startSeconds: number) => {
-    return isFavorite(file, startSeconds)
-  }, [])
+    const id = `${file}_${startSeconds}`
+    return favorites.some(f => f.id === id)
+  }, [favorites])
 
   return {
     favorites,
