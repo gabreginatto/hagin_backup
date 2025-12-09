@@ -16,13 +16,14 @@ interface TextSegment {
 }
 
 /**
- * Parses text to extract citation patterns like [1], [2], [3]
+ * Parses text to extract citation patterns like [1], [2], [3] or grouped [1, 2, 3]
  * Returns array of segments for rendering
  */
 function parseTextWithCitations(text: string): TextSegment[] {
   const segments: TextSegment[] = []
-  // Match [N] where N is 1 or more digits
-  const citationRegex = /\[(\d+)\]/g
+  // Match [N] or [N, N, N, ...] where N is 1 or more digits
+  // This handles both single citations [1] and grouped citations [1, 2, 3]
+  const citationRegex = /\[(\d+(?:\s*,\s*\d+)*)\]/g
 
   let lastIndex = 0
   let match
@@ -36,12 +37,18 @@ function parseTextWithCitations(text: string): TextSegment[] {
       })
     }
 
-    // Add the citation
-    segments.push({
-      type: 'citation',
-      content: match[0], // e.g., "[1]"
-      index: parseInt(match[1], 10) // 1-based index
-    })
+    // Parse all numbers from the citation (handles both [1] and [1, 2, 3])
+    const numbersStr = match[1]
+    const numbers = numbersStr.split(/\s*,\s*/).map(n => parseInt(n.trim(), 10))
+
+    // Add a citation segment for each number
+    for (const num of numbers) {
+      segments.push({
+        type: 'citation',
+        content: `[${num}]`,
+        index: num // 1-based index
+      })
+    }
 
     lastIndex = match.index + match[0].length
   }
