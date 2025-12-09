@@ -5,6 +5,7 @@ import ResultList from './components/ResultList'
 import { FavoritesSection } from './components/FavoritesSection'
 import { GlobalAudioPlayer } from './components/GlobalAudioPlayer'
 import { useFavorites } from './hooks/useFavorites'
+import { useRecentQueries } from './hooks/useRecentQueries'
 import { AudioProvider } from './hooks/useAudio'
 import { searchApi } from './api'
 import type { SearchResult } from './api'
@@ -26,6 +27,7 @@ function App() {
   const [viewMode, setViewMode] = useState<ViewMode>('search')
   const [expandedResults, setExpandedResults] = useState<string | null>(null)
   const { favorites, addFavorite, removeFavorite, isFavorite } = useFavorites()
+  const { recentQueries, saveQuery } = useRecentQueries()
   const conversationEndRef = useRef<HTMLDivElement>(null)
 
   // Auto-scroll to bottom when new messages arrive
@@ -42,6 +44,7 @@ function App() {
 
     setLoading(true)
     setError(null)
+    saveQuery(query) // Save to recent queries
 
     try {
       const response = await searchApi(query, queryHistory)
@@ -61,7 +64,7 @@ function App() {
     } finally {
       setLoading(false)
     }
-  }, [queryHistory])
+  }, [queryHistory, saveQuery])
 
   const handleClearContext = useCallback(() => {
     setConversation([])
@@ -77,15 +80,29 @@ function App() {
           <h1 className="app-title" onClick={() => setViewMode('search')} style={{ cursor: 'pointer' }}>WWHS</h1>
           <p className="app-subtitle">What Would Hagin Say</p>
         </div>
-        <button
-          className={`favorites-nav-btn ${viewMode === 'favorites' ? 'active' : ''}`}
-          onClick={() => setViewMode(viewMode === 'favorites' ? 'search' : 'favorites')}
-        >
-          <svg viewBox="0 0 24 24" fill={viewMode === 'favorites' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" width="20" height="20">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-          </svg>
-          {favorites.length > 0 && <span className="favorites-count">{favorites.length}</span>}
-        </button>
+        <div className="header-actions">
+          {/* New Chat Button - only show when there's a conversation */}
+          {conversation.length > 0 && viewMode === 'search' && (
+            <button
+              className="new-chat-btn"
+              onClick={handleClearContext}
+              title="New Chat"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
+                <path d="M12 5v14M5 12h14" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          )}
+          <button
+            className={`favorites-nav-btn ${viewMode === 'favorites' ? 'active' : ''}`}
+            onClick={() => setViewMode(viewMode === 'favorites' ? 'search' : 'favorites')}
+          >
+            <svg viewBox="0 0 24 24" fill={viewMode === 'favorites' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" width="20" height="20">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            {favorites.length > 0 && <span className="favorites-count">{favorites.length}</span>}
+          </button>
+        </div>
       </header>
 
       <main className="app-main">
@@ -103,9 +120,19 @@ function App() {
                   Search through Kenneth Hagin's teachings with AI-powered semantic search.
                 </p>
                 <div className="welcome-hints">
-                  <button className="hint" onClick={() => handleSearch("What is faith?")}>"What is faith?"</button>
-                  <button className="hint" onClick={() => handleSearch("How to receive healing")}>"How to receive healing"</button>
-                  <button className="hint" onClick={() => handleSearch("Authority of the believer")}>"Authority of the believer"</button>
+                  {recentQueries.length > 0 ? (
+                    // Show recent queries if available
+                    recentQueries.map((query, index) => (
+                      <button key={index} className="hint" onClick={() => handleSearch(query)}>"{query}"</button>
+                    ))
+                  ) : (
+                    // Show default hints for new users
+                    <>
+                      <button className="hint" onClick={() => handleSearch("What is faith?")}>What is faith?</button>
+                      <button className="hint" onClick={() => handleSearch("How to receive healing")}>How to receive healing</button>
+                      <button className="hint" onClick={() => handleSearch("Authority of the believer")}>Authority of the believer</button>
+                    </>
+                  )}
                 </div>
               </div>
             )}
@@ -125,25 +152,10 @@ function App() {
                       <p className="ai-answer">{turn.answer}</p>
                     )}
 
-                    {/* Sources toggle */}
-                    {turn.results.length > 0 && (
-                      <button
-                        className={`sources-toggle ${expandedResults === turn.id ? 'expanded' : ''}`}
-                        onClick={() => setExpandedResults(expandedResults === turn.id ? null : turn.id)}
-                      >
-                        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
-                          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                        </svg>
-                        <span>{turn.results.length} sources</span>
-                        <svg className="chevron" viewBox="0 0 24 24" width="16" height="16">
-                          <path d="M7 10l5 5 5-5z" fill="currentColor"/>
-                        </svg>
-                      </button>
-                    )}
                   </div>
 
-                  {/* Expandable results */}
-                  {expandedResults === turn.id && turn.results.length > 0 && (
+                  {/* Results - always show */}
+                  {turn.results.length > 0 && (
                     <div className="turn-results">
                       <ResultList
                         results={turn.results}
@@ -197,8 +209,6 @@ function App() {
                 <SearchInput
                   onSearch={handleSearch}
                   loading={loading}
-                  queryHistory={queryHistory}
-                  onClearContext={handleClearContext}
                 />
               </div>
             </div>

@@ -1,5 +1,13 @@
 {
   "projects": {
     "default": "hagin-480221"
+  },
+  "targets": {
+    "hagin-480221": {
+      "hosting": {
+        "production": ["hagin-480221"],
+        "test": ["wwhs-test"]
+      }
+    }
   }
 }

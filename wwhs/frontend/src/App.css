@@ -35,6 +35,37 @@
   flex: 1;
 }
 
+/* Header Actions Container */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* New Chat Button */
+.new-chat-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--text-gray);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.new-chat-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-white);
+}
+
+.new-chat-btn:active {
+  transform: scale(0.95);
+}
+
 /* Favorites Nav Button */
 .favorites-nav-btn {
   width: 44px;
@@ -348,7 +379,7 @@
 /* Chat Input Container */
 .chat-input-container {
   padding: 12px 20px calc(var(--safe-area-bottom) + 16px);
-  background: linear-gradient(to top, var(--bg) 70%, transparent);
+  background: var(--bg);
 }
 
 .chat-input-container .search-form {

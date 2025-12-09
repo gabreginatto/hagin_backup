@@ -34,6 +34,8 @@ origins = [
     "http://localhost:3000",
     "https://hagin-480221.web.app",
     "https://hagin-480221.firebaseapp.com",
+    "https://wwhs-test.web.app",  # Test site
+    "https://wwhs-test.firebaseapp.com",
 ]
 
 app.add_middleware(

@@ -1,60 +1,56 @@
-import { useState } from 'react'
-import type { FormEvent } from 'react'
+import { useState, useRef, useCallback } from 'react'
+import type { KeyboardEvent } from 'react'
 import './SearchInput.css'
 
 interface SearchInputProps {
   onSearch: (query: string) => void
   loading: boolean
-  queryHistory?: string[]
-  onClearContext?: () => void
 }
 
-export default function SearchInput({ onSearch, loading, queryHistory, onClearContext }: SearchInputProps) {
+export default function SearchInput({ onSearch, loading }: SearchInputProps) {
   const [query, setQuery] = useState('')
+  const inputRef = useRef<HTMLInputElement>(null)
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault()
+  const handleSearch = useCallback(() => {
     if (query.trim() && !loading) {
       onSearch(query.trim())
-      setQuery('')  // Clear input after search
+      setQuery('')
+      // Blur input to dismiss keyboard on mobile
+      inputRef.current?.blur()
+    }
+  }, [query, loading, onSearch])
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      handleSearch()
     }
   }
 
-  const hasContext = queryHistory && queryHistory.length > 0
-
   return (
-    <form className="search-form" onSubmit={handleSubmit}>
-      {hasContext && (
-        <div className="context-chips">
-          {queryHistory.map((q, i) => (
-            <span key={i} className="context-chip">{q}</span>
-          ))}
-          <button
-            type="button"
-            onClick={onClearContext}
-            className="clear-context"
-            aria-label="Start new search"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
-              <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-            </svg>
-          </button>
-        </div>
-      )}
+    <div className="search-form">
       <div className="search-container">
         <input
+          ref={inputRef}
           type="text"
+          inputMode="search"
           className="search-input"
-          placeholder={hasContext ? "Refine your search..." : "Ask a question..."}
+          placeholder="Ask a question..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={handleKeyDown}
           disabled={loading}
-          autoFocus
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="sentences"
+          spellCheck={false}
+          enterKeyHint="search"
         />
         <button
-          type="submit"
+          type="button"
           className="search-button"
           disabled={loading || !query.trim()}
+          onClick={handleSearch}
           aria-label="Search"
         >
           {loading ? (
@@ -67,6 +63,6 @@ export default function SearchInput({ onSearch, loading, queryHistory, onClearCo
           )}
         </button>
       </div>
-    </form>
+    </div>
   )
 }

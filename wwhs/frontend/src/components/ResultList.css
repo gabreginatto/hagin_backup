@@ -28,18 +28,17 @@
   display: none;
 }
 
-/* Carousel Card - Compact "Cassette" Style */
+/* Carousel Card - Ergonomic "Cassette" Style */
 .carousel-card {
   position: relative;
-  min-width: 200px;
-  max-width: 200px;
-  height: 120px;
+  min-width: 240px;
+  max-width: 240px;
+  height: 140px;
   background: var(--surface-secondary);
   border-radius: 12px;
   padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
   cursor: pointer;
   flex-shrink: 0;
   scroll-snap-align: start;
@@ -91,29 +90,32 @@
   overflow: hidden;
 }
 
-/* Footer: Time + Actions */
+/* Footer: Action Row with Play label + icons */
 .card-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  min-height: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 8px;
+  margin-top: auto;
 }
 
 .card-time {
-  font-size: 0.75rem;
-  color: var(--text-gray);
-  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 500;
 }
 
 .card-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
 }
 
 .card-action-btn {
-  width: 24px;
-  height: 24px;
+  width: 40px;
+  height: 40px;
   background: rgba(255, 255, 255, 0.08);
   border: none;
   border-radius: 50%;
@@ -125,9 +127,19 @@
   transition: all 0.15s ease;
 }
 
+.card-action-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
 .card-action-btn:hover {
   background: rgba(255, 255, 255, 0.15);
   color: var(--text-white);
+  transform: scale(1.05);
+}
+
+.card-action-btn:active {
+  transform: scale(0.95);
 }
 
 .card-action-btn.active {
@@ -335,9 +347,14 @@
   transform: scale(0.98);
 }
 
-/* FavoriteButton small size override */
+/* FavoriteButton size override for larger touch targets */
 .card-actions .favorite-btn {
-  width: 24px;
-  height: 24px;
+  width: 40px;
+  height: 40px;
   padding: 0;
+}
+
+.card-actions .favorite-btn svg {
+  width: 18px;
+  height: 18px;
 }
