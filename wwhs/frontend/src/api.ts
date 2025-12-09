@@ -12,11 +12,16 @@ export interface SearchResult {
 
 export interface SearchResponse {
   answer: string | null  // LLM-synthesized answer
+  suggestions: string[]  // AI-generated follow-up suggestions
   top_result: SearchResult | null
   similar_results: SearchResult[]
 }
 
-export async function searchApi(query: string, queryHistory?: string[]): Promise<SearchResponse> {
+export async function searchApi(
+  query: string,
+  queryHistory?: string[],
+  deepDive: boolean = false
+): Promise<SearchResponse> {
   const response = await fetch(`${API_BASE}/api/search`, {
     method: 'POST',
     headers: {
@@ -25,7 +30,8 @@ export async function searchApi(query: string, queryHistory?: string[]): Promise
     body: JSON.stringify({
       query,
       query_history: queryHistory,
-      top_k: 20
+      top_k: 20,
+      deep_dive: deepDive
     }),
   })
 

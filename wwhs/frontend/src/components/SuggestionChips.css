@@ -1,0 +1,56 @@
+.suggestion-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 0;
+  margin: 8px 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.suggestion-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.suggestion-chip {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--surface-secondary);
+  color: var(--text-white);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  min-height: 40px;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+}
+
+.suggestion-chip:hover {
+  background: var(--surface-tertiary);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.suggestion-chip:active {
+  transform: scale(0.97);
+}
+
+/* Expand chip - accent style */
+.suggestion-chip.expand {
+  background: linear-gradient(135deg, var(--accent) 0%, #9333ea 100%);
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(168, 85, 247, 0.3);
+}
+
+.suggestion-chip.expand:hover {
+  background: linear-gradient(135deg, #9333ea 0%, var(--accent) 100%);
+  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);
+}

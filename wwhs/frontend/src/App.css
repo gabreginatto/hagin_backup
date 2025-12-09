@@ -315,8 +315,25 @@
   font-size: 0.9rem;
   line-height: 1.6;
   color: var(--text-white);
-  margin: 0;
   opacity: 0.95;
+}
+
+.ai-answer p {
+  margin: 0 0 12px 0;
+}
+
+.ai-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.ai-answer strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.ai-answer em {
+  font-style: italic;
+  opacity: 0.9;
 }
 
 /* Sources Toggle Button */

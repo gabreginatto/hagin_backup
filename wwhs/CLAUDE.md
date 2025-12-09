@@ -33,8 +33,16 @@ cd /Users/gabrielreginatto/Desktop/Code/Hagin/wwhs/backend && gcloud run deploy 
 ```
 
 ### Frontend Deployment (Firebase)
+**IMPORTANT**: Only deploy to the TEST site, NOT production!
+
 ```bash
-cd /Users/gabrielreginatto/Desktop/Code/Hagin/wwhs/frontend && npm run build && firebase deploy --project hagin-480221
+# Deploy to TEST site only (wwhs-test.web.app)
+cd /Users/gabrielreginatto/Desktop/Code/Hagin/wwhs/frontend && npm run build && firebase deploy --only hosting:test --project hagin-480221
+```
+
+To deploy to production (only when explicitly requested by user):
+```bash
+cd /Users/gabrielreginatto/Desktop/Code/Hagin/wwhs/frontend && npm run build && firebase deploy --only hosting:production --project hagin-480221
 ```
 
 ## Key Secrets (in GCP Secret Manager)

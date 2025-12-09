@@ -1,7 +1,9 @@
 import { useState, useCallback, useRef, useEffect } from 'react'
+import ReactMarkdown from 'react-markdown'
 import './App.css'
 import SearchInput from './components/SearchInput'
 import ResultList from './components/ResultList'
+import { SuggestionChips } from './components/SuggestionChips'
 import { FavoritesSection } from './components/FavoritesSection'
 import { GlobalAudioPlayer } from './components/GlobalAudioPlayer'
 import { UserProfile } from './components/UserProfile'
@@ -16,8 +18,10 @@ interface ConversationTurn {
   id: string
   query: string
   answer: string | null
+  suggestions: string[]
   results: SearchResult[]
   timestamp: Date
+  isDeepDive?: boolean
 }
 
 type ViewMode = 'search' | 'favorites' | 'profile'
@@ -42,7 +46,7 @@ function AppContent() {
 
   const queryHistory = conversation.map(turn => turn.query)
 
-  const handleSearch = useCallback(async (query: string) => {
+  const handleSearch = useCallback(async (query: string, deepDive: boolean = false) => {
     if (!query.trim()) return
 
     setLoading(true)
@@ -50,15 +54,17 @@ function AppContent() {
     saveQuery(query) // Save to recent queries
 
     try {
-      const response = await searchApi(query, queryHistory)
+      const response = await searchApi(query, queryHistory, deepDive)
       const newTurn: ConversationTurn = {
         id: `turn-${Date.now()}`,
         query,
         answer: response.answer || null,
+        suggestions: response.suggestions || [],
         results: response.top_result
           ? [response.top_result, ...(response.similar_results || [])]
           : response.similar_results || [],
         timestamp: new Date(),
+        isDeepDive: deepDive,
       }
       setConversation(prev => [...prev, newTurn])
       setExpandedResults(newTurn.id) // Auto-expand latest results
@@ -68,6 +74,16 @@ function AppContent() {
       setLoading(false)
     }
   }, [queryHistory, saveQuery])
+
+  const handleSuggestionClick = useCallback((suggestion: string, isExpand: boolean, originalQuery: string) => {
+    if (isExpand) {
+      // Re-send SAME query with deep_dive=true
+      handleSearch(originalQuery, true)
+    } else {
+      // Send suggestion as NEW query with deep_dive=false
+      handleSearch(suggestion, false)
+    }
+  }, [handleSearch])
 
   const handleClearContext = useCallback(() => {
     setConversation([])
@@ -171,10 +187,19 @@ function AppContent() {
                   {/* AI response */}
                   <div className="chat-bubble ai-bubble">
                     {turn.answer && (
-                      <p className="ai-answer">{turn.answer}</p>
+                      <div className="ai-answer">
+                        <ReactMarkdown>{turn.answer}</ReactMarkdown>
+                      </div>
                     )}
-
                   </div>
+
+                  {/* Suggestion Chips - Below answer, above results */}
+                  {turn.suggestions && turn.suggestions.length > 0 && (
+                    <SuggestionChips
+                      suggestions={turn.suggestions}
+                      onSuggestionClick={(s, isExpand) => handleSuggestionClick(s, isExpand, turn.query)}
+                    />
+                  )}
 
                   {/* Results - always show */}
                   {turn.results.length > 0 && (

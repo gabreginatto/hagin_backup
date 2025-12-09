@@ -22,6 +22,7 @@ else:
     print("WARNING: GEMINI_API_KEY not set - search will fail!")
 
 from .core import store
+from .prompts import BASE_IDENTITY, STANDARD_TASK, DEEP_DIVE_TASK, JSON_FORMAT
 
 app = FastAPI(title="WWHS API")
 
@@ -78,6 +79,7 @@ class SearchRequest(BaseModel):
     query: str
     query_history: Optional[List[str]] = None  # Full chain: ["faith", "healing"]
     top_k: int = 20
+    deep_dive: bool = False  # Toggle for detailed mode
 
 class SummarizeRequest(BaseModel):
     text: str
@@ -140,38 +142,61 @@ Output only the new query string, nothing else."""
         top_result = results[0] if results else None
         similar_results = results[1:] if len(results) > 1 else []
 
-        # 3. Synthesize answer using Gemini 2.0 Flash Lite
+        # 3. Synthesize answer using Gemini with structured JSON output
         answer = None
+        suggestions = []
         if results:
             try:
-                model = genai.GenerativeModel('gemini-2.5-flash-lite')
+                # Configure for JSON output
+                generation_config = genai.GenerationConfig(
+                    response_mime_type="application/json",
+                    temperature=0.7,
+                )
+                model = genai.GenerativeModel('gemini-2.5-flash-lite', generation_config=generation_config)
 
-                # Build context from top results
+                # Build context - use more results for deep dive
+                context_limit = 20 if request.deep_dive else 5
                 context_parts = []
-                for i, r in enumerate(results[:3], 1):
+                for i, r in enumerate(results[:context_limit], 1):
                     source = r.get('file', '').replace('.mp3', '')
                     context_parts.append(f"[Source {i}: {source}]\n{r['text']}")
                 context = "\n\n".join(context_parts)
 
-                prompt = f"""You are answering questions based on Kenneth Hagin's teachings.
-Use ONLY the provided teaching excerpts to answer. Be concise and direct.
-If the excerpts don't contain relevant information, say so.
+                # Build prompt based on mode
+                task_prompt = DEEP_DIVE_TASK if request.deep_dive else STANDARD_TASK
+                system_prompt = BASE_IDENTITY + task_prompt + JSON_FORMAT
+
+                prompt = f"""{system_prompt}
 
 Question: {request.query}
 
 Teaching excerpts:
-{context}
-
-Answer (2-4 sentences, cite which source if quoting):"""
+{context}"""
 
                 response = model.generate_content(prompt)
-                answer = response.text
+
+                # Parse JSON response
+                try:
+                    import json
+                    response_data = json.loads(response.text)
+                    answer = response_data.get("answer", "")
+                    suggestions = response_data.get("suggestions", [])
+
+                    # Add "Expand" option for standard mode (not deep dive)
+                    if not request.deep_dive and suggestions:
+                        suggestions = ["✨ Expand on this topic"] + suggestions
+                except json.JSONDecodeError:
+                    # Fallback: use raw text as answer
+                    answer = response.text
+                    suggestions = []
+
             except Exception as e:
                 print(f"LLM synthesis error: {e}")
                 # Continue without answer if LLM fails
 
         return {
             "answer": answer,
+            "suggestions": suggestions,
             "top_result": top_result,
             "similar_results": similar_results
         }
