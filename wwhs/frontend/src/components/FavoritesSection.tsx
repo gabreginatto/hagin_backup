@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import type { FavoriteItem } from '../utils/favorites'
 import { useAudio } from '../hooks/useAudio'
 import { getAudioUrl, summarizeApi, type SearchResult } from '../api'
@@ -10,63 +10,124 @@ interface FavoritesSectionProps {
   onRemove: (id: string) => void
 }
 
-// Cache for summaries to avoid re-fetching
 interface SummaryCache {
   [id: string]: { summary: string; topic: string }
 }
 
-/**
- * Extract a clean, short series name from filename or series field
- * "Kenneth E Hagin - Now Faith Is - 01 - Part 01 A116" -> "Now Faith Is"
- */
-function extractSeriesName(series: string, file: string): string {
-  const source = series || file
+const SUMMARIES_STORAGE_KEY = 'wwhs-summaries-cache'
 
-  // Remove file extension
-  let name = source.replace(/\.[^/.]+$/, '')
-
-  // Try to extract series name pattern: "Kenneth E Hagin - SERIES NAME - ##"
-  const haginMatch = name.match(/Kenneth E Hagin\s*-\s*([^-]+)/i)
-  if (haginMatch) {
-    name = haginMatch[1].trim()
-    // Remove trailing " - ##" patterns and "Series" suffix
-    name = name.replace(/\s*-\s*\d+.*$/, '').trim()
-    name = name.replace(/\s+Series$/i, '').trim()
+function loadSummariesFromStorage(): SummaryCache {
+  try {
+    const stored = localStorage.getItem(SUMMARIES_STORAGE_KEY)
+    return stored ? JSON.parse(stored) : {}
+  } catch {
+    return {}
   }
+}
 
-  // Truncate if still too long
-  if (name.length > 24) {
-    name = name.slice(0, 21) + '...'
+function saveSummariesToStorage(summaries: SummaryCache) {
+  try {
+    localStorage.setItem(SUMMARIES_STORAGE_KEY, JSON.stringify(summaries))
+  } catch (err) {
+    console.error('Failed to save summaries to localStorage:', err)
+  }
+}
+
+/**
+ * Extract full series/file name for card title
+ * "Kenneth E Hagin - How To Possess Your Healing - 04" -> "How To Possess Your Healing - 4"
+ */
+function extractFullTitle(series: string, file: string): string {
+  const source = series || file
+  let name = source.replace(/\.[^/.]+$/, '') // Remove extension
+
+  // Remove "Kenneth E Hagin - " prefix
+  name = name.replace(/^Kenneth E Hagin\s*-\s*/i, '')
+
+  // Clean up trailing codes like "A116"
+  name = name.replace(/\s+[A-Z]\d+$/i, '')
+
+  // Truncate if too long
+  if (name.length > 45) {
+    name = name.slice(0, 42) + '...'
   }
 
   return name || 'Teaching'
 }
 
 /**
- * Extract a clean title from the text content
+ * Extract short series name for badge
  */
-function extractTitle(text: string): string {
-  // Get first sentence or first 80 chars
-  const firstSentence = text.split(/[.!?]/)[0]
-  if (firstSentence && firstSentence.length <= 80) {
-    return firstSentence.trim()
+function extractSeriesBadge(series: string, file: string): string {
+  const source = series || file
+  let name = source.replace(/\.[^/.]+$/, '')
+  const haginMatch = name.match(/Kenneth E Hagin\s*-\s*([^-]+)/i)
+  if (haginMatch) {
+    name = haginMatch[1].trim()
+    name = name.replace(/\s+Series$/i, '').trim()
   }
-  return text.slice(0, 77).trim() + '...'
+  if (name.length > 20) {
+    name = name.slice(0, 17) + '...'
+  }
+  return name || 'Teaching'
+}
+
+/**
+ * Extract transcript preview (first ~150 chars)
+ */
+function extractTranscriptPreview(text: string): string {
+  if (text.length <= 150) return text
+  // Find a good break point (end of sentence or word)
+  const truncated = text.slice(0, 150)
+  const lastSpace = truncated.lastIndexOf(' ')
+  return truncated.slice(0, lastSpace > 100 ? lastSpace : 150) + '...'
 }
 
 export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null)
-  const [summaries, setSummaries] = useState<SummaryCache>({})
+  const [summaries, setSummaries] = useState<SummaryCache>(loadSummariesFromStorage)
   const [loadingId, setLoadingId] = useState<string | null>(null)
 
+  // Pre-fetch summaries for excerpt favorites that aren't cached
+  useEffect(() => {
+    const excerptFavorites = favorites.filter(f => f.type !== 'answer')
+    const uncachedFavorites = excerptFavorites.filter(item => !summaries[item.id])
+
+    if (uncachedFavorites.length === 0) return
+
+    uncachedFavorites.forEach(async (item) => {
+      try {
+        const response = await summarizeApi(item.text, item.file, item.start_time)
+        setSummaries(prev => {
+          const updated = {
+            ...prev,
+            [item.id]: { summary: response.summary, topic: response.topic }
+          }
+          saveSummariesToStorage(updated)
+          return updated
+        })
+      } catch (err) {
+        console.error('Failed to pre-fetch summary:', err)
+        setSummaries(prev => {
+          const updated = {
+            ...prev,
+            [item.id]: { summary: 'Unable to load summary.', topic: '#Teaching' }
+          }
+          saveSummariesToStorage(updated)
+          return updated
+        })
+      }
+    })
+  }, [favorites, summaries])
+
   const handleExpand = async (item: FavoriteItem) => {
-    // For answer type favorites, just toggle
+    // For answer type, just toggle
     if (item.type === 'answer') {
       setExpandedId(expandedId === item.id ? null : item.id)
       return
     }
 
-    // Toggle if clicking same card
+    // Toggle Excerpt
     if (expandedId === item.id) {
       setExpandedId(null)
       return
@@ -98,17 +159,9 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
   if (favorites.length === 0) {
     return (
       <div className="favorites-section">
-        <div className="favorites-header">
-          <h2>Saved Teachings</h2>
-        </div>
+        <h2>Your Wisdom Archive</h2>
         <div className="favorites-empty">
-          <div className="empty-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-          <p className="empty-title">No saved teachings yet</p>
-          <p className="empty-subtitle">Tap the heart icon on any teaching to save it here</p>
+          <p>No saved teachings yet. Tap the heart to start your collection.</p>
         </div>
       </div>
     )
@@ -116,10 +169,7 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
 
   return (
     <div className="favorites-section">
-      <div className="favorites-header">
-        <h2>Saved Teachings</h2>
-        <span className="favorites-count">{favorites.length}</span>
-      </div>
+      <h2>Your Wisdom Archive ({favorites.length})</h2>
       <div className="favorites-list">
         {favorites.map((item) => (
           item.type === 'answer' ? (
@@ -147,9 +197,7 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
   )
 }
 
-// ============================================================================
-// EXCERPT FAVORITE CARD (Audio clips)
-// ============================================================================
+// --- EXCERPT CARD ---
 
 interface ExcerptFavoriteCardProps {
   item: FavoriteItem
@@ -176,12 +224,10 @@ function ExcerptFavoriteCard({
 
   const handlePlay = async (e: React.MouseEvent) => {
     e.stopPropagation()
-
     if (playing) {
       pause()
       return
     }
-
     setIsPlayLoading(true)
     try {
       const url = await getAudioUrl(item.file)
@@ -193,82 +239,65 @@ function ExcerptFavoriteCard({
     }
   }
 
-  const seriesName = extractSeriesName(item.series, item.file)
-  const titlePreview = extractTitle(item.text)
+  const fullTitle = extractFullTitle(item.series, item.file)
+  const transcriptPreview = extractTranscriptPreview(item.text)
 
   return (
-    <div className={`favorite-card ${isExpanded ? 'expanded' : ''}`}>
-      {/* Collapsed Header */}
-      <div className="favorite-card-header" onClick={onExpand}>
-        <div className="favorite-card-info">
-          <span className="favorite-series-badge">{seriesName}</span>
-          <p className="favorite-title">{titlePreview}</p>
+    <div className={`favorite-card type-excerpt ${isExpanded ? 'expanded' : ''}`}>
+      {/* THE SPINE */}
+      <div className="card-shine" onClick={onExpand}>
+        <div className="accent-pill" />
+        <div className="card-header-content">
+          <div className="badge-row">
+            <span className="series-badge">AUDIO</span>
+            {summary?.topic && <span className="topic-tag">{summary.topic}</span>}
+          </div>
+          <p className="preview-text">{fullTitle}</p>
         </div>
-        <div className="favorite-card-actions">
-          <span className="favorite-timestamp">{item.start_time}</span>
-          <ChevronIcon className={`favorite-chevron ${isExpanded ? 'rotated' : ''}`} />
-        </div>
+        <ChevronIcon className="chevron-icon" />
       </div>
 
-      {/* Expanded Content */}
-      <div className={`favorite-expanded-content ${isExpanded ? 'show' : ''}`}>
-        {/* AI Summary Section */}
-        {isLoading ? (
-          <div className="favorite-skeleton">
-            <div className="skeleton-line" />
-            <div className="skeleton-line short" />
+      {/* THE REVELATION */}
+      <div className="card-body">
+        <div className="card-content-inner">
+          <div className="meta-row">
+            <span className="time-stamp">@{item.start_time}</span>
           </div>
-        ) : summary ? (
-          <div className="favorite-insight">
-            <span className="insight-tag">{summary.topic}</span>
-            <p className="insight-text">{summary.summary}</p>
+
+          {isLoading ? (
+            <div className="skeleton-pulse">
+              <div className="skeleton-line" />
+              <div className="skeleton-line short" />
+            </div>
+          ) : summary ? (
+            <p className="summary-text">{summary.summary}</p>
+          ) : null}
+
+          {/* Transcript Preview */}
+          <blockquote className="transcript-quote">
+            <p>"{transcriptPreview}"</p>
+          </blockquote>
+
+          <div className="action-bar">
+            <button
+              className="play-action-btn"
+              onClick={handlePlay}
+              disabled={isPlayLoading}
+            >
+              {isPlayLoading ? "Loading..." : playing ? "Stop Playback" : "▶ Play Excerpt"}
+            </button>
+
+            <button className="remove-btn" onClick={(e) => { e.stopPropagation(); onRemove(); }}>
+              <TrashIcon />
+            </button>
           </div>
-        ) : null}
-
-        {/* Full Quote */}
-        <blockquote className="favorite-quote">
-          <p>"{item.text}"</p>
-        </blockquote>
-
-        {/* Action Bar */}
-        <div className="favorite-action-bar">
-          <button
-            className={`favorite-play-btn ${playing ? 'playing' : ''}`}
-            onClick={handlePlay}
-            disabled={isPlayLoading}
-          >
-            {isPlayLoading ? (
-              <span className="btn-spinner" />
-            ) : playing ? (
-              <>
-                <PauseIcon />
-                <span>Pause</span>
-              </>
-            ) : (
-              <>
-                <PlayIcon />
-                <span>Listen</span>
-              </>
-            )}
-          </button>
-
-          <button
-            className="favorite-remove-btn"
-            onClick={(e) => { e.stopPropagation(); onRemove(); }}
-            aria-label="Remove from favorites"
-          >
-            <TrashIcon />
-            <span>Remove</span>
-          </button>
         </div>
       </div>
     </div>
   )
 }
 
-// ============================================================================
-// ANSWER FAVORITE CARD (Deep Dive answers)
-// ============================================================================
+// --- ANSWER CARD ---
 
 interface AnswerFavoriteCardProps {
   item: FavoriteItem
@@ -289,60 +318,43 @@ function AnswerFavoriteCard({ item, isExpanded, onExpand, onRemove }: AnswerFavo
     }
   }
 
-  const queryPreview = item.query
-    ? (item.query.length > 60 ? item.query.slice(0, 57) + '...' : item.query)
-    : 'Deep Dive Answer'
+  const queryText = item.query || item.title || "Deep Dive Insight"
 
   return (
-    <div className={`favorite-card answer-type ${isExpanded ? 'expanded' : ''}`}>
-      {/* Collapsed Header */}
-      <div className="favorite-card-header" onClick={onExpand}>
-        <div className="favorite-card-info">
-          <span className="favorite-series-badge answer">Deep Dive</span>
-          <p className="favorite-title">{queryPreview}</p>
+    <div className={`favorite-card type-answer ${isExpanded ? 'expanded' : ''}`}>
+      {/* THE SPINE */}
+      <div className="card-shine" onClick={onExpand}>
+        <div className="accent-pill" />
+        <div className="card-header-content">
+          <span className="series-badge" style={{ color: '#A855F7' }}>DEEP DIVE</span>
+          <p className="preview-text">{queryText}</p>
         </div>
-        <div className="favorite-card-actions">
-          <ChevronIcon className={`favorite-chevron ${isExpanded ? 'rotated' : ''}`} />
-        </div>
+        <ChevronIcon className="chevron-icon" />
       </div>
 
-      {/* Expanded Content */}
-      <div className={`favorite-expanded-content ${isExpanded ? 'show' : ''}`}>
-        {item.query && (
-          <div className="answer-query">
-            <span className="query-label">Question:</span>
-            <span className="query-text">{item.query}</span>
+      {/* THE REVELATION */}
+      <div className="card-body">
+        <div className="card-content-inner">
+          <div className="answer-content">
+            <AnswerText
+              text={item.text}
+              results={item.relatedResults || []}
+              onSourceClick={handleSourceClick}
+            />
           </div>
-        )}
 
-        <div className="favorite-answer-body">
-          <AnswerText
-            text={item.text}
-            results={item.relatedResults || []}
-            onSourceClick={handleSourceClick}
-          />
-        </div>
-
-        {/* Action Bar */}
-        <div className="favorite-action-bar">
-          <div className="action-spacer" />
-          <button
-            className="favorite-remove-btn"
-            onClick={(e) => { e.stopPropagation(); onRemove(); }}
-            aria-label="Remove from favorites"
-          >
-            <TrashIcon />
-            <span>Remove</span>
-          </button>
+          <div className="action-bar">
+            <span /> {/* Spacer */}
+            <button className="remove-btn-labeled" onClick={(e) => { e.stopPropagation(); onRemove(); }}>
+              <TrashIcon />
+              <span>Remove</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   )
 }
-
-// ============================================================================
-// ICONS
-// ============================================================================
 
 function ChevronIcon({ className }: { className?: string }) {
   return (
@@ -352,26 +364,9 @@ function ChevronIcon({ className }: { className?: string }) {
   )
 }
 
-function PlayIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-      <path d="M8 5v14l11-7z" />
-    </svg>
-  )
-}
-
-function PauseIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-      <rect x="6" y="4" width="4" height="16" rx="1" />
-      <rect x="14" y="4" width="4" height="16" rx="1" />
-    </svg>
-  )
-}
-
 function TrashIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
       <polyline points="3 6 5 6 21 6" />
       <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
     </svg>
