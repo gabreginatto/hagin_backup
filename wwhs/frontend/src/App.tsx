@@ -5,6 +5,7 @@ import ResultList from './components/ResultList'
 import { SuggestionChips } from './components/SuggestionChips'
 import { AnswerText } from './components/AnswerText'
 import { FavoritesSection } from './components/FavoritesSection'
+import { LibrarySection } from './components/LibrarySection'
 import { GlobalAudioPlayer } from './components/GlobalAudioPlayer'
 import { UserProfile } from './components/UserProfile'
 import { useFavorites } from './hooks/useFavorites'
@@ -24,7 +25,7 @@ interface ConversationTurn {
   isDeepDive?: boolean
 }
 
-type ViewMode = 'search' | 'favorites' | 'profile'
+type ViewMode = 'search' | 'favorites' | 'profile' | 'library'
 
 function AppContent() {
   const [conversation, setConversation] = useState<ConversationTurn[]>([])
@@ -112,6 +113,17 @@ function AppContent() {
           <p className="app-subtitle">What Would Hagin Say</p>
         </div>
         <div className="header-actions">
+          {/* Library Button */}
+          <button
+            className={`library-nav-btn ${viewMode === 'library' ? 'active' : ''}`}
+            onClick={() => setViewMode(viewMode === 'library' ? 'search' : 'library')}
+            title="Library"
+          >
+            <svg viewBox="0 0 24 24" fill={viewMode === 'library' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" width="20" height="20">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+          </button>
           {/* New Chat Button - only show when there's a conversation */}
           {conversation.length > 0 && viewMode === 'search' && (
             <button
@@ -151,6 +163,13 @@ function AppContent() {
       <main className="app-main">
         {viewMode === 'profile' ? (
           <UserProfile />
+        ) : viewMode === 'library' ? (
+          <div className="library-container">
+            <LibrarySection />
+            <div className="library-player-dock">
+              <GlobalAudioPlayer />
+            </div>
+          </div>
         ) : viewMode === 'favorites' ? (
           <div className="favorites-container">
             <FavoritesSection
@@ -205,64 +224,72 @@ function AppContent() {
                           results={turn.results}
                           onSourceClick={handleSourceClick}
                         />
-                        {/* Save Answer Button for Deep Dive - below answer text */}
+
+                        {/* Save Answer Button */}
                         {turn.isDeepDive && (
-                          <button
-                            className="save-answer-btn"
-                            onClick={() => addFavorite({
-                              type: 'answer',
-                              text: turn.answer || '',
-                              query: turn.query,
-                              relatedResults: turn.results,
-                              // Required fields with defaults for answer type
-                              file: '',
-                              start_time: '',
-                              start_seconds: 0,
-                              series: 'Deep Dive'
-                            })}
-                            title="Save this answer"
-                          >
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16">
-                              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                            </svg>
-                            Save Answer
-                          </button>
+                          <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '8px' }}>
+                            <button
+                              className="save-answer-btn"
+                              onClick={() => {
+                                addFavorite({
+                                  type: 'answer',
+                                  text: turn.answer!,
+                                  query: turn.query,
+                                  file: 'ai_generated',
+                                  start_time: '00:00',
+                                  start_seconds: 0,
+                                  series: 'Deep Dive',
+                                  relatedResults: turn.results
+                                })
+                              }}
+                              title="Save this answer"
+                            >
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16" style={{ marginRight: 6 }}>
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                              </svg>
+                              Save Answer
+                            </button>
+                          </div>
                         )}
                       </div>
                     )}
                   </div>
 
                   {/* Suggestion Chips - Below answer, above results */}
-                  {turn.suggestions && turn.suggestions.length > 0 && (
-                    <SuggestionChips
-                      suggestions={turn.suggestions}
-                      onSuggestionClick={(s, isExpand) => handleSuggestionClick(s, isExpand, turn.query)}
-                    />
-                  )}
+                  {
+                    turn.suggestions && turn.suggestions.length > 0 && (
+                      <SuggestionChips
+                        suggestions={turn.suggestions}
+                        onSuggestionClick={(s, isExpand) => handleSuggestionClick(s, isExpand, turn.query)}
+                      />
+                    )
+                  }
 
                   {/* Results - always show */}
-                  {turn.results.length > 0 && (
-                    <div className="turn-results">
-                      <ResultList
-                        results={turn.results}
-                        isFavorite={isFavorite}
-                        onToggleFavorite={(result) => {
-                          if (isFavorite(result.file, result.start_seconds)) {
-                            removeFavorite(`${result.file}_${result.start_seconds}`)
-                          } else {
-                            addFavorite({
-                              type: 'excerpt',
-                              text: result.text,
-                              file: result.file,
-                              start_time: result.start_time,
-                              start_seconds: result.start_seconds,
-                              series: result.series || result.file.replace(/\.[^/.]+$/, '')
-                            })
-                          }
-                        }}
-                      />
-                    </div>
-                  )}
+                  {
+                    turn.results.length > 0 && (
+                      <div className="turn-results">
+                        <ResultList
+                          results={turn.results}
+                          isFavorite={isFavorite}
+                          onToggleFavorite={(result) => {
+                            if (isFavorite(result.file, result.start_seconds)) {
+                              removeFavorite(`${result.file}_${result.start_seconds}`)
+                            } else {
+                              addFavorite({
+                                type: 'excerpt',
+                                text: result.text,
+                                file: result.file,
+                                start_time: result.start_time,
+                                start_seconds: result.start_seconds,
+                                series: result.series || result.file.replace(/\.[^/.]+$/, '')
+                              })
+                            }
+                          }}
+                        />
+                      </div>
+                    )
+                  }
                 </div>
               ))}
 
@@ -300,13 +327,14 @@ function AppContent() {
               </div>
             </div>
           </div>
-        )}
-      </main>
+        )
+        }
+      </main >
 
       <footer className="app-footer">
         <p>Powered by faith and vectors</p>
       </footer>
-    </div>
+    </div >
   )
 }
 

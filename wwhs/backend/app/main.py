@@ -3,6 +3,7 @@ import json
 import datetime
 from pathlib import Path
 from typing import Optional, List
+import numpy as np
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -85,6 +86,9 @@ class SummarizeRequest(BaseModel):
     text: str
     file: str
     start_time: str
+
+class SermonSummaryRequest(BaseModel):
+    filename: str  # The audio file to summarize
 
 # --- ROUTES ---
 
@@ -267,4 +271,145 @@ Respond with valid JSON only, no markdown:
 
     except Exception as e:
         print(f"Summarize error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/sermon-summary")
+async def summarize_sermon(request: SermonSummaryRequest):
+    """
+    Generate a comprehensive summary of an entire sermon by sampling
+    segments from the beginning, middle, and end.
+
+    This is more token-efficient than using the full transcript while
+    still capturing the overall content and themes.
+    """
+    if not store.loaded:
+        raise HTTPException(status_code=503, detail="Search index not ready")
+
+    try:
+        # Find all segments for this file
+        filename = request.filename
+
+        # Get indices of all segments matching this file
+        file_mask = store.filenames == filename
+        matching_indices = np.where(file_mask)[0]
+
+        if len(matching_indices) == 0:
+            raise HTTPException(status_code=404, detail="Audio file not found in index")
+
+        # Sort by timestamp to ensure correct order
+        # Parse timestamps to seconds for sorting
+        def parse_timestamp(ts):
+            try:
+                ts_str = str(ts)
+                if ':' in ts_str:
+                    parts = ts_str.split(':')
+                    if len(parts) == 3:
+                        return int(parts[0]) * 3600 + int(parts[1]) * 60 + float(parts[2])
+                    elif len(parts) == 2:
+                        return int(parts[0]) * 60 + float(parts[1])
+                return float(ts_str)
+            except:
+                return 0.0
+
+        timestamps_seconds = [parse_timestamp(store.timestamps[i]) for i in matching_indices]
+        sorted_pairs = sorted(zip(matching_indices, timestamps_seconds), key=lambda x: x[1])
+        sorted_indices = [pair[0] for pair in sorted_pairs]
+
+        total_segments = len(sorted_indices)
+        print(f"Found {total_segments} segments for {filename}")
+
+        # Sample segments: beginning, middle, end (2-3 from each section)
+        # This captures intro, main teaching points, and conclusion
+        sampled_indices = []
+
+        if total_segments <= 6:
+            # For short sermons, use all segments
+            sampled_indices = sorted_indices
+        else:
+            # Beginning: first 2 segments (intro/thesis)
+            sampled_indices.extend(sorted_indices[:2])
+
+            # Middle: 2-3 segments from the middle (main content)
+            mid_start = total_segments // 3
+            mid_end = 2 * total_segments // 3
+            middle_indices = sorted_indices[mid_start:mid_end]
+            if len(middle_indices) >= 3:
+                # Sample evenly from middle
+                step = len(middle_indices) // 3
+                sampled_indices.extend([middle_indices[step], middle_indices[2*step]])
+            elif len(middle_indices) > 0:
+                sampled_indices.append(middle_indices[len(middle_indices)//2])
+
+            # End: last 2 segments (conclusion/summary)
+            sampled_indices.extend(sorted_indices[-2:])
+
+        # Build context from sampled segments
+        context_parts = []
+        for i, idx in enumerate(sampled_indices):
+            section = "INTRO" if i < 2 else ("MIDDLE" if i < len(sampled_indices) - 2 else "CONCLUSION")
+            text = str(store.texts[idx])
+            context_parts.append(f"[{section}]\n{text}")
+
+        context = "\n\n".join(context_parts)
+
+        # Calculate approximate sermon duration
+        if len(sorted_pairs) > 0:
+            duration_seconds = sorted_pairs[-1][1]  # Last segment timestamp
+            duration_minutes = int(duration_seconds // 60)
+        else:
+            duration_minutes = 0
+
+        # Generate summary with Gemini
+        model = genai.GenerativeModel('gemini-2.5-flash-lite')
+
+        prompt = f"""Summarize this Kenneth Hagin sermon based on excerpts from the beginning, middle, and end.
+
+Sermon file: "{filename}"
+Approximate duration: {duration_minutes} minutes
+Number of segments sampled: {len(sampled_indices)} of {total_segments}
+
+Excerpts:
+{context}
+
+Provide:
+1. A 3-4 sentence summary capturing the main theme and key teaching points
+2. A single-word topic hashtag (e.g., #Faith, #Healing, #Prayer)
+
+Respond with valid JSON only:
+{{"summary": "Your summary here", "topic": "#Topic"}}"""
+
+        response = model.generate_content(prompt)
+        response_text = response.text.strip()
+
+        # Parse JSON response
+        try:
+            # Remove markdown code blocks if present
+            if response_text.startswith("```"):
+                response_text = response_text.split("```")[1]
+                if response_text.startswith("json"):
+                    response_text = response_text[4:]
+                response_text = response_text.strip()
+
+            result = json.loads(response_text)
+            return {
+                "summary": result.get("summary", response_text),
+                "topic": result.get("topic", "#Teaching"),
+                "duration_minutes": duration_minutes,
+                "segments_sampled": len(sampled_indices),
+                "total_segments": total_segments
+            }
+        except json.JSONDecodeError:
+            return {
+                "summary": response_text,
+                "topic": "#Teaching",
+                "duration_minutes": duration_minutes,
+                "segments_sampled": len(sampled_indices),
+                "total_segments": total_segments
+            }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"Sermon summary error: {e}")
         raise HTTPException(status_code=500, detail=str(e))

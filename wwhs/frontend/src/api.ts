@@ -74,3 +74,28 @@ export async function summarizeApi(text: string, file: string, startTime: string
 
   return response.json()
 }
+
+export interface SermonSummaryResponse {
+  summary: string
+  topic: string
+  duration_minutes: number
+  segments_sampled: number
+  total_segments: number
+}
+
+export async function sermonSummaryApi(filename: string): Promise<SermonSummaryResponse> {
+  const response = await fetch(`${API_BASE}/api/sermon-summary`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ filename }),
+  })
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ detail: 'Sermon summary failed' }))
+    throw new Error(error.detail || 'Sermon summary failed')
+  }
+
+  return response.json()
+}
