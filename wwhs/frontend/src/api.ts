@@ -54,7 +54,7 @@ export async function getAudioUrl(filename: string): Promise<string> {
   return data.url
 }
 
-export async function summarizeApi(text: string, file: string, startTime: string): Promise<{ summary: string }> {
+export async function summarizeApi(text: string, file: string, startTime: string): Promise<{ summary: string; topic: string }> {
   const response = await fetch(`${API_BASE}/api/summarize`, {
     method: 'POST',
     headers: {

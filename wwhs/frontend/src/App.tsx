@@ -205,6 +205,29 @@ function AppContent() {
                           results={turn.results}
                           onSourceClick={handleSourceClick}
                         />
+                        {/* Save Answer Button for Deep Dive - below answer text */}
+                        {turn.isDeepDive && (
+                          <button
+                            className="save-answer-btn"
+                            onClick={() => addFavorite({
+                              type: 'answer',
+                              text: turn.answer || '',
+                              query: turn.query,
+                              relatedResults: turn.results,
+                              // Required fields with defaults for answer type
+                              file: '',
+                              start_time: '',
+                              start_seconds: 0,
+                              series: 'Deep Dive'
+                            })}
+                            title="Save this answer"
+                          >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16">
+                              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                            </svg>
+                            Save Answer
+                          </button>
+                        )}
                       </div>
                     )}
                   </div>
@@ -228,6 +251,7 @@ function AppContent() {
                             removeFavorite(`${result.file}_${result.start_seconds}`)
                           } else {
                             addFavorite({
+                              type: 'excerpt',
                               text: result.text,
                               file: result.file,
                               start_time: result.start_time,

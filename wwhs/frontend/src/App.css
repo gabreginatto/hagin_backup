@@ -318,6 +318,38 @@
   opacity: 0.95;
 }
 
+/* Save Answer Button - placed below answer text */
+.save-answer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  margin-bottom: 8px;
+  background: rgba(129, 140, 248, 0.1);
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  border-radius: 20px;
+  padding: 8px 14px;
+  cursor: pointer;
+  color: #818CF8;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.save-answer-btn:hover {
+  background: rgba(129, 140, 248, 0.2);
+  border-color: rgba(129, 140, 248, 0.4);
+  color: #A5B4FC;
+}
+
+.save-answer-btn:active {
+  transform: scale(0.97);
+}
+
+.save-answer-btn svg {
+  flex-shrink: 0;
+}
+
 .ai-answer p {
   margin: 0 0 12px 0;
 }

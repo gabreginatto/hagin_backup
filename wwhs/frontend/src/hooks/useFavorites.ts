@@ -19,10 +19,14 @@ export function useFavorites() {
       // Firestore realtime listener for logged-in users
       const favoritesRef = collection(db, 'users', user.uid, 'favorites')
       const unsubscribe = onSnapshot(favoritesRef, (snapshot) => {
-        const items = snapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data()
-        })) as FavoriteItem[]
+        const items = snapshot.docs.map(doc => {
+          const data = doc.data()
+          return {
+            id: doc.id,
+            ...data,
+            type: data.type || 'excerpt' // Migrate old items
+          }
+        }) as FavoriteItem[]
         // Sort by savedAt descending (newest first)
         items.sort((a, b) => b.savedAt - a.savedAt)
         setFavorites(items)
@@ -35,8 +39,17 @@ export function useFavorites() {
   }, [user])
 
   const addFavorite = useCallback(async (item: Omit<FavoriteItem, 'id' | 'savedAt'>) => {
-    const id = `${item.file}_${item.start_seconds}`
-    const newItem: FavoriteItem = { ...item, id, savedAt: Date.now() }
+    // Generate ID based on type
+    const id = item.type === 'answer'
+      ? `answer_${Date.now()}`
+      : `${item.file}_${item.start_seconds}`
+
+    const newItem: FavoriteItem = {
+      ...item,
+      id,
+      savedAt: Date.now(),
+      type: item.type || 'excerpt'
+    }
 
     if (user) {
       // Firestore

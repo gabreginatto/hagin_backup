@@ -235,16 +235,35 @@ async def summarize_excerpt(request: SummarizeRequest):
     try:
         model = genai.GenerativeModel('gemini-2.5-flash-lite')
 
-        prompt = f"""Summarize this audio excerpt from a Kenneth Hagin teaching in 2-3 sentences.
-Focus on the main teaching point or insight. Be concise.
+        prompt = f"""Summarize this audio excerpt from a Kenneth Hagin teaching and provide a topic hashtag.
 
 Excerpt from "{request.file}" at {request.start_time}:
 "{request.text}"
 
-Summary:"""
+Respond with valid JSON only, no markdown:
+{{"summary": "2-3 sentence summary of the main teaching point", "topic": "#SingleWordTopic"}}"""
 
         response = model.generate_content(prompt)
-        return {"summary": response.text.strip()}
+        response_text = response.text.strip()
+
+        # Parse JSON response
+        import json
+        try:
+            # Remove markdown code blocks if present
+            if response_text.startswith("```"):
+                response_text = response_text.split("```")[1]
+                if response_text.startswith("json"):
+                    response_text = response_text[4:]
+                response_text = response_text.strip()
+
+            result = json.loads(response_text)
+            return {
+                "summary": result.get("summary", response_text),
+                "topic": result.get("topic", "#Teaching")
+            }
+        except json.JSONDecodeError:
+            # Fallback if JSON parsing fails
+            return {"summary": response_text, "topic": "#Teaching"}
 
     except Exception as e:
         print(f"Summarize error: {e}")

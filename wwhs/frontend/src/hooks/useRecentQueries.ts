@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 
 const STORAGE_KEY = 'wwhs_recent_queries'
-const MAX_QUERIES = 3
+const MAX_QUERIES = 15
 
 export function useRecentQueries() {
   const [recentQueries, setRecentQueries] = useState<string[]>([])

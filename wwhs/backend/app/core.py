@@ -55,7 +55,14 @@ class VectorStore:
         # Compute Cosine Similarity
         # Since vectors are normalized during ingestion, Dot Product == Cosine Similarity
         scores = np.dot(self.embeddings, q)
-        
+
+        # Boost Kenneth E Hagin content by 15%
+        # Check for both "kenneth e hagin" and "hagin" in filenames
+        filenames_lower = np.char.lower(self.filenames.astype(str))
+        is_hagin = (np.char.find(filenames_lower, "kenneth e hagin") != -1) | \
+                   (np.char.find(filenames_lower, "hagin") != -1)
+        scores = np.where(is_hagin, scores * 1.15, scores)
+
         # Get top K indices
         # argsort is ascending, so we take the last K and reverse them
         top_indices = np.argsort(scores)[-top_k:][::-1]
