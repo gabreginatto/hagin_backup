@@ -44,11 +44,14 @@ function saveLibrarySummaries(summaries: SummaryCache) {
   }
 }
 
+type ViewMode = 'list' | 'detail'
+
 export function LibrarySection() {
   const [library, setLibrary] = useState<LibraryData | null>(null)
   const [loading, setLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
-  const [expandedSeries, setExpandedSeries] = useState<string | null>(null)
+  const [viewMode, setViewMode] = useState<ViewMode>('list')
+  const [selectedSeries, setSelectedSeries] = useState<SeriesData | null>(null)
   const [selectedAudio, setSelectedAudio] = useState<{ series: string; file: AudioFile } | null>(null)
   const [summaries, setSummaries] = useState<SummaryCache>(loadLibrarySummaries)
   const [loadingSummary, setLoadingSummary] = useState(false)
@@ -63,18 +66,14 @@ export function LibrarySection() {
         const query = searchQuery.toLowerCase().trim()
         if (!query) return series
 
-        // Check if series name matches
         const seriesMatches = series.name.toLowerCase().includes(query)
-
-        // Filter files that match
         const matchingFiles = series.files.filter(file =>
           file.title.toLowerCase().includes(query) ||
           file.file.toLowerCase().includes(query)
         )
 
-        // Include series if name matches OR has matching files
         if (seriesMatches) {
-          return series // Show all files if series name matches
+          return series
         } else if (matchingFiles.length > 0) {
           return { ...series, files: matchingFiles, audioCount: matchingFiles.length }
         }
@@ -97,18 +96,19 @@ export function LibrarySection() {
       })
   }, [])
 
-  const handleSeriesClick = (seriesName: string) => {
-    if (expandedSeries === seriesName) {
-      setExpandedSeries(null)
-      setSelectedAudio(null)
-    } else {
-      setExpandedSeries(seriesName)
-      setSelectedAudio(null)
-    }
+  const handleSeriesClick = (series: SeriesData) => {
+    setSelectedSeries(series)
+    setViewMode('detail')
+    setSearchQuery('')
+  }
+
+  const handleBackClick = () => {
+    setViewMode('list')
+    setSelectedSeries(null)
+    setSelectedAudio(null)
   }
 
   const handleAudioClick = async (series: string, file: AudioFile) => {
-    // Toggle off if same audio clicked
     if (selectedAudio?.file.file === file.file) {
       setSelectedAudio(null)
       return
@@ -116,8 +116,6 @@ export function LibrarySection() {
 
     setSelectedAudio({ series, file })
 
-    // Fetch summary if not cached - uses new sermon-summary API
-    // This samples from beginning, middle, and end for comprehensive overview
     const cacheKey = file.file
     if (!summaries[cacheKey]) {
       setLoadingSummary(true)
@@ -183,183 +181,242 @@ export function LibrarySection() {
     )
   }
 
-  return (
-    <>
-      {/* Search Bar - Fixed/Docked below app header */}
-      <div className="library-search-dock">
-        <div className="library-search">
-          <div className="library-search-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="18" height="18">
-              <circle cx="11" cy="11" r="8" />
-              <path d="M21 21l-4.35-4.35" />
-            </svg>
-          </div>
-          <input
-            type="text"
-            className="library-search-input"
-            placeholder="Search series or teachings..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-          {searchQuery && (
-            <button
-              className="library-search-clear"
-              onClick={() => setSearchQuery('')}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
-          )}
+  // Detail View - Shows all teachings in a series
+  if (viewMode === 'detail' && selectedSeries) {
+    return (
+      <div className="library-section">
+        {/* Back Button */}
+        <button className="library-back-button" onClick={handleBackClick}>
+          <BackIcon />
+          <span>All Series</span>
+        </button>
+
+        {/* Series Header */}
+        <div className="detail-header">
+          <span className="detail-badge">
+            <BookIcon /> Series
+          </span>
+          <h2 className="detail-title">{selectedSeries.name}</h2>
+          <p className="detail-count">
+            {selectedSeries.audioCount} teaching{selectedSeries.audioCount !== 1 ? 's' : ''}
+          </p>
         </div>
+
+        {/* Teachings List */}
+        <div className="teachings-list">
+          {selectedSeries.files.map((file) => (
+            <button
+              key={file.file}
+              className={`teaching-item ${selectedAudio?.file.file === file.file ? 'selected' : ''}`}
+              onClick={() => handleAudioClick(selectedSeries.name, file)}
+            >
+              <div className="teaching-icon">
+                <PlayIcon />
+              </div>
+              <span className="teaching-title">{file.title}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Selected Audio Card Modal */}
+        {selectedAudio && (
+          <div className="audio-card-overlay" onClick={() => setSelectedAudio(null)}>
+            <div className="audio-card" onClick={(e) => e.stopPropagation()}>
+              <button className="audio-card-close" onClick={() => setSelectedAudio(null)}>
+                <CloseIcon />
+              </button>
+
+              <div className="audio-card-header">
+                <span className="audio-card-badge">
+                  <HeadphonesIcon /> Sermon
+                </span>
+                {summaries[selectedAudio.file.file]?.topic && (
+                  <span className="audio-card-topic">{summaries[selectedAudio.file.file].topic}</span>
+                )}
+              </div>
+
+              <h3 className="audio-card-title">{selectedAudio.file.title}</h3>
+              <p className="audio-card-series">
+                {selectedAudio.series}
+                {summaries[selectedAudio.file.file]?.duration_minutes > 0 && (
+                  <span className="audio-card-duration">
+                    {' '}• {summaries[selectedAudio.file.file].duration_minutes} min
+                  </span>
+                )}
+              </p>
+
+              <div className="audio-card-divider" />
+
+              {loadingSummary ? (
+                <div className="audio-card-skeleton">
+                  <div className="skeleton-line" />
+                  <div className="skeleton-line" />
+                  <div className="skeleton-line short" />
+                </div>
+              ) : summaries[selectedAudio.file.file] ? (
+                <p className="audio-card-summary">
+                  {summaries[selectedAudio.file.file].summary}
+                </p>
+              ) : (
+                <p className="audio-card-summary muted">
+                  Tap play to begin this teaching from the start.
+                </p>
+              )}
+
+              <button
+                className="audio-card-play"
+                onClick={handlePlay}
+                disabled={playLoading}
+              >
+                {playLoading ? (
+                  <>
+                    <span className="play-spinner" />
+                    Loading...
+                  </>
+                ) : (
+                  <>
+                    <PlayIcon />
+                    Play Sermon
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  // List View - Shows all series
+  return (
+    <div className="library-section">
+      {/* Search Bar */}
+      <div className="library-search">
+        <SearchIcon />
+        <input
+          type="text"
+          className="library-search-input"
+          placeholder="Search series or teachings..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
+        {searchQuery && (
+          <button
+            className="library-search-clear"
+            onClick={() => setSearchQuery('')}
+          >
+            <CloseIcon />
+          </button>
+        )}
       </div>
 
-      <div className="library-section">
-        {/* Header */}
-        <div className="library-header">
-          <div className="library-header-content">
-            <h2>Hagin Library</h2>
-            <p className="library-stats">
-              {library.totalSeries} Series • {library.totalFiles} Teachings
-            </p>
-          </div>
-          <div className="library-header-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="32" height="32">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M8 7h8M8 11h6" strokeLinecap="round" />
-            </svg>
-          </div>
-        </div>
+      {/* Header */}
+      <div className="library-header">
+        <h2>All Series</h2>
+        <span className="library-stats">
+          {library.totalSeries} Series • {library.totalFiles} Teachings
+        </span>
+      </div>
 
-        {/* Search Results Count */}
-        {searchQuery && filteredLibrary && (
-          <p className="library-search-results">
-            {filteredLibrary.series.length === 0
-              ? 'No results found'
-              : `${filteredLibrary.series.length} series found`}
-          </p>
-        )}
+      {/* Search Results Count */}
+      {searchQuery && filteredLibrary && (
+        <p className="library-search-results">
+          {filteredLibrary.series.length === 0
+            ? 'No results found'
+            : `${filteredLibrary.series.length} series found`}
+        </p>
+      )}
 
       {/* Series List */}
       <div className="series-list">
         {(filteredLibrary?.series || []).map((series) => (
-          <div
+          <button
             key={series.name}
-            className={`series-item ${expandedSeries === series.name ? 'expanded' : ''}`}
+            className="series-card"
+            onClick={() => handleSeriesClick(series)}
           >
-            {/* Series Header */}
-            <button
-              className="series-header"
-              onClick={() => handleSeriesClick(series.name)}
-            >
-              <div className="series-indicator" />
-              <div className="series-info">
-                <span className="series-name">{series.name}</span>
-                <span className="series-count">{series.audioCount} teaching{series.audioCount !== 1 ? 's' : ''}</span>
-              </div>
-              <ChevronIcon className="series-chevron" />
-            </button>
+            {/* Glow Effect */}
+            <div className="series-glow" />
 
-            {/* Audio Files List */}
-            <div className="audio-list">
-              {series.files.map((file) => (
-                <button
-                  key={file.file}
-                  className={`audio-item ${selectedAudio?.file.file === file.file ? 'selected' : ''}`}
-                  onClick={() => handleAudioClick(series.name, file)}
-                >
-                  <div className="audio-icon">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
-                      <polygon points="5 3 19 12 5 21 5 3" />
-                    </svg>
-                  </div>
-                  <span className="audio-title">{file.title}</span>
-                </button>
-              ))}
+            <div className="series-card-content">
+              <div className="series-card-top">
+                <span className="series-badge">
+                  <BookIcon /> Series
+                </span>
+                <span className="series-count-badge">
+                  {series.audioCount} teaching{series.audioCount !== 1 ? 's' : ''}
+                </span>
+              </div>
+
+              <h3 className="series-card-title">{series.name}</h3>
+
+              <div className="series-card-footer">
+                <ChevronRightIcon />
+              </div>
             </div>
-          </div>
+          </button>
         ))}
       </div>
-
-      {/* Selected Audio Card */}
-      {selectedAudio && (
-        <div className="audio-card-overlay" onClick={() => setSelectedAudio(null)}>
-          <div className="audio-card" onClick={(e) => e.stopPropagation()}>
-            <button className="audio-card-close" onClick={() => setSelectedAudio(null)}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
-
-            <div className="audio-card-header">
-              <span className="audio-card-badge">SERMON</span>
-              {summaries[selectedAudio.file.file]?.topic && (
-                <span className="audio-card-topic">{summaries[selectedAudio.file.file].topic}</span>
-              )}
-            </div>
-
-            <h3 className="audio-card-title">{selectedAudio.file.title}</h3>
-            <p className="audio-card-series">
-              {selectedAudio.series}
-              {summaries[selectedAudio.file.file]?.duration_minutes > 0 && (
-                <span className="audio-card-duration">
-                  {' '}• {summaries[selectedAudio.file.file].duration_minutes} min
-                </span>
-              )}
-            </p>
-
-            <div className="audio-card-divider" />
-
-            {loadingSummary ? (
-              <div className="audio-card-skeleton">
-                <div className="skeleton-line" />
-                <div className="skeleton-line" />
-                <div className="skeleton-line short" />
-              </div>
-            ) : summaries[selectedAudio.file.file] ? (
-              <p className="audio-card-summary">
-                {summaries[selectedAudio.file.file].summary}
-              </p>
-            ) : (
-              <p className="audio-card-summary muted">
-                Tap play to begin this teaching from the start.
-              </p>
-            )}
-
-            <button
-              className="audio-card-play"
-              onClick={handlePlay}
-              disabled={playLoading}
-            >
-              {playLoading ? (
-                <>
-                  <span className="play-spinner" />
-                  Loading...
-                </>
-              ) : (
-                <>
-                  <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
-                    <polygon points="5 3 19 12 5 21 5 3" />
-                  </svg>
-                  Play Sermon
-                </>
-              )}
-            </button>
-          </div>
-        </div>
-      )}
-      </div>
-    </>
+    </div>
   )
 }
 
-function ChevronIcon({ className }: { className?: string }) {
+// --- ICONS ---
+
+function SearchIcon() {
   return (
-    <svg className={className} viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <polyline points="6 9 12 15 18 9" />
+    <svg className="library-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+      <circle cx="11" cy="11" r="8" />
+      <path d="M21 21l-4.35-4.35" />
+    </svg>
+  )
+}
+
+function CloseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
+    </svg>
+  )
+}
+
+function BackIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="15 18 9 12 15 6" />
+    </svg>
+  )
+}
+
+function BookIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+      <path d="M19 2H6c-1.206 0-3 .799-3 3v14c0 2.201 1.794 3 3 3h15v-2H6.012C5.55 19.988 5 19.806 5 19c0-.101.009-.191.024-.273.112-.576.584-.717.988-.727H21V4a2 2 0 0 0-2-2zm0 9-2-1-2 1V4h4v7z" />
+    </svg>
+  )
+}
+
+function HeadphonesIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+      <path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z" />
+    </svg>
+  )
+}
+
+function PlayIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+      <polygon points="5 3 19 12 5 21 5 3" />
+    </svg>
+  )
+}
+
+function ChevronRightIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="9 18 15 12 9 6" />
     </svg>
   )
 }
