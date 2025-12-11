@@ -110,7 +110,7 @@ function AppContent() {
       <header className="app-header">
         <div className="header-content">
           <h1 className="app-title" onClick={() => setViewMode('search')} style={{ cursor: 'pointer' }}>WWHS</h1>
-          <p className="app-subtitle">What Would Hagin Say</p>
+          <p className="app-subtitle">{viewMode === 'favorites' ? 'Wisdom Archive' : 'What Would Hagin Say'}</p>
         </div>
         <div className="header-actions">
           {/* Library Button */}

@@ -14,6 +14,8 @@ interface SummaryCache {
   [id: string]: { summary: string; topic: string }
 }
 
+type FilterType = 'all' | 'audio' | 'deepdive'
+
 const SUMMARIES_STORAGE_KEY = 'wwhs-summaries-cache'
 
 function loadSummariesFromStorage(): SummaryCache {
@@ -35,39 +37,14 @@ function saveSummariesToStorage(summaries: SummaryCache) {
 
 /**
  * Extract full series/file name for card title
- * "Kenneth E Hagin - How To Possess Your Healing - 04" -> "How To Possess Your Healing - 4"
  */
 function extractFullTitle(series: string, file: string): string {
   const source = series || file
-  let name = source.replace(/\.[^/.]+$/, '') // Remove extension
-
-  // Remove "Kenneth E Hagin - " prefix
+  let name = source.replace(/\.[^/.]+$/, '')
   name = name.replace(/^Kenneth E Hagin\s*-\s*/i, '')
-
-  // Clean up trailing codes like "A116"
   name = name.replace(/\s+[A-Z]\d+$/i, '')
-
-  // Truncate if too long
   if (name.length > 45) {
     name = name.slice(0, 42) + '...'
-  }
-
-  return name || 'Teaching'
-}
-
-/**
- * Extract short series name for badge
- */
-function extractSeriesBadge(series: string, file: string): string {
-  const source = series || file
-  let name = source.replace(/\.[^/.]+$/, '')
-  const haginMatch = name.match(/Kenneth E Hagin\s*-\s*([^-]+)/i)
-  if (haginMatch) {
-    name = haginMatch[1].trim()
-    name = name.replace(/\s+Series$/i, '').trim()
-  }
-  if (name.length > 20) {
-    name = name.slice(0, 17) + '...'
   }
   return name || 'Teaching'
 }
@@ -77,16 +54,60 @@ function extractSeriesBadge(series: string, file: string): string {
  */
 function extractTranscriptPreview(text: string): string {
   if (text.length <= 150) return text
-  // Find a good break point (end of sentence or word)
   const truncated = text.slice(0, 150)
   const lastSpace = truncated.lastIndexOf(' ')
   return truncated.slice(0, lastSpace > 100 ? lastSpace : 150) + '...'
+}
+
+/**
+ * Format relative time (e.g., "Added yesterday", "Added 3 days ago")
+ */
+function formatRelativeTime(timestamp: number): string {
+  const now = Date.now()
+  const diff = now - timestamp
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24))
+
+  if (days === 0) return 'Added today'
+  if (days === 1) return 'Added yesterday'
+  if (days < 7) return `Added ${days} days ago`
+  if (days < 30) return `Added ${Math.floor(days / 7)} week${Math.floor(days / 7) > 1 ? 's' : ''} ago`
+  return `Added ${Math.floor(days / 30)} month${Math.floor(days / 30) > 1 ? 's' : ''} ago`
+}
+
+/**
+ * Estimate read time for text
+ */
+function estimateReadTime(text: string): string {
+  const wordsPerMinute = 200
+  const words = text.split(/\s+/).length
+  const minutes = Math.ceil(words / wordsPerMinute)
+  return `${minutes} min read`
 }
 
 export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [summaries, setSummaries] = useState<SummaryCache>(loadSummariesFromStorage)
   const [loadingId, setLoadingId] = useState<string | null>(null)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [filter, setFilter] = useState<FilterType>('all')
+
+  // Filter favorites based on search and type
+  const filteredFavorites = favorites.filter(item => {
+    const matchesSearch = searchQuery === '' ||
+      item.text.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (item.query?.toLowerCase().includes(searchQuery.toLowerCase())) ||
+      item.series?.toLowerCase().includes(searchQuery.toLowerCase())
+
+    const matchesFilter = filter === 'all' ||
+      (filter === 'audio' && item.type === 'excerpt') ||
+      (filter === 'deepdive' && item.type === 'answer')
+
+    return matchesSearch && matchesFilter
+  })
+
+  // Count by type
+  const audioCount = favorites.filter(f => f.type === 'excerpt').length
+  const deepDiveCount = favorites.filter(f => f.type === 'answer').length
 
   // Pre-fetch summaries for excerpt favorites that aren't cached
   useEffect(() => {
@@ -121,13 +142,11 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
   }, [favorites, summaries])
 
   const handleExpand = async (item: FavoriteItem) => {
-    // For answer type, just toggle
     if (item.type === 'answer') {
       setExpandedId(expandedId === item.id ? null : item.id)
       return
     }
 
-    // Toggle Excerpt
     if (expandedId === item.id) {
       setExpandedId(null)
       return
@@ -135,7 +154,6 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
 
     setExpandedId(item.id)
 
-    // Fetch summary if not cached
     if (!summaries[item.id]) {
       setLoadingId(item.id)
       try {
@@ -156,50 +174,108 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
     }
   }
 
-  if (favorites.length === 0) {
-    return (
-      <div className="favorites-section">
-        <h2>Your Wisdom Archive</h2>
-        <div className="favorites-empty">
-          <p>No saved teachings yet. Tap the heart to start your collection.</p>
-        </div>
-      </div>
-    )
-  }
-
   return (
     <div className="favorites-section">
-      <h2>Your Wisdom Archive ({favorites.length})</h2>
-      <div className="favorites-list">
-        {favorites.map((item) => (
-          item.type === 'answer' ? (
-            <AnswerFavoriteCard
-              key={item.id}
-              item={item}
-              isExpanded={expandedId === item.id}
-              onExpand={() => handleExpand(item)}
-              onRemove={() => onRemove(item.id)}
-            />
-          ) : (
-            <ExcerptFavoriteCard
-              key={item.id}
-              item={item}
-              isExpanded={expandedId === item.id}
-              isLoading={loadingId === item.id}
-              summary={summaries[item.id]}
-              onExpand={() => handleExpand(item)}
-              onRemove={() => onRemove(item.id)}
-            />
-          )
-        ))}
+      {/* Search Bar */}
+      <div className="favorites-search">
+        <SearchIcon />
+        <input
+          type="text"
+          className="favorites-search-input"
+          placeholder="Search saved excerpts..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
+        {searchQuery && (
+          <button className="search-clear" onClick={() => setSearchQuery('')}>
+            <CloseIcon />
+          </button>
+        )}
       </div>
+
+      {/* Filter Pills */}
+      <div className="favorites-filters">
+        <button
+          className={`filter-pill ${filter === 'all' ? 'active' : ''}`}
+          onClick={() => setFilter('all')}
+        >
+          All Saved
+        </button>
+        <button
+          className={`filter-pill ${filter === 'audio' ? 'active' : ''}`}
+          onClick={() => setFilter('audio')}
+        >
+          <span className="filter-dot teal" />
+          Audio {audioCount > 0 && <span className="filter-count">({audioCount})</span>}
+        </button>
+        <button
+          className={`filter-pill ${filter === 'deepdive' ? 'active' : ''}`}
+          onClick={() => setFilter('deepdive')}
+        >
+          <span className="filter-dot purple" />
+          Deep Dive {deepDiveCount > 0 && <span className="filter-count">({deepDiveCount})</span>}
+        </button>
+      </div>
+
+      {/* Section Header */}
+      <div className="favorites-header">
+        <h2>Recent Favorites</h2>
+        <span className="favorites-count-label">{filteredFavorites.length} Items</span>
+      </div>
+
+      {/* Empty State */}
+      {filteredFavorites.length === 0 ? (
+        <div className="favorites-empty">
+          {favorites.length === 0 ? (
+            <>
+              <div className="empty-icon">
+                <HeartIcon />
+              </div>
+              <p>No saved teachings yet.</p>
+              <p className="empty-hint">Tap the heart to start your collection.</p>
+            </>
+          ) : (
+            <>
+              <div className="empty-icon">
+                <SearchIcon />
+              </div>
+              <p>No matches found.</p>
+              <p className="empty-hint">Try a different search or filter.</p>
+            </>
+          )}
+        </div>
+      ) : (
+        <div className="favorites-list">
+          {filteredFavorites.map((item) => (
+            item.type === 'answer' ? (
+              <DeepDiveCard
+                key={item.id}
+                item={item}
+                isExpanded={expandedId === item.id}
+                onExpand={() => handleExpand(item)}
+                onRemove={() => onRemove(item.id)}
+              />
+            ) : (
+              <AudioCard
+                key={item.id}
+                item={item}
+                isExpanded={expandedId === item.id}
+                isLoading={loadingId === item.id}
+                summary={summaries[item.id]}
+                onExpand={() => handleExpand(item)}
+                onRemove={() => onRemove(item.id)}
+              />
+            )
+          ))}
+        </div>
+      )}
     </div>
   )
 }
 
-// --- EXCERPT CARD ---
+// --- AUDIO CARD ---
 
-interface ExcerptFavoriteCardProps {
+interface AudioCardProps {
   item: FavoriteItem
   isExpanded: boolean
   isLoading: boolean
@@ -208,14 +284,14 @@ interface ExcerptFavoriteCardProps {
   onRemove: () => void
 }
 
-function ExcerptFavoriteCard({
+function AudioCard({
   item,
   isExpanded,
   isLoading,
   summary,
   onExpand,
   onRemove
-}: ExcerptFavoriteCardProps) {
+}: AudioCardProps) {
   const [isPlayLoading, setIsPlayLoading] = useState(false)
   const { isPlaying, play, pause } = useAudio()
 
@@ -243,52 +319,78 @@ function ExcerptFavoriteCard({
   const transcriptPreview = extractTranscriptPreview(item.text)
 
   return (
-    <div className={`favorite-card type-excerpt ${isExpanded ? 'expanded' : ''}`}>
-      {/* THE SPINE */}
-      <div className="card-shine" onClick={onExpand}>
-        <div className="accent-pill" />
-        <div className="card-header-content">
+    <div className={`favorite-card audio-card ${isExpanded ? 'expanded' : ''}`}>
+      {/* Glow Effect */}
+      <div className="card-glow audio-glow" />
+
+      {/* Card Header - Always Visible */}
+      <div className="card-header" onClick={onExpand}>
+        <div className="card-header-top">
           <div className="badge-row">
-            <span className="series-badge">AUDIO</span>
-            {summary?.topic && <span className="topic-tag">{summary.topic}</span>}
+            <span className="card-badge audio-badge">
+              <HeadphonesIcon /> Audio
+            </span>
+            {summary?.topic && (
+              <span className="tag-pill">{summary.topic}</span>
+            )}
           </div>
-          <p className="preview-text">{fullTitle}</p>
+          <button
+            className="favorite-heart active"
+            onClick={(e) => { e.stopPropagation(); onRemove(); }}
+          >
+            <HeartFilledIcon />
+          </button>
         </div>
-        <ChevronIcon className="chevron-icon" />
+
+        <h3 className="card-title">{fullTitle}</h3>
+
+        {!isExpanded && (
+          <p className="card-description">
+            {summary ? summary.summary.slice(0, 100) + '...' : extractTranscriptPreview(item.text).slice(0, 80) + '...'}
+          </p>
+        )}
+
+        <div className="card-expand-hint">
+          <ChevronIcon className={`expand-chevron ${isExpanded ? 'rotated' : ''}`} />
+        </div>
       </div>
 
-      {/* THE REVELATION */}
-      <div className="card-body">
-        <div className="card-content-inner">
-          <div className="meta-row">
-            <span className="time-stamp">@{item.start_time}</span>
-          </div>
-
+      {/* Expanded Content */}
+      <div className={`card-body ${isExpanded ? 'expanded' : ''}`}>
+        <div className="card-body-inner">
           {isLoading ? (
-            <div className="skeleton-pulse">
+            <div className="skeleton-block">
+              <div className="skeleton-line" />
               <div className="skeleton-line" />
               <div className="skeleton-line short" />
             </div>
           ) : summary ? (
-            <p className="summary-text">{summary.summary}</p>
+            <p className="card-summary">{summary.summary}</p>
           ) : null}
 
-          {/* Transcript Preview */}
-          <blockquote className="transcript-quote">
+          {/* Quote Block */}
+          <div className="quote-block audio-quote">
             <p>"{transcriptPreview}"</p>
-          </blockquote>
+          </div>
 
-          <div className="action-bar">
+          {/* Footer */}
+          <div className="card-footer">
+            <div className="timestamp-display">
+              <TimerIcon />
+              <span>{item.start_time}</span>
+            </div>
             <button
-              className="play-action-btn"
+              className="play-button-large"
               onClick={handlePlay}
               disabled={isPlayLoading}
             >
-              {isPlayLoading ? "Loading..." : playing ? "Stop Playback" : "▶ Play Excerpt"}
-            </button>
-
-            <button className="remove-btn" onClick={(e) => { e.stopPropagation(); onRemove(); }}>
-              <TrashIcon />
+              {isPlayLoading ? (
+                <LoadingSpinner />
+              ) : playing ? (
+                <PauseIcon />
+              ) : (
+                <PlayIcon />
+              )}
             </button>
           </div>
         </div>
@@ -297,16 +399,16 @@ function ExcerptFavoriteCard({
   )
 }
 
-// --- ANSWER CARD ---
+// --- DEEP DIVE CARD ---
 
-interface AnswerFavoriteCardProps {
+interface DeepDiveCardProps {
   item: FavoriteItem
   isExpanded: boolean
   onExpand: () => void
   onRemove: () => void
 }
 
-function AnswerFavoriteCard({ item, isExpanded, onExpand, onRemove }: AnswerFavoriteCardProps) {
+function DeepDiveCard({ item, isExpanded, onExpand, onRemove }: DeepDiveCardProps) {
   const { play } = useAudio()
 
   const handleSourceClick = async (result: SearchResult) => {
@@ -319,22 +421,39 @@ function AnswerFavoriteCard({ item, isExpanded, onExpand, onRemove }: AnswerFavo
   }
 
   const queryText = item.query || item.title || "Deep Dive Insight"
+  const readTime = estimateReadTime(item.text)
+  const relativeTime = formatRelativeTime(item.savedAt)
 
   return (
-    <div className={`favorite-card type-answer ${isExpanded ? 'expanded' : ''}`}>
-      {/* THE SPINE */}
-      <div className="card-shine" onClick={onExpand}>
-        <div className="accent-pill" />
-        <div className="card-header-content">
-          <span className="series-badge" style={{ color: '#A855F7' }}>DEEP DIVE</span>
-          <p className="preview-text">{queryText}</p>
+    <div className={`favorite-card deepdive-card ${isExpanded ? 'expanded' : ''}`}>
+      {/* Glow Effect */}
+      <div className="card-glow deepdive-glow" />
+
+      {/* Card Header - Always Visible */}
+      <div className="card-header" onClick={onExpand}>
+        <div className="card-header-top">
+          <span className="card-badge deepdive-badge">
+            <BookIcon /> Deep Dive
+          </span>
+          <span className="card-time-badge">{relativeTime}</span>
         </div>
-        <ChevronIcon className="chevron-icon" />
+
+        <h3 className="card-title">{queryText}</h3>
+
+        {!isExpanded && (
+          <p className="card-description">
+            {item.text.slice(0, 120).replace(/\*\*/g, '').replace(/\[[\d,\s]+\]/g, '')}...
+          </p>
+        )}
+
+        <div className="card-expand-hint">
+          <ChevronIcon className={`expand-chevron ${isExpanded ? 'rotated' : ''}`} />
+        </div>
       </div>
 
-      {/* THE REVELATION */}
-      <div className="card-body">
-        <div className="card-content-inner">
+      {/* Expanded Content */}
+      <div className={`card-body ${isExpanded ? 'expanded' : ''}`}>
+        <div className="card-body-inner">
           <div className="answer-content">
             <AnswerText
               text={item.text}
@@ -342,33 +461,123 @@ function AnswerFavoriteCard({ item, isExpanded, onExpand, onRemove }: AnswerFavo
               onSourceClick={handleSourceClick}
             />
           </div>
+        </div>
 
-          <div className="action-bar">
-            <span /> {/* Spacer */}
-            <button className="remove-btn-labeled" onClick={(e) => { e.stopPropagation(); onRemove(); }}>
-              <TrashIcon />
-              <span>Remove</span>
-            </button>
-          </div>
+        {/* Footer */}
+        <div className="deepdive-footer">
+          <span className="read-time">{readTime}</span>
+          <button
+            className="remove-action"
+            onClick={(e) => { e.stopPropagation(); onRemove(); }}
+          >
+            <TrashIcon />
+            Remove
+          </button>
         </div>
       </div>
     </div>
   )
 }
 
+// --- ICONS ---
+
+function SearchIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+      <circle cx="11" cy="11" r="8" />
+      <path d="M21 21l-4.35-4.35" />
+    </svg>
+  )
+}
+
+function CloseIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2">
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
+    </svg>
+  )
+}
+
+function HeartIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+    </svg>
+  )
+}
+
+function HeartFilledIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+    </svg>
+  )
+}
+
+function HeadphonesIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+      <path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z" />
+    </svg>
+  )
+}
+
+function BookIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+      <path d="M19 2H6c-1.206 0-3 .799-3 3v14c0 2.201 1.794 3 3 3h15v-2H6.012C5.55 19.988 5 19.806 5 19c0-.101.009-.191.024-.273.112-.576.584-.717.988-.727H21V4a2 2 0 0 0-2-2zm0 9-2-1-2 1V4h4v7z" />
+    </svg>
+  )
+}
+
 function ChevronIcon({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg className={`icon ${className || ''}`} viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <polyline points="6 9 12 15 18 9" />
+    </svg>
+  )
+}
+
+function PlayIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <polygon points="5 3 19 12 5 21 5 3" />
+    </svg>
+  )
+}
+
+function PauseIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <rect x="6" y="4" width="4" height="16" />
+      <rect x="14" y="4" width="4" height="16" />
+    </svg>
+  )
+}
+
+function TimerIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+      <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z" />
     </svg>
   )
 }
 
 function TrashIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg className="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
       <polyline points="3 6 5 6 21 6" />
       <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+    </svg>
+  )
+}
+
+function LoadingSpinner() {
+  return (
+    <svg className="icon spinner" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2">
+      <circle cx="12" cy="12" r="10" strokeOpacity="0.25" />
+      <path d="M12 2a10 10 0 0 1 10 10" strokeLinecap="round" />
     </svg>
   )
 }
