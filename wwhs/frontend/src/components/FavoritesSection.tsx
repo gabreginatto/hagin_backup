@@ -43,8 +43,8 @@ function extractFullTitle(series: string, file: string): string {
   let name = source.replace(/\.[^/.]+$/, '')
   name = name.replace(/^Kenneth E Hagin\s*-\s*/i, '')
   name = name.replace(/\s+[A-Z]\d+$/i, '')
-  if (name.length > 45) {
-    name = name.slice(0, 42) + '...'
+  if (name.length > 32) {
+    name = name.slice(0, 29) + '...'
   }
   return name || 'Teaching'
 }
@@ -432,10 +432,18 @@ function DeepDiveCard({ item, isExpanded, onExpand, onRemove }: DeepDiveCardProp
       {/* Card Header - Always Visible */}
       <div className="card-header" onClick={onExpand}>
         <div className="card-header-top">
-          <span className="card-badge deepdive-badge">
-            <BookIcon /> Deep Dive
-          </span>
-          <span className="card-time-badge">{relativeTime}</span>
+          <div className="badge-row">
+            <span className="card-badge deepdive-badge">
+              <BookIcon /> Deep Dive
+            </span>
+            <span className="card-time-badge">{relativeTime}</span>
+          </div>
+          <button
+            className="favorite-heart active"
+            onClick={(e) => { e.stopPropagation(); onRemove(); }}
+          >
+            <HeartFilledIcon />
+          </button>
         </div>
 
         <h3 className="card-title">{queryText}</h3>
