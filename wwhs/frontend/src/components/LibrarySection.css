@@ -4,11 +4,51 @@
    ========================================================================== */
 
 .library-section {
-  padding: calc(var(--safe-area-top, 0px) + 100px) 1rem 1rem;
+  /* Account for: header + search dock - reduced gap */
+  padding-top: calc(var(--safe-area-top, 0px) + 75px);
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-bottom: 1rem;
   max-width: 600px;
   margin: 0 auto;
   min-height: 100%;
   overflow-y: auto;
+}
+
+/* ==========================================================================
+   SEARCH BAR - Fixed below header
+   ========================================================================== */
+
+.library-search-dock {
+  position: fixed;
+  top: calc(var(--safe-area-top, 0px) + 115px);
+  left: 0;
+  right: 0;
+  z-index: 45;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.library-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 12px 16px;
+  max-width: 568px;
+  margin: 0 auto;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.library-search:focus-within {
+  border-color: rgba(16, 185, 129, 0.6);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
 }
 
 /* ==========================================================================
@@ -19,9 +59,9 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 2rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+  margin-bottom: 1rem;
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .library-header-content h2 {
@@ -51,6 +91,57 @@
   border-radius: 12px;
   color: #10B981;
   flex-shrink: 0;
+}
+
+.library-search-icon {
+  color: rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+}
+
+.library-search:focus-within .library-search-icon {
+  color: #10B981;
+}
+
+.library-search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: inherit;
+  min-width: 0;
+}
+
+.library-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.library-search-clear {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.library-search-clear:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.library-search-results {
+  font-size: 0.8rem;
+  color: rgba(16, 185, 129, 0.8);
+  margin: 0 0 1rem 0;
+  font-weight: 500;
 }
 
 /* ==========================================================================

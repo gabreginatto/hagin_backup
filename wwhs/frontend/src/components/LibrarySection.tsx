@@ -47,12 +47,41 @@ function saveLibrarySummaries(summaries: SummaryCache) {
 export function LibrarySection() {
   const [library, setLibrary] = useState<LibraryData | null>(null)
   const [loading, setLoading] = useState(true)
+  const [searchQuery, setSearchQuery] = useState('')
   const [expandedSeries, setExpandedSeries] = useState<string | null>(null)
   const [selectedAudio, setSelectedAudio] = useState<{ series: string; file: AudioFile } | null>(null)
   const [summaries, setSummaries] = useState<SummaryCache>(loadLibrarySummaries)
   const [loadingSummary, setLoadingSummary] = useState(false)
   const [playLoading, setPlayLoading] = useState(false)
   const { play } = useAudio()
+
+  // Filter series and files based on search query
+  const filteredLibrary = library ? {
+    ...library,
+    series: library.series
+      .map(series => {
+        const query = searchQuery.toLowerCase().trim()
+        if (!query) return series
+
+        // Check if series name matches
+        const seriesMatches = series.name.toLowerCase().includes(query)
+
+        // Filter files that match
+        const matchingFiles = series.files.filter(file =>
+          file.title.toLowerCase().includes(query) ||
+          file.file.toLowerCase().includes(query)
+        )
+
+        // Include series if name matches OR has matching files
+        if (seriesMatches) {
+          return series // Show all files if series name matches
+        } else if (matchingFiles.length > 0) {
+          return { ...series, files: matchingFiles, audioCount: matchingFiles.length }
+        }
+        return null
+      })
+      .filter((s): s is SeriesData => s !== null)
+  } : null
 
   // Load library.json on mount
   useEffect(() => {
@@ -155,27 +184,67 @@ export function LibrarySection() {
   }
 
   return (
-    <div className="library-section">
-      {/* Header */}
-      <div className="library-header">
-        <div className="library-header-content">
-          <h2>Hagin Library</h2>
-          <p className="library-stats">
-            {library.totalSeries} Series • {library.totalFiles} Teachings
-          </p>
-        </div>
-        <div className="library-header-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="32" height="32">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M8 7h8M8 11h6" strokeLinecap="round" />
-          </svg>
+    <>
+      {/* Search Bar - Fixed/Docked below app header */}
+      <div className="library-search-dock">
+        <div className="library-search">
+          <div className="library-search-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="18" height="18">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+          </div>
+          <input
+            type="text"
+            className="library-search-input"
+            placeholder="Search series or teachings..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+          {searchQuery && (
+            <button
+              className="library-search-clear"
+              onClick={() => setSearchQuery('')}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          )}
         </div>
       </div>
 
+      <div className="library-section">
+        {/* Header */}
+        <div className="library-header">
+          <div className="library-header-content">
+            <h2>Hagin Library</h2>
+            <p className="library-stats">
+              {library.totalSeries} Series • {library.totalFiles} Teachings
+            </p>
+          </div>
+          <div className="library-header-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="32" height="32">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M8 7h8M8 11h6" strokeLinecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        {/* Search Results Count */}
+        {searchQuery && filteredLibrary && (
+          <p className="library-search-results">
+            {filteredLibrary.series.length === 0
+              ? 'No results found'
+              : `${filteredLibrary.series.length} series found`}
+          </p>
+        )}
+
       {/* Series List */}
       <div className="series-list">
-        {library.series.map((series) => (
+        {(filteredLibrary?.series || []).map((series) => (
           <div
             key={series.name}
             className={`series-item ${expandedSeries === series.name ? 'expanded' : ''}`}
@@ -282,7 +351,8 @@ export function LibrarySection() {
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </>
   )
 }
 

@@ -13,6 +13,7 @@ export interface FavoriteItem {
   savedAt: number
   // Fields for answer type
   query?: string
+  title?: string
   relatedResults?: SearchResult[]
 }
 
