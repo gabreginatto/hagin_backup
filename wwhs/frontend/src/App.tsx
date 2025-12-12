@@ -14,6 +14,7 @@ import { AudioProvider, useAudio } from './hooks/useAudio'
 import { AuthProvider, useAuth } from './contexts/AuthContext'
 import { searchApi, getAudioUrl } from './api'
 import type { SearchResult } from './api'
+import { parseShareUrl, clearShareParams } from './utils/share'
 
 interface ConversationTurn {
   id: string
@@ -38,6 +39,31 @@ function AppContent() {
   const { user } = useAuth()
   const { play } = useAudio()
   const conversationEndRef = useRef<HTMLDivElement>(null)
+  const [forcePlayerExpanded, setForcePlayerExpanded] = useState(false)
+
+  // Handle shared links on app load
+  useEffect(() => {
+    const shareData = parseShareUrl()
+    if (shareData) {
+      // Play the shared audio
+      const playSharedAudio = async () => {
+        try {
+          const url = await getAudioUrl(shareData.file)
+          const audioId = shareData.type === 'sermon'
+            ? `library-${shareData.file}`
+            : `shared-${shareData.file}-${shareData.startSeconds || 0}`
+          await play(audioId, url, shareData.startSeconds || 0, shareData.file)
+          // Force expand the player
+          setForcePlayerExpanded(true)
+          // Clear the URL params
+          clearShareParams()
+        } catch (err) {
+          console.error('Failed to play shared audio:', err)
+        }
+      }
+      playSharedAudio()
+    }
+  }, [play])
 
   // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
@@ -105,6 +131,14 @@ function AppContent() {
     setExpandedResults(null)
   }, [])
 
+  // Handle player expansion changes
+  const handlePlayerExpandedChange = useCallback((expanded: boolean) => {
+    if (!expanded) {
+      // User collapsed the player, clear the force flag
+      setForcePlayerExpanded(false)
+    }
+  }, [])
+
   return (
     <div className="app">
       <header className="app-header">
@@ -167,7 +201,7 @@ function AppContent() {
           <div className="library-container">
             <LibrarySection />
             <div className="library-player-dock">
-              <GlobalAudioPlayer theme="emerald" />
+              <GlobalAudioPlayer theme="emerald" forceExpanded={forcePlayerExpanded} onExpandedChange={handlePlayerExpandedChange} />
             </div>
           </div>
         ) : viewMode === 'favorites' ? (
@@ -177,7 +211,7 @@ function AppContent() {
               onRemove={removeFavorite}
             />
             <div className="favorites-player-dock">
-              <GlobalAudioPlayer />
+              <GlobalAudioPlayer forceExpanded={forcePlayerExpanded} onExpandedChange={handlePlayerExpandedChange} />
             </div>
           </div>
         ) : (
@@ -318,7 +352,7 @@ function AppContent() {
 
             {/* Fixed Footer: Global Player + Search Input */}
             <div className="fixed-footer">
-              <GlobalAudioPlayer />
+              <GlobalAudioPlayer forceExpanded={forcePlayerExpanded} onExpandedChange={handlePlayerExpandedChange} />
               <div className="chat-input-container">
                 <SearchInput
                   onSearch={handleSearch}

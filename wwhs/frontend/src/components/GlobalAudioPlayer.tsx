@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { useAudio } from '../hooks/useAudio'
 import { useFavorites } from '../hooks/useFavorites'
 import { transcriptApi, type TranscriptSegment } from '../api'
+import { shareContent, type ShareData } from '../utils/share'
 import './GlobalAudioPlayer.css'
 
 function formatTime(seconds: number): string {
@@ -19,9 +20,11 @@ type PlayerTheme = 'blue' | 'emerald'
 
 interface GlobalAudioPlayerProps {
   theme?: PlayerTheme
+  forceExpanded?: boolean
+  onExpandedChange?: (expanded: boolean) => void
 }
 
-export function GlobalAudioPlayer({ theme = 'blue' }: GlobalAudioPlayerProps) {
+export function GlobalAudioPlayer({ theme = 'blue', forceExpanded, onExpandedChange }: GlobalAudioPlayerProps) {
   const {
     currentPlayingId,
     isCurrentlyPlaying,
@@ -44,10 +47,24 @@ export function GlobalAudioPlayer({ theme = 'blue' }: GlobalAudioPlayerProps) {
   const [transcript, setTranscript] = useState<TranscriptSegment[]>([])
   const [loadingTranscript, setLoadingTranscript] = useState(false)
   const [currentSegmentIndex, setCurrentSegmentIndex] = useState(0)
+  const [shareToast, setShareToast] = useState<string | null>(null)
 
   const progressRef = useRef<HTMLDivElement>(null)
   const transcriptRef = useRef<HTMLDivElement>(null)
   const isDraggingRef = useRef(false)
+
+  // Handle forceExpanded prop
+  useEffect(() => {
+    if (forceExpanded !== undefined) {
+      setIsExpanded(forceExpanded)
+    }
+  }, [forceExpanded])
+
+  // Notify parent of expansion changes
+  const handleSetExpanded = useCallback((expanded: boolean) => {
+    setIsExpanded(expanded)
+    onExpandedChange?.(expanded)
+  }, [onExpandedChange])
 
   // Fetch transcript when track changes or player expands
   useEffect(() => {
@@ -234,13 +251,31 @@ export function GlobalAudioPlayer({ theme = 'blue' }: GlobalAudioPlayerProps) {
     }
   }
 
+  // Handle share
+  const handleShare = async () => {
+    if (!currentTrackFile) return
+
+    const shareData: ShareData = {
+      type: isSermon ? 'sermon' : 'excerpt',
+      file: currentTrackFile,
+      startSeconds: isSermon ? undefined : currentTrackStartTime,
+      title: displayName
+    }
+
+    const result = await shareContent(shareData)
+    if (result.success) {
+      setShareToast(result.method === 'clipboard' ? 'Link copied!' : 'Shared!')
+      setTimeout(() => setShareToast(null), 2000)
+    }
+  }
+
   // Expanded Full-Screen Player (rendered via portal to escape parent constraints)
   if (isExpanded) {
     return createPortal(
       <div className={`expanded-player ${theme === 'emerald' ? 'theme-emerald' : ''}`}>
         {/* Header */}
         <header className="expanded-header">
-          <button className="expanded-collapse-btn" onClick={() => setIsExpanded(false)}>
+          <button className="expanded-collapse-btn" onClick={() => handleSetExpanded(false)}>
             <ChevronDownIcon />
           </button>
           <div className="expanded-header-center">
@@ -254,6 +289,13 @@ export function GlobalAudioPlayer({ theme = 'blue' }: GlobalAudioPlayerProps) {
               aria-label={isCurrentFavorited ? 'Remove from favorites' : 'Add to favorites'}
             >
               <HeartIcon filled={isCurrentFavorited} />
+            </button>
+            <button
+              className="expanded-share-btn"
+              onClick={handleShare}
+              aria-label="Share"
+            >
+              <ShareIcon />
             </button>
             <button className="expanded-more-btn" onClick={stop}>
               <CloseIcon />
@@ -357,6 +399,11 @@ export function GlobalAudioPlayer({ theme = 'blue' }: GlobalAudioPlayerProps) {
             </button>
           </div>
         </div>
+
+        {/* Share Toast */}
+        {shareToast && (
+          <div className="share-toast">{shareToast}</div>
+        )}
       </div>,
       document.body
     )
@@ -387,7 +434,7 @@ export function GlobalAudioPlayer({ theme = 'blue' }: GlobalAudioPlayerProps) {
         {/* Expand Button */}
         <button
           className="mini-player-expand"
-          onClick={() => setIsExpanded(true)}
+          onClick={() => handleSetExpanded(true)}
           aria-label="Expand player"
         >
           <ChevronUpIcon />
@@ -576,6 +623,16 @@ function HeartIcon({ filled }: { filled: boolean }) {
   return (
     <svg viewBox="0 0 24 24" width="22" height="22" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2">
       <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+    </svg>
+  )
+}
+
+function ShareIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+      <polyline points="16 6 12 2 8 6" />
+      <line x1="12" y1="2" x2="12" y2="15" />
     </svg>
   )
 }

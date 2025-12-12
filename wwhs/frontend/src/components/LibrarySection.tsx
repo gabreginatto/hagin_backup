@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useAudio } from '../hooks/useAudio'
 import { useFavorites } from '../hooks/useFavorites'
 import { getAudioUrl, sermonSummaryApi, type SermonSummaryResponse } from '../api'
+import { shareContent, type ShareData } from '../utils/share'
 import './LibrarySection.css'
 
 interface AudioFile {
@@ -57,6 +58,7 @@ export function LibrarySection() {
   const [summaries, setSummaries] = useState<SummaryCache>(loadLibrarySummaries)
   const [loadingSummary, setLoadingSummary] = useState(false)
   const [playLoading, setPlayLoading] = useState(false)
+  const [shareToast, setShareToast] = useState<string | null>(null)
   const { play } = useAudio()
   const { addFavorite, removeFavorite, isSermonFavorite } = useFavorites()
 
@@ -184,6 +186,22 @@ export function LibrarySection() {
     }
   }
 
+  const handleShare = async () => {
+    if (!selectedAudio) return
+
+    const shareData: ShareData = {
+      type: 'sermon',
+      file: selectedAudio.file.file,
+      title: selectedAudio.file.title
+    }
+
+    const result = await shareContent(shareData)
+    if (result.success) {
+      setShareToast(result.method === 'clipboard' ? 'Link copied!' : 'Shared!')
+      setTimeout(() => setShareToast(null), 2000)
+    }
+  }
+
   if (loading) {
     return (
       <div className="library-section">
@@ -253,6 +271,13 @@ export function LibrarySection() {
                 >
                   <HeartIcon filled={isSermonFavorite(selectedAudio.file.file)} />
                 </button>
+                <button
+                  className="audio-card-share"
+                  onClick={handleShare}
+                  aria-label="Share"
+                >
+                  <ShareIcon />
+                </button>
                 <button className="audio-card-close" onClick={() => setSelectedAudio(null)}>
                   <CloseIcon />
                 </button>
@@ -312,6 +337,11 @@ export function LibrarySection() {
                   </>
                 )}
               </button>
+
+              {/* Share Toast */}
+              {shareToast && (
+                <div className="share-toast">{shareToast}</div>
+              )}
             </div>
           </div>
         )}
@@ -457,6 +487,16 @@ function HeartIcon({ filled }: { filled: boolean }) {
   return (
     <svg viewBox="0 0 24 24" width="22" height="22" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2">
       <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+    </svg>
+  )
+}
+
+function ShareIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+      <polyline points="16 6 12 2 8 6" />
+      <line x1="12" y1="2" x2="12" y2="15" />
     </svg>
   )
 }

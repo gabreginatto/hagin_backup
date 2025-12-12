@@ -414,6 +414,62 @@
   transform: scale(1.1);
 }
 
+/* Card Actions Container */
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Share Button */
+.favorite-share {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--fav-text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.favorite-share:hover {
+  background: rgba(14, 165, 233, 0.1);
+  color: var(--fav-accent-teal);
+  transform: scale(1.1);
+}
+
+/* Share Toast */
+.share-toast {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  color: #0a0a0f;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  z-index: 10001;
+  animation: toastSlideIn 0.3s ease-out;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
 /* Time Badge (for Deep Dive) */
 .card-time-badge {
   font-size: 10px;

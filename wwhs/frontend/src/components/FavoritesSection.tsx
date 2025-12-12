@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import type { FavoriteItem } from '../utils/favorites'
 import { useAudio } from '../hooks/useAudio'
 import { getAudioUrl, summarizeApi, sermonSummaryApi, type SearchResult } from '../api'
+import { shareContent, type ShareData } from '../utils/share'
 import { AnswerText } from './AnswerText'
 import './FavoritesSection.css'
 
@@ -90,6 +91,7 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
   const [loadingId, setLoadingId] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [filter, setFilter] = useState<FilterType>('all')
+  const [shareToast, setShareToast] = useState<string | null>(null)
 
   // Filter favorites based on search and type
   const filteredFavorites = favorites.filter(item => {
@@ -173,6 +175,21 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
       } finally {
         setLoadingId(null)
       }
+    }
+  }
+
+  const handleShare = async (item: FavoriteItem) => {
+    const shareData: ShareData = {
+      type: item.type === 'sermon' ? 'sermon' : 'excerpt',
+      file: item.file,
+      startSeconds: item.type === 'sermon' ? undefined : item.start_seconds,
+      title: extractFullTitle(item.series, item.file)
+    }
+
+    const result = await shareContent(shareData)
+    if (result.success) {
+      setShareToast(result.method === 'clipboard' ? 'Link copied!' : 'Shared!')
+      setTimeout(() => setShareToast(null), 2000)
     }
   }
 
@@ -271,6 +288,7 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
                 isExpanded={expandedId === item.id}
                 onExpand={() => setExpandedId(expandedId === item.id ? null : item.id)}
                 onRemove={() => onRemove(item.id)}
+                onShare={() => handleShare(item)}
               />
             ) : (
               <AudioCard
@@ -281,10 +299,16 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
                 summary={summaries[item.id]}
                 onExpand={() => handleExpand(item)}
                 onRemove={() => onRemove(item.id)}
+                onShare={() => handleShare(item)}
               />
             )
           ))}
         </div>
+      )}
+
+      {/* Share Toast */}
+      {shareToast && (
+        <div className="share-toast">{shareToast}</div>
       )}
     </div>
   )
@@ -299,6 +323,7 @@ interface AudioCardProps {
   summary?: { summary: string; topic: string }
   onExpand: () => void
   onRemove: () => void
+  onShare: () => void
 }
 
 function AudioCard({
@@ -307,7 +332,8 @@ function AudioCard({
   isLoading,
   summary,
   onExpand,
-  onRemove
+  onRemove,
+  onShare
 }: AudioCardProps) {
   const [isPlayLoading, setIsPlayLoading] = useState(false)
   const { isPlaying, play, pause } = useAudio()
@@ -351,12 +377,21 @@ function AudioCard({
               <span className="tag-pill">{summary.topic}</span>
             )}
           </div>
-          <button
-            className="favorite-heart active"
-            onClick={(e) => { e.stopPropagation(); onRemove(); }}
-          >
-            <HeartFilledIcon />
-          </button>
+          <div className="card-actions">
+            <button
+              className="favorite-share"
+              onClick={(e) => { e.stopPropagation(); onShare(); }}
+              aria-label="Share"
+            >
+              <ShareIcon />
+            </button>
+            <button
+              className="favorite-heart active"
+              onClick={(e) => { e.stopPropagation(); onRemove(); }}
+            >
+              <HeartFilledIcon />
+            </button>
+          </div>
         </div>
 
         <h3 className="card-title">{fullTitle}</h3>
@@ -511,9 +546,10 @@ interface SermonCardProps {
   isExpanded: boolean
   onExpand: () => void
   onRemove: () => void
+  onShare: () => void
 }
 
-function SermonCard({ item, isExpanded, onExpand, onRemove }: SermonCardProps) {
+function SermonCard({ item, isExpanded, onExpand, onRemove, onShare }: SermonCardProps) {
   const [isPlayLoading, setIsPlayLoading] = useState(false)
   const [isLoadingSummary, setIsLoadingSummary] = useState(false)
   const [summary, setSummary] = useState<{ text: string; topic: string } | null>(
@@ -579,12 +615,21 @@ function SermonCard({ item, isExpanded, onExpand, onRemove }: SermonCardProps) {
               <span className="tag-pill emerald-tag">{displayTopic}</span>
             )}
           </div>
-          <button
-            className="favorite-heart active"
-            onClick={(e) => { e.stopPropagation(); onRemove(); }}
-          >
-            <HeartFilledIcon />
-          </button>
+          <div className="card-actions">
+            <button
+              className="favorite-share"
+              onClick={(e) => { e.stopPropagation(); onShare(); }}
+              aria-label="Share"
+            >
+              <ShareIcon />
+            </button>
+            <button
+              className="favorite-heart active"
+              onClick={(e) => { e.stopPropagation(); onRemove(); }}
+            >
+              <HeartFilledIcon />
+            </button>
+          </div>
         </div>
 
         <h3 className="card-title">{fullTitle}</h3>
@@ -751,6 +796,16 @@ function LibraryIcon() {
   return (
     <svg className="icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
       <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z" />
+    </svg>
+  )
+}
+
+function ShareIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+      <polyline points="16 6 12 2 8 6" />
+      <line x1="12" y1="2" x2="12" y2="15" />
     </svg>
   )
 }
