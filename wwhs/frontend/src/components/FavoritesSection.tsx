@@ -360,6 +360,7 @@ function AudioCard({
 
   const fullTitle = extractFullTitle(item.series, item.file)
   const transcriptPreview = extractTranscriptPreview(item.text)
+  const relativeTime = formatRelativeTime(item.savedAt)
 
   return (
     <div className={`favorite-card audio-card ${isExpanded ? 'expanded' : ''}`}>
@@ -427,12 +428,15 @@ function AudioCard({
 
           {/* Footer */}
           <div className="card-footer">
-            <div className="timestamp-display">
-              <TimerIcon />
-              <span>{item.start_time}</span>
+            <div className="sermon-meta">
+              <span className="card-time-badge">{relativeTime}</span>
+              <span className="sermon-duration">
+                <TimerIcon />
+                {item.start_time}
+              </span>
             </div>
             <button
-              className="play-button-large"
+              className="play-button-sermon audio-play"
               onClick={handlePlay}
               disabled={isPlayLoading}
             >

@@ -268,6 +268,15 @@
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Override LibrarySection.css .audio-card styles that bleed through */
+.favorite-card.audio-card {
+  padding: 0;
+  max-width: none;
+  border-radius: 16px;
+  animation: none;
+  box-shadow: none;
+}
+
 .favorite-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -344,6 +353,8 @@
   justify-content: space-between;
   align-items: flex-start;
   margin-bottom: 4px;
+  flex-wrap: nowrap;
+  position: relative;
 }
 
 /* Badge Row - Badge + Tag inline */
@@ -351,9 +362,10 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   flex: 1;
   min-width: 0;
+  padding-right: 80px; /* Space for action buttons */
 }
 
 /* Card Badge */
@@ -419,6 +431,10 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
 }
 
 /* Share Button */
@@ -511,6 +527,10 @@
   background: rgba(255, 255, 255, 0.06);
   color: var(--fav-text-muted);
   text-transform: lowercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
 }
 
 .audio-card .tag-pill {
@@ -827,6 +847,17 @@
 .play-button-sermon .spinner {
   animation: spin 1s linear infinite;
   margin-left: 0;
+}
+
+/* Audio Play Button - Teal variant of sermon button */
+.play-button-sermon.audio-play {
+  background: var(--fav-accent-teal);
+  box-shadow: 0 4px 20px rgba(14, 165, 233, 0.35);
+}
+
+.play-button-sermon.audio-play:hover {
+  background: #0284c7;
+  box-shadow: 0 6px 28px rgba(14, 165, 233, 0.45);
 }
 
 /* ==========================================================================
