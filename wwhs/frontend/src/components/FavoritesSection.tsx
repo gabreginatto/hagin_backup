@@ -490,12 +490,14 @@ function DeepDiveCard({ item, isExpanded, onExpand, onRemove }: DeepDiveCardProp
             </span>
             <span className="card-time-badge">{relativeTime}</span>
           </div>
-          <button
-            className="favorite-heart active"
-            onClick={(e) => { e.stopPropagation(); onRemove(); }}
-          >
-            <HeartFilledIcon />
-          </button>
+          <div className="card-actions">
+            <button
+              className="favorite-heart active"
+              onClick={(e) => { e.stopPropagation(); onRemove(); }}
+            >
+              <HeartFilledIcon />
+            </button>
+          </div>
         </div>
 
         <h3 className="card-title">{queryText}</h3>

@@ -373,6 +373,18 @@
   transform: scale(0.97);
 }
 
+.save-answer-btn.saved {
+  background: rgba(244, 114, 182, 0.15);
+  border-color: rgba(244, 114, 182, 0.4);
+  color: #F472B6;
+}
+
+.save-answer-btn.saved:hover {
+  background: rgba(244, 114, 182, 0.2);
+  border-color: rgba(244, 114, 182, 0.5);
+  color: #F9A8D4;
+}
+
 .save-answer-btn svg {
   flex-shrink: 0;
 }

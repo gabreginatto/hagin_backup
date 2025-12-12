@@ -102,11 +102,22 @@ export function useFavorites() {
     return favorites.some(f => f.id === id)
   }, [favorites])
 
+  const checkIsAnswerSaved = useCallback((query: string) => {
+    return favorites.some(f => f.type === 'answer' && f.query === query)
+  }, [favorites])
+
+  const getAnswerFavoriteId = useCallback((query: string) => {
+    const found = favorites.find(f => f.type === 'answer' && f.query === query)
+    return found?.id
+  }, [favorites])
+
   return {
     favorites,
     addFavorite,
     removeFavorite: removeFavoriteById,
     isFavorite: checkIsFavorite,
-    isSermonFavorite: checkIsSermonFavorite
+    isSermonFavorite: checkIsSermonFavorite,
+    isAnswerSaved: checkIsAnswerSaved,
+    getAnswerFavoriteId
   }
 }

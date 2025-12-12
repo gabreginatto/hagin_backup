@@ -15,53 +15,75 @@ interface TextSegment {
   index?: number // 1-based source index for citations
 }
 
+const MAX_CITATIONS_PER_PARAGRAPH = 3
+
 /**
  * Parses text to extract citation patterns like [1], [2], [3] or grouped [1, 2, 3]
  * Returns array of segments for rendering
+ * Limits to MAX_CITATIONS_PER_PARAGRAPH unique citations per paragraph
  */
 function parseTextWithCitations(text: string): TextSegment[] {
-  const segments: TextSegment[] = []
-  // Match [N] or [N, N, N, ...] where N is 1 or more digits
-  // This handles both single citations [1] and grouped citations [1, 2, 3]
-  const citationRegex = /\[(\d+(?:\s*,\s*\d+)*)\]/g
+  // Split by paragraphs (double newline or single newline followed by text)
+  const paragraphs = text.split(/\n\n+/)
+  const allSegments: TextSegment[] = []
 
-  let lastIndex = 0
-  let match
+  for (let pIdx = 0; pIdx < paragraphs.length; pIdx++) {
+    const paragraph = paragraphs[pIdx]
+    if (pIdx > 0) {
+      // Add paragraph break
+      allSegments.push({ type: 'text', content: '\n\n' })
+    }
 
-  while ((match = citationRegex.exec(text)) !== null) {
-    // Add text before this citation
-    if (match.index > lastIndex) {
+    const segments: TextSegment[] = []
+    const seenCitations = new Set<number>()
+
+    // Match [N] or [N, N, N, ...] where N is 1 or more digits
+    const citationRegex = /\[(\d+(?:\s*,\s*\d+)*)\]/g
+
+    let lastIndex = 0
+    let match
+
+    while ((match = citationRegex.exec(paragraph)) !== null) {
+      // Add text before this citation
+      if (match.index > lastIndex) {
+        segments.push({
+          type: 'text',
+          content: paragraph.slice(lastIndex, match.index)
+        })
+      }
+
+      // Parse all numbers from the citation (handles both [1] and [1, 2, 3])
+      const numbersStr = match[1]
+      const numbers = numbersStr.split(/\s*,\s*/).map(n => parseInt(n.trim(), 10))
+
+      // Add citation segments, but limit to MAX_CITATIONS_PER_PARAGRAPH unique ones per paragraph
+      for (const num of numbers) {
+        if (!seenCitations.has(num) && seenCitations.size < MAX_CITATIONS_PER_PARAGRAPH) {
+          seenCitations.add(num)
+          segments.push({
+            type: 'citation',
+            content: `[${num}]`,
+            index: num // 1-based index
+          })
+        }
+        // Skip duplicate citations or citations beyond the limit
+      }
+
+      lastIndex = match.index + match[0].length
+    }
+
+    // Add remaining text
+    if (lastIndex < paragraph.length) {
       segments.push({
         type: 'text',
-        content: text.slice(lastIndex, match.index)
+        content: paragraph.slice(lastIndex)
       })
     }
 
-    // Parse all numbers from the citation (handles both [1] and [1, 2, 3])
-    const numbersStr = match[1]
-    const numbers = numbersStr.split(/\s*,\s*/).map(n => parseInt(n.trim(), 10))
-
-    // Add a citation segment for each number
-    for (const num of numbers) {
-      segments.push({
-        type: 'citation',
-        content: `[${num}]`,
-        index: num // 1-based index
-      })
-    }
-
-    lastIndex = match.index + match[0].length
+    allSegments.push(...segments)
   }
 
-  // Add remaining text
-  if (lastIndex < text.length) {
-    segments.push({
-      type: 'text',
-      content: text.slice(lastIndex)
-    })
-  }
-
-  return segments
+  return allSegments
 }
 
 /**

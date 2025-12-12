@@ -34,7 +34,7 @@ function AppContent() {
   const [error, setError] = useState<string | null>(null)
   const [viewMode, setViewMode] = useState<ViewMode>('search')
   const [expandedResults, setExpandedResults] = useState<string | null>(null)
-  const { favorites, addFavorite, removeFavorite, isFavorite } = useFavorites()
+  const { favorites, addFavorite, removeFavorite, isFavorite, isAnswerSaved, getAnswerFavoriteId } = useFavorites()
   const { recentQueries, saveQuery } = useRecentQueries()
   const { user } = useAuth()
   const { play } = useAudio()
@@ -262,27 +262,39 @@ function AppContent() {
                         {/* Save Answer Button */}
                         {turn.isDeepDive && (
                           <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '8px' }}>
-                            <button
-                              className="save-answer-btn"
-                              onClick={() => {
-                                addFavorite({
-                                  type: 'answer',
-                                  text: turn.answer!,
-                                  query: turn.query,
-                                  file: 'ai_generated',
-                                  start_time: '00:00',
-                                  start_seconds: 0,
-                                  series: 'Deep Dive',
-                                  relatedResults: turn.results
-                                })
-                              }}
-                              title="Save this answer"
-                            >
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16" style={{ marginRight: 6 }}>
-                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                              </svg>
-                              Save Answer
-                            </button>
+                            {(() => {
+                              const saved = isAnswerSaved(turn.query)
+                              return (
+                                <button
+                                  className={`save-answer-btn ${saved ? 'saved' : ''}`}
+                                  onClick={() => {
+                                    if (saved) {
+                                      const favoriteId = getAnswerFavoriteId(turn.query)
+                                      if (favoriteId) {
+                                        removeFavorite(favoriteId)
+                                      }
+                                    } else {
+                                      addFavorite({
+                                        type: 'answer',
+                                        text: turn.answer!,
+                                        query: turn.query,
+                                        file: 'ai_generated',
+                                        start_time: '00:00',
+                                        start_seconds: 0,
+                                        series: 'Deep Dive',
+                                        relatedResults: turn.results
+                                      })
+                                    }
+                                  }}
+                                  title={saved ? "Remove from saved" : "Save this answer"}
+                                >
+                                  <svg viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" width="16" height="16" style={{ marginRight: 6 }}>
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                                  </svg>
+                                  {saved ? 'Saved' : 'Save Answer'}
+                                </button>
+                              )
+                            })()}
                           </div>
                         )}
                       </div>

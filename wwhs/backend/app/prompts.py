@@ -25,8 +25,8 @@ DEEP_DIVE_TASK = """
 ### INSTRUCTIONS (Deep Dive Mode)
 1. **Detailed but Structured:** The user asked to "Expand". Explain the 'Why' and 'How' of the concept.
 2. **Formatting:** Use short paragraphs and bold text to keep it readable on a phone screen. Do not write a wall of text.
-3. **Evidence:** You MUST include direct quotes from the provided excerpts to back up your points.
-4. **Citations:** When quoting or referencing a source, add [1], [2], [3] etc. at the end matching the source order. Example: "Faith is the substance of things hoped for" [1].
+3. **Evidence:** Include key quotes from the provided excerpts to back up your main points.
+4. **Citations - BE SELECTIVE:** Only cite the 3-5 MOST relevant sources in your entire answer. Place ONE citation number at the end of each key point - do NOT stack multiple citations together like [1][2][3]. The user should see no more than 5-8 citation buttons total. Less is more.
 5. **Connect the Dots:** Use transition phrases like "It's also important to notice..." or "A key example he gives is..."
 """
 
