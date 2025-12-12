@@ -1,247 +1,324 @@
-/* Docked Audio Player - Full Width at Bottom */
-.docked-player {
-  width: 100%;
-  height: 56px;
-  background: linear-gradient(180deg, rgba(28, 28, 30, 0.98) 0%, rgba(18, 18, 20, 0.99) 100%);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  gap: 12px;
+/* ==========================================================================
+   MINI PLAYER - Floating Pill Design
+   Matching the premium dark mode style with teal accent
+   ========================================================================== */
+
+/* CSS Variables */
+:root {
+  --mp-bg: #232948;
+  --mp-bg-dark: #191e33;
+  --mp-accent: #0ea5e9;
+  --mp-accent-dim: rgba(14, 165, 233, 0.15);
+  --mp-text-primary: #ffffff;
+  --mp-text-secondary: #929bc9;
+  --mp-ring: rgba(255, 255, 255, 0.1);
 }
 
-/* Play/Pause Button */
-.player-play-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #fff;
-  color: #000;
-  border: none;
+/* ==========================================================================
+   WRAPPER - Positioning & Padding
+   ========================================================================== */
+
+.mini-player-wrapper {
+  width: 100%;
+  padding: 0 12px 12px;
+}
+
+/* ==========================================================================
+   MAIN PLAYER CONTAINER
+   ========================================================================== */
+
+.mini-player {
+  position: relative;
+  width: 100%;
+  background: var(--mp-bg);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 10px 12px 10px 10px;
+  gap: 12px;
+  border: 1px solid var(--mp-ring);
+}
+
+/* ==========================================================================
+   PROGRESS BAR - Bottom Line with Touch Support
+   ========================================================================== */
+
+.mini-player-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 20px; /* Larger touch target */
+  background: transparent;
   cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  touch-action: none; /* Prevent scroll while dragging */
+}
+
+.mini-player-progress::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--mp-bg-dark);
+  border-radius: 0 0 16px 16px;
+}
+
+.mini-player-progress-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--mp-accent);
+  border-radius: 0 0 0 16px;
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.5);
+  transition: width 0.05s linear;
+  pointer-events: none;
+}
+
+/* Scrubber Handle - visible dot for dragging */
+.mini-player-scrubber {
+  position: absolute;
+  bottom: -4px;
+  width: 12px;
+  height: 12px;
+  background: var(--mp-accent);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 8px rgba(14, 165, 233, 0.6), 0 2px 4px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* Show scrubber on hover/touch */
+.mini-player-progress:hover .mini-player-scrubber,
+.mini-player-progress:active .mini-player-scrubber {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.2);
+}
+
+/* ==========================================================================
+   ALBUM ART / VISUAL
+   ========================================================================== */
+
+.mini-player-art {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--mp-accent-dim) 0%, var(--mp-bg-dark) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  color: var(--mp-accent);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.player-play-btn:hover {
-  transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-}
+/* ==========================================================================
+   TRACK INFO
+   ========================================================================== */
 
-.player-play-btn:active {
-  transform: scale(0.95);
-}
-
-/* Center Section - Title + Waveform */
-.player-center {
+.mini-player-info {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  overflow: hidden;
-}
-
-.player-title {
-  font-size: 12px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.7);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  letter-spacing: -0.01em;
-}
-
-/* Waveform Progress Bar */
-.player-waveform {
-  height: 24px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  position: relative;
-}
-
-.waveform-bars {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 100%;
+  justify-content: center;
   gap: 2px;
 }
 
-.waveform-bar {
-  flex: 1;
-  max-width: 4px;
-  background: rgba(255, 255, 255, 0.25);
-  border-radius: 2px;
-  height: calc(var(--bar-height) * 100%);
-  transition: background 0.15s ease, height 0.2s ease;
-}
-
-.waveform-bar.active {
-  background: var(--accent, #0A84FF);
-}
-
-.waveform-bar.playing {
-  animation: barPulse 0.6s ease-in-out infinite;
-}
-
-@keyframes barPulse {
-  0%, 100% {
-    opacity: 0.8;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-/* Time Display */
-.player-time {
-  font-size: 11px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.5);
-  font-variant-numeric: tabular-nums;
+.mini-player-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--mp-text-primary);
   white-space: nowrap;
-  flex-shrink: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
-/* Right Controls */
-.player-controls {
+.mini-player-subtitle {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mp-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* ==========================================================================
+   CONTROLS
+   ========================================================================== */
+
+.mini-player-controls {
   display: flex;
   align-items: center;
   gap: 4px;
   flex-shrink: 0;
+  padding-left: 4px;
 }
 
 /* Skip Buttons */
-.player-skip-btn {
-  width: 32px;
-  height: 32px;
+.mini-player-skip {
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: transparent;
-  color: rgba(255, 255, 255, 0.7);
   border: none;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--mp-text-secondary);
   transition: all 0.15s ease;
 }
 
-.player-skip-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+.mini-player-skip:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--mp-text-primary);
 }
 
-.player-skip-btn:active {
-  transform: scale(0.9);
+.mini-player-skip:active {
+  transform: scale(0.92);
 }
 
-/* Speed Button */
-.player-speed-btn {
-  min-width: 40px;
-  height: 28px;
-  padding: 0 8px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.9);
+/* Primary Play/Pause Button */
+.mini-player-play {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--mp-accent);
   border: none;
   cursor: pointer;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
   transition: all 0.15s ease;
 }
 
-.player-speed-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
+.mini-player-play:hover {
+  background: #3db8f5;
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.4);
+}
+
+.mini-player-play:active {
+  transform: scale(0.95);
+}
+
+.mini-player-play svg {
+  margin-left: 2px; /* Optical alignment for play icon */
 }
 
 /* Close Button */
-.player-close-btn {
+.mini-player-close {
   width: 32px;
   height: 32px;
   border-radius: 50%;
   background: transparent;
-  color: rgba(255, 255, 255, 0.5);
   border: none;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: rgba(255, 255, 255, 0.4);
   transition: all 0.15s ease;
+  margin-left: 2px;
 }
 
-.player-close-btn:hover {
-  background: rgba(255, 100, 100, 0.15);
-  color: #ff6b6b;
+.mini-player-close:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
 }
 
-.player-close-btn:active {
+.mini-player-close:active {
   transform: scale(0.9);
 }
 
-/* Mobile Optimizations */
+/* ==========================================================================
+   MOBILE OPTIMIZATIONS
+   ========================================================================== */
+
 @media (max-width: 480px) {
-  .docked-player {
-    height: 52px;
-    padding: 0 12px;
+  .mini-player-wrapper {
+    padding: 0 8px 8px;
+  }
+
+  .mini-player {
+    padding: 8px 10px 8px 8px;
     gap: 10px;
+    border-radius: 14px;
   }
 
-  .player-play-btn {
-    width: 36px;
-    height: 36px;
+  .mini-player-art {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
   }
 
-  .player-play-btn svg {
+  .mini-player-art svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .mini-player-title {
+    font-size: 14px;
+  }
+
+  .mini-player-subtitle {
+    font-size: 11px;
+  }
+
+  .mini-player-skip {
+    width: 32px;
+    height: 32px;
+  }
+
+  .mini-player-skip svg {
     width: 18px;
     height: 18px;
   }
 
-  .player-title {
-    font-size: 11px;
+  .mini-player-play {
+    width: 40px;
+    height: 40px;
   }
 
-  .player-waveform {
+  .mini-player-play svg {
+    width: 20px;
     height: 20px;
   }
 
-  .player-time {
-    font-size: 10px;
-  }
-
-  .player-skip-btn {
+  .mini-player-close {
     width: 28px;
     height: 28px;
   }
 
-  .player-skip-btn svg {
+  .mini-player-close svg {
     width: 14px;
     height: 14px;
   }
+}
 
-  .player-speed-btn {
-    min-width: 36px;
-    height: 26px;
-    font-size: 11px;
+/* Very small screens - hide skip back, show only essential */
+@media (max-width: 360px) {
+  .mini-player-skip:first-child {
+    display: none;
   }
 
-  .player-close-btn {
-    width: 28px;
-    height: 28px;
-  }
-
-  .player-close-btn svg {
-    width: 14px;
-    height: 14px;
+  .mini-player-controls {
+    gap: 2px;
   }
 }
