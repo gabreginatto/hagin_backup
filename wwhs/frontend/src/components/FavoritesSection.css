@@ -322,7 +322,8 @@
   background: var(--fav-accent-emerald-dim);
 }
 
-.sermon-card:hover .sermon-glow {
+.sermon-card:hover .sermon-glow,
+.sermon-card.expanded .sermon-glow {
   opacity: 1;
   background: rgba(16, 185, 129, 0.15);
 }
@@ -510,18 +511,27 @@
   color: var(--fav-accent-purple);
 }
 
+.sermon-card:hover .expand-chevron,
+.sermon-card.expanded .expand-chevron {
+  color: var(--fav-accent-emerald);
+}
+
 /* ==========================================================================
    CARD BODY (Expanded Content)
    ========================================================================== */
 
 .card-body {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease-out;
 }
 
 .card-body.expanded {
-  max-height: 2500px;
+  grid-template-rows: 1fr;
+}
+
+.card-body > .card-body-inner {
+  overflow: hidden;
 }
 
 .card-body-inner {
@@ -687,7 +697,7 @@
    ========================================================================== */
 
 .sermon-card .card-header {
-  cursor: default;
+  cursor: pointer;
 }
 
 .sermon-description {

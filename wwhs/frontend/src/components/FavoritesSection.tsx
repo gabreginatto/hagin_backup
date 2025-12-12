@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import type { FavoriteItem } from '../utils/favorites'
 import { useAudio } from '../hooks/useAudio'
-import { getAudioUrl, summarizeApi, type SearchResult } from '../api'
+import { getAudioUrl, summarizeApi, sermonSummaryApi, type SearchResult } from '../api'
 import { AnswerText } from './AnswerText'
 import './FavoritesSection.css'
 
@@ -268,6 +268,8 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
               <SermonCard
                 key={item.id}
                 item={item}
+                isExpanded={expandedId === item.id}
+                onExpand={() => setExpandedId(expandedId === item.id ? null : item.id)}
                 onRemove={() => onRemove(item.id)}
               />
             ) : (
@@ -506,15 +508,39 @@ function DeepDiveCard({ item, isExpanded, onExpand, onRemove }: DeepDiveCardProp
 
 interface SermonCardProps {
   item: FavoriteItem
+  isExpanded: boolean
+  onExpand: () => void
   onRemove: () => void
 }
 
-function SermonCard({ item, onRemove }: SermonCardProps) {
+function SermonCard({ item, isExpanded, onExpand, onRemove }: SermonCardProps) {
   const [isPlayLoading, setIsPlayLoading] = useState(false)
+  const [isLoadingSummary, setIsLoadingSummary] = useState(false)
+  const [summary, setSummary] = useState<{ text: string; topic: string } | null>(
+    item.text ? { text: item.text, topic: item.topic || '' } : null
+  )
   const { isPlaying, play, pause } = useAudio()
 
   const audioId = `library-${item.file}`
   const playing = isPlaying(audioId)
+
+  // Fetch summary when expanded if not available
+  useEffect(() => {
+    if (isExpanded && !summary && !isLoadingSummary) {
+      setIsLoadingSummary(true)
+      sermonSummaryApi(item.file)
+        .then(response => {
+          setSummary({ text: response.summary, topic: response.topic })
+        })
+        .catch(err => {
+          console.error('Failed to fetch sermon summary:', err)
+          setSummary({ text: 'Unable to load summary.', topic: '' })
+        })
+        .finally(() => {
+          setIsLoadingSummary(false)
+        })
+    }
+  }, [isExpanded, summary, isLoadingSummary, item.file])
 
   const handlePlay = async (e: React.MouseEvent) => {
     e.stopPropagation()
@@ -535,21 +561,22 @@ function SermonCard({ item, onRemove }: SermonCardProps) {
 
   const fullTitle = extractFullTitle(item.series, item.file)
   const relativeTime = formatRelativeTime(item.savedAt)
+  const displayTopic = summary?.topic || item.topic
 
   return (
-    <div className="favorite-card sermon-card">
+    <div className={`favorite-card sermon-card ${isExpanded ? 'expanded' : ''}`}>
       {/* Glow Effect */}
       <div className="card-glow sermon-glow" />
 
-      {/* Card Content */}
-      <div className="card-header">
+      {/* Card Header - Always Visible */}
+      <div className="card-header" onClick={onExpand}>
         <div className="card-header-top">
           <div className="badge-row">
             <span className="card-badge sermon-badge">
               <LibraryIcon /> Sermon
             </span>
-            {item.topic && (
-              <span className="tag-pill emerald-tag">{item.topic}</span>
+            {displayTopic && (
+              <span className="tag-pill emerald-tag">{displayTopic}</span>
             )}
           </div>
           <button
@@ -562,34 +589,55 @@ function SermonCard({ item, onRemove }: SermonCardProps) {
 
         <h3 className="card-title">{fullTitle}</h3>
 
-        <p className="card-description sermon-description">
-          {item.text.slice(0, 150)}{item.text.length > 150 ? '...' : ''}
-        </p>
+        {!isExpanded && (
+          <p className="card-description">
+            {summary?.text ? summary.text.slice(0, 100) + '...' : item.text ? item.text.slice(0, 100) + '...' : 'Tap to view summary...'}
+          </p>
+        )}
 
-        {/* Footer */}
-        <div className="sermon-footer">
-          <div className="sermon-meta">
-            <span className="card-time-badge">{relativeTime}</span>
-            {item.duration_minutes && item.duration_minutes > 0 && (
-              <span className="sermon-duration">
-                <TimerIcon />
-                {item.duration_minutes} min
-              </span>
-            )}
+        <div className="card-expand-hint">
+          <ChevronIcon className={`expand-chevron ${isExpanded ? 'rotated' : ''}`} />
+        </div>
+      </div>
+
+      {/* Expanded Content */}
+      <div className={`card-body ${isExpanded ? 'expanded' : ''}`}>
+        <div className="card-body-inner">
+          {isLoadingSummary ? (
+            <div className="skeleton-block">
+              <div className="skeleton-line" />
+              <div className="skeleton-line" />
+              <div className="skeleton-line short" />
+            </div>
+          ) : (
+            <p className="card-summary">{summary?.text || 'No summary available.'}</p>
+          )}
+
+          {/* Footer */}
+          <div className="card-footer">
+            <div className="sermon-meta">
+              <span className="card-time-badge">{relativeTime}</span>
+              {item.duration_minutes && item.duration_minutes > 0 && (
+                <span className="sermon-duration">
+                  <TimerIcon />
+                  {item.duration_minutes} min
+                </span>
+              )}
+            </div>
+            <button
+              className="play-button-sermon"
+              onClick={handlePlay}
+              disabled={isPlayLoading}
+            >
+              {isPlayLoading ? (
+                <LoadingSpinner />
+              ) : playing ? (
+                <PauseIcon />
+              ) : (
+                <PlayIcon />
+              )}
+            </button>
           </div>
-          <button
-            className="play-button-sermon"
-            onClick={handlePlay}
-            disabled={isPlayLoading}
-          >
-            {isPlayLoading ? (
-              <LoadingSpinner />
-            ) : playing ? (
-              <PauseIcon />
-            ) : (
-              <PlayIcon />
-            )}
-          </button>
         </div>
       </div>
     </div>
