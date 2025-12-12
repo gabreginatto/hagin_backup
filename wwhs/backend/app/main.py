@@ -90,6 +90,9 @@ class SummarizeRequest(BaseModel):
 class SermonSummaryRequest(BaseModel):
     filename: str  # The audio file to summarize
 
+class TranscriptRequest(BaseModel):
+    filename: str  # The audio file to get transcript for
+
 # --- ROUTES ---
 
 @app.on_event("startup")
@@ -412,4 +415,63 @@ Respond with valid JSON only:
         raise
     except Exception as e:
         print(f"Sermon summary error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/transcript")
+async def get_transcript(request: TranscriptRequest):
+    """
+    Get the full transcript for an audio file, returning all segments
+    sorted by timestamp for live transcript display.
+    """
+    if not store.loaded:
+        raise HTTPException(status_code=503, detail="Search index not ready")
+
+    try:
+        filename = request.filename
+
+        # Get indices of all segments matching this file
+        file_mask = store.filenames == filename
+        matching_indices = np.where(file_mask)[0]
+
+        if len(matching_indices) == 0:
+            raise HTTPException(status_code=404, detail="Audio file not found in index")
+
+        # Parse timestamp to seconds
+        def parse_timestamp(ts):
+            try:
+                ts_str = str(ts)
+                if ':' in ts_str:
+                    parts = ts_str.split(':')
+                    if len(parts) == 3:
+                        return int(parts[0]) * 3600 + int(parts[1]) * 60 + float(parts[2])
+                    elif len(parts) == 2:
+                        return int(parts[0]) * 60 + float(parts[1])
+                return float(ts_str)
+            except:
+                return 0.0
+
+        # Build segments with timestamps
+        segments = []
+        for idx in matching_indices:
+            start_seconds = parse_timestamp(store.timestamps[idx])
+            segments.append({
+                "text": str(store.texts[idx]),
+                "start_seconds": start_seconds,
+                "start_time": str(store.timestamps[idx])
+            })
+
+        # Sort by timestamp
+        segments.sort(key=lambda x: x["start_seconds"])
+
+        return {
+            "filename": filename,
+            "segments": segments,
+            "total_segments": len(segments)
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"Transcript error: {e}")
         raise HTTPException(status_code=500, detail=str(e))

@@ -1,5 +1,7 @@
-import { useRef, useCallback } from 'react'
+import { useState, useRef, useCallback, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { useAudio } from '../hooks/useAudio'
+import { transcriptApi, type TranscriptSegment } from '../api'
 import './GlobalAudioPlayer.css'
 
 function formatTime(seconds: number): string {
@@ -9,7 +11,16 @@ function formatTime(seconds: number): string {
   return `${mins}:${secs.toString().padStart(2, '0')}`
 }
 
-export function GlobalAudioPlayer() {
+// Cache for transcripts
+const transcriptCache: Record<string, TranscriptSegment[]> = {}
+
+type PlayerTheme = 'blue' | 'emerald'
+
+interface GlobalAudioPlayerProps {
+  theme?: PlayerTheme
+}
+
+export function GlobalAudioPlayer({ theme = 'blue' }: GlobalAudioPlayerProps) {
   const {
     currentPlayingId,
     isCurrentlyPlaying,
@@ -18,13 +29,85 @@ export function GlobalAudioPlayer() {
     stop,
     skip,
     seek,
+    cycleSpeed,
+    playbackRate,
     currentTime,
     duration,
     currentTrackFile
   } = useAudio()
 
+  const [isExpanded, setIsExpanded] = useState(false)
+  const [transcript, setTranscript] = useState<TranscriptSegment[]>([])
+  const [loadingTranscript, setLoadingTranscript] = useState(false)
+  const [currentSegmentIndex, setCurrentSegmentIndex] = useState(0)
+
   const progressRef = useRef<HTMLDivElement>(null)
+  const transcriptRef = useRef<HTMLDivElement>(null)
   const isDraggingRef = useRef(false)
+
+  // Fetch transcript when track changes or player expands
+  useEffect(() => {
+    if (!currentTrackFile) {
+      setTranscript([])
+      return
+    }
+
+    // Check cache first
+    if (transcriptCache[currentTrackFile]) {
+      setTranscript(transcriptCache[currentTrackFile])
+      return
+    }
+
+    // Only fetch when expanded to save API calls
+    if (!isExpanded) return
+
+    setLoadingTranscript(true)
+    transcriptApi(currentTrackFile)
+      .then(response => {
+        transcriptCache[currentTrackFile] = response.segments
+        setTranscript(response.segments)
+      })
+      .catch(err => {
+        console.error('Failed to fetch transcript:', err)
+        setTranscript([])
+      })
+      .finally(() => {
+        setLoadingTranscript(false)
+      })
+  }, [currentTrackFile, isExpanded])
+
+  // Find current segment based on playback time
+  useEffect(() => {
+    if (transcript.length === 0) return
+
+    let index = 0
+    for (let i = 0; i < transcript.length; i++) {
+      if (transcript[i].start_seconds <= currentTime) {
+        index = i
+      } else {
+        break
+      }
+    }
+    setCurrentSegmentIndex(index)
+  }, [currentTime, transcript])
+
+  // Smooth scroll to keep current segment at top of view
+  useEffect(() => {
+    if (!transcriptRef.current || transcript.length === 0 || !isExpanded) return
+
+    const container = transcriptRef.current
+    const currentEl = container.querySelector(`[data-segment-index="${currentSegmentIndex}"]`) as HTMLElement
+
+    if (currentEl) {
+      // Align segment start with top of visible area (with small padding)
+      const scrollTarget = currentEl.offsetTop - 60 // 60px accounts for fade area padding
+
+      container.scrollTo({
+        top: Math.max(0, scrollTarget),
+        behavior: 'smooth'
+      })
+    }
+  }, [currentSegmentIndex, transcript, isExpanded])
 
   // Calculate position from event (mouse or touch)
   const getPositionFromEvent = useCallback((e: React.MouseEvent | React.TouchEvent | TouchEvent | MouseEvent) => {
@@ -96,8 +179,128 @@ export function GlobalAudioPlayer() {
 
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0
 
+  // Expanded Full-Screen Player (rendered via portal to escape parent constraints)
+  if (isExpanded) {
+    return createPortal(
+      <div className={`expanded-player ${theme === 'emerald' ? 'theme-emerald' : ''}`}>
+        {/* Header */}
+        <header className="expanded-header">
+          <button className="expanded-collapse-btn" onClick={() => setIsExpanded(false)}>
+            <ChevronDownIcon />
+          </button>
+          <div className="expanded-header-center">
+            <span className="expanded-header-label">Now Playing</span>
+            <span className="expanded-header-source">WWHS Archive</span>
+          </div>
+          <button className="expanded-more-btn" onClick={stop}>
+            <CloseIcon />
+          </button>
+        </header>
+
+        {/* Main Content */}
+        <div className="expanded-content">
+          {/* Transcript Area */}
+          <div className="expanded-transcript-container">
+            <div className="transcript-fade-top" />
+            <div className="transcript-fade-bottom" />
+            <div
+              ref={transcriptRef}
+              className="transcript-scroll"
+            >
+              {loadingTranscript ? (
+                <div className="transcript-loading">
+                  <div className="transcript-skeleton" />
+                  <div className="transcript-skeleton short" />
+                  <div className="transcript-skeleton" />
+                  <div className="transcript-skeleton short" />
+                  <div className="transcript-skeleton" />
+                </div>
+              ) : transcript.length > 0 ? (
+                <div className="transcript-continuous">
+                  {transcript.map((segment, index) => (
+                    <span
+                      key={index}
+                      data-segment-index={index}
+                      className={`transcript-sentence ${index === currentSegmentIndex ? 'current' : ''} ${index < currentSegmentIndex ? 'past' : ''}`}
+                      onClick={() => seek(segment.start_seconds)}
+                    >
+                      {segment.text}{' '}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <div className="transcript-empty">
+                  <GraphicEqIcon />
+                  <p>No transcript available</p>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Track Info */}
+          <div className="expanded-track-info">
+            <h1 className="expanded-track-title">{displayName}</h1>
+            <p className="expanded-track-author">Kenneth E. Hagin</p>
+          </div>
+
+          {/* Progress Bar */}
+          <div className="expanded-progress-container">
+            <div
+              ref={progressRef}
+              className="expanded-progress"
+              onClick={handleProgressClick}
+              onTouchStart={handleTouchStart}
+              onMouseDown={handleMouseDown}
+            >
+              <div className="expanded-progress-track">
+                <div
+                  className="expanded-progress-fill"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+              <div
+                className="expanded-progress-thumb"
+                style={{ left: `${progress}%` }}
+              />
+            </div>
+            <div className="expanded-progress-times">
+              <span>{formatTime(currentTime)}</span>
+              <span>{formatTime(duration)}</span>
+            </div>
+          </div>
+
+          {/* Main Controls */}
+          <div className="expanded-controls">
+            <button className="expanded-control-secondary" onClick={() => skip(-10)}>
+              <Replay10Icon />
+            </button>
+            <button
+              className="expanded-control-play"
+              onClick={() => isCurrentlyPlaying ? pause() : resume()}
+            >
+              {isCurrentlyPlaying ? <PauseIcon /> : <PlayIcon />}
+            </button>
+            <button className="expanded-control-secondary" onClick={() => skip(30)}>
+              <Forward30Icon />
+            </button>
+          </div>
+
+          {/* Bottom Controls */}
+          <div className="expanded-bottom-controls">
+            <button className="expanded-speed-btn" onClick={cycleSpeed}>
+              <SpeedIcon />
+              <span>{playbackRate}x</span>
+            </button>
+          </div>
+        </div>
+      </div>,
+      document.body
+    )
+  }
+
+  // Mini Player (collapsed)
   return (
-    <div className="mini-player-wrapper">
+    <div className={`mini-player-wrapper ${theme === 'emerald' ? 'theme-emerald' : ''}`}>
       <div className="mini-player">
         {/* Progress Bar at bottom - with touch/drag support */}
         <div
@@ -111,12 +314,20 @@ export function GlobalAudioPlayer() {
             className="mini-player-progress-fill"
             style={{ width: `${progress}%` }}
           />
-          {/* Scrubber handle */}
           <div
             className="mini-player-scrubber"
             style={{ left: `${progress}%` }}
           />
         </div>
+
+        {/* Expand Button */}
+        <button
+          className="mini-player-expand"
+          onClick={() => setIsExpanded(true)}
+          aria-label="Expand player"
+        >
+          <ChevronUpIcon />
+        </button>
 
         {/* Album Art / Visual */}
         <div className="mini-player-art">
@@ -157,7 +368,7 @@ export function GlobalAudioPlayer() {
             onClick={() => isCurrentlyPlaying ? pause() : resume()}
             aria-label={isCurrentlyPlaying ? 'Pause' : 'Play'}
           >
-            {isCurrentlyPlaying ? <PauseIcon /> : <PlayIcon />}
+            {isCurrentlyPlaying ? <PauseIconSmall /> : <PlayIconSmall />}
           </button>
 
           {/* Close Button */}
@@ -166,7 +377,7 @@ export function GlobalAudioPlayer() {
             onClick={stop}
             aria-label="Stop"
           >
-            <CloseIcon />
+            <CloseIconSmall />
           </button>
         </div>
       </div>
@@ -188,7 +399,6 @@ function SkipBackIcon() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
       <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
-      <text x="12" y="14.5" textAnchor="middle" fontSize="7" fontWeight="bold" fill="currentColor">10</text>
     </svg>
   )
 }
@@ -197,12 +407,11 @@ function SkipForwardIcon() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
       <path d="M12 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z"/>
-      <text x="12" y="14.5" textAnchor="middle" fontSize="7" fontWeight="bold" fill="currentColor">10</text>
     </svg>
   )
 }
 
-function PlayIcon() {
+function PlayIconSmall() {
   return (
     <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
       <polygon points="5 3 19 12 5 21 5 3" />
@@ -210,7 +419,7 @@ function PlayIcon() {
   )
 }
 
-function PauseIcon() {
+function PauseIconSmall() {
   return (
     <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
       <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
@@ -218,10 +427,83 @@ function PauseIcon() {
   )
 }
 
-function CloseIcon() {
+function CloseIconSmall() {
   return (
     <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
       <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+    </svg>
+  )
+}
+
+// Expanded player icons
+function ChevronUpIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+      <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6 1.41 1.41z"/>
+    </svg>
+  )
+}
+
+function ChevronDownIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+      <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+    </svg>
+  )
+}
+
+function CloseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+    </svg>
+  )
+}
+
+function GraphicEqIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
+      <path d="M7 18h2V6H7v12zm4 4h2V2h-2v20zm-8-8h2v-4H3v4zm12 4h2V6h-2v12zm4-8v4h2v-4h-2z"/>
+    </svg>
+  )
+}
+
+function PlayIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+      <polygon points="5 3 19 12 5 21 5 3" />
+    </svg>
+  )
+}
+
+function PauseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+    </svg>
+  )
+}
+
+function Replay10Icon() {
+  return (
+    <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor">
+      <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+    </svg>
+  )
+}
+
+function Forward30Icon() {
+  return (
+    <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor">
+      <path d="M12 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z"/>
+    </svg>
+  )
+}
+
+function SpeedIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+      <path d="M20.38 8.57l-1.23 1.85a8 8 0 0 1-.22 7.58H5.07A8 8 0 0 1 15.58 6.85l1.85-1.23A10 10 0 0 0 3.35 19a2 2 0 0 0 1.72 1h13.85a2 2 0 0 0 1.74-1 10 10 0 0 0-.27-10.44zm-9.79 6.84a2 2 0 0 0 2.83 0l5.66-8.49-8.49 5.66a2 2 0 0 0 0 2.83z"/>
     </svg>
   )
 }

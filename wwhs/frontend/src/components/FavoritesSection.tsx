@@ -307,7 +307,7 @@ function AudioCard({
     setIsPlayLoading(true)
     try {
       const url = await getAudioUrl(item.file)
-      await play(audioId, url, item.start_seconds)
+      await play(audioId, url, item.start_seconds, item.file)
     } catch (err) {
       console.error('Failed to play favorite:', err)
     } finally {
@@ -414,7 +414,7 @@ function DeepDiveCard({ item, isExpanded, onExpand, onRemove }: DeepDiveCardProp
   const handleSourceClick = async (result: SearchResult) => {
     try {
       const url = await getAudioUrl(result.file)
-      await play(`answer-source-${result.file}-${result.start_seconds}`, url, result.start_seconds)
+      await play(`answer-source-${result.file}-${result.start_seconds}`, url, result.start_seconds, result.file)
     } catch (err) {
       console.error('Failed to play source:', err)
     }

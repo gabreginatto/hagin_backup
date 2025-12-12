@@ -167,7 +167,7 @@ function AppContent() {
           <div className="library-container">
             <LibrarySection />
             <div className="library-player-dock">
-              <GlobalAudioPlayer />
+              <GlobalAudioPlayer theme="emerald" />
             </div>
           </div>
         ) : viewMode === 'favorites' ? (

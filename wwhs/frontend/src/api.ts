@@ -99,3 +99,32 @@ export async function sermonSummaryApi(filename: string): Promise<SermonSummaryR
 
   return response.json()
 }
+
+export interface TranscriptSegment {
+  text: string
+  start_seconds: number
+  start_time: string
+}
+
+export interface TranscriptResponse {
+  filename: string
+  segments: TranscriptSegment[]
+  total_segments: number
+}
+
+export async function transcriptApi(filename: string): Promise<TranscriptResponse> {
+  const response = await fetch(`${API_BASE}/api/transcript`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ filename }),
+  })
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ detail: 'Transcript fetch failed' }))
+    throw new Error(error.detail || 'Transcript fetch failed')
+  }
+
+  return response.json()
+}
