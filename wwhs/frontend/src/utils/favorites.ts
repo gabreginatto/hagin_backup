@@ -1,6 +1,6 @@
 import type { SearchResult } from '../api'
 
-export type FavoriteType = 'excerpt' | 'answer'
+export type FavoriteType = 'excerpt' | 'answer' | 'sermon'
 
 export interface FavoriteItem {
   id: string
@@ -15,6 +15,9 @@ export interface FavoriteItem {
   query?: string
   title?: string
   relatedResults?: SearchResult[]
+  // Fields for sermon type
+  duration_minutes?: number
+  topic?: string
 }
 
 export type { FavoriteItem as default }
@@ -38,9 +41,14 @@ export function saveFavorite(item: Omit<FavoriteItem, 'id' | 'savedAt'>): Favori
   const favorites = getFavorites()
 
   // Generate ID based on type
-  const id = item.type === 'answer'
-    ? `answer_${Date.now()}`
-    : `${item.file}_${item.start_seconds}`
+  let id: string
+  if (item.type === 'answer') {
+    id = `answer_${Date.now()}`
+  } else if (item.type === 'sermon') {
+    id = `sermon_${item.file}`
+  } else {
+    id = `${item.file}_${item.start_seconds}`
+  }
 
   const newItem: FavoriteItem = {
     ...item,
@@ -48,8 +56,8 @@ export function saveFavorite(item: Omit<FavoriteItem, 'id' | 'savedAt'>): Favori
     savedAt: Date.now()
   }
 
-  // Avoid duplicates (for excerpts only - answers can have same query)
-  if (item.type === 'excerpt' && favorites.some(f => f.id === newItem.id)) {
+  // Avoid duplicates (for excerpts and sermons - answers can have same query)
+  if ((item.type === 'excerpt' || item.type === 'sermon') && favorites.some(f => f.id === newItem.id)) {
     return newItem
   }
 
@@ -66,5 +74,10 @@ export function removeFavorite(id: string): void {
 
 export function isFavorite(file: string, startSeconds: number): boolean {
   const id = `${file}_${startSeconds}`
+  return getFavorites().some(f => f.id === id)
+}
+
+export function isSermonFavorite(file: string): boolean {
+  const id = `sermon_${file}`
   return getFavorites().some(f => f.id === id)
 }

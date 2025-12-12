@@ -454,6 +454,45 @@
   color: var(--mp-text-primary);
 }
 
+/* Header Actions Container */
+.expanded-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Heart Button in Expanded Header */
+.expanded-heart-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mp-text-secondary);
+  transition: all 0.15s ease;
+}
+
+.expanded-heart-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--mp-text-primary);
+}
+
+.expanded-heart-btn:active {
+  transform: scale(0.95);
+}
+
+.expanded-heart-btn.active {
+  color: #ef4444;
+}
+
+.expanded-heart-btn.active:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+
 /* ==========================================================================
    EXPANDED CONTENT
    ========================================================================== */

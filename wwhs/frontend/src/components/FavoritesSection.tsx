@@ -14,7 +14,7 @@ interface SummaryCache {
   [id: string]: { summary: string; topic: string }
 }
 
-type FilterType = 'all' | 'audio' | 'deepdive'
+type FilterType = 'all' | 'audio' | 'deepdive' | 'sermon'
 
 const SUMMARIES_STORAGE_KEY = 'wwhs-summaries-cache'
 
@@ -100,7 +100,8 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
 
     const matchesFilter = filter === 'all' ||
       (filter === 'audio' && item.type === 'excerpt') ||
-      (filter === 'deepdive' && item.type === 'answer')
+      (filter === 'deepdive' && item.type === 'answer') ||
+      (filter === 'sermon' && item.type === 'sermon')
 
     return matchesSearch && matchesFilter
   })
@@ -108,6 +109,7 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
   // Count by type
   const audioCount = favorites.filter(f => f.type === 'excerpt').length
   const deepDiveCount = favorites.filter(f => f.type === 'answer').length
+  const sermonCount = favorites.filter(f => f.type === 'sermon').length
 
   // Pre-fetch summaries for excerpt favorites that aren't cached
   useEffect(() => {
@@ -199,7 +201,7 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
           className={`filter-pill ${filter === 'all' ? 'active' : ''}`}
           onClick={() => setFilter('all')}
         >
-          All Saved
+          All
         </button>
         <button
           className={`filter-pill ${filter === 'audio' ? 'active' : ''}`}
@@ -214,6 +216,13 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
         >
           <span className="filter-dot purple" />
           Deep Dive {deepDiveCount > 0 && <span className="filter-count">({deepDiveCount})</span>}
+        </button>
+        <button
+          className={`filter-pill ${filter === 'sermon' ? 'active' : ''}`}
+          onClick={() => setFilter('sermon')}
+        >
+          <span className="filter-dot emerald" />
+          Sermons {sermonCount > 0 && <span className="filter-count">({sermonCount})</span>}
         </button>
       </div>
 
@@ -253,6 +262,12 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
                 item={item}
                 isExpanded={expandedId === item.id}
                 onExpand={() => handleExpand(item)}
+                onRemove={() => onRemove(item.id)}
+              />
+            ) : item.type === 'sermon' ? (
+              <SermonCard
+                key={item.id}
+                item={item}
                 onRemove={() => onRemove(item.id)}
               />
             ) : (
@@ -487,6 +502,100 @@ function DeepDiveCard({ item, isExpanded, onExpand, onRemove }: DeepDiveCardProp
   )
 }
 
+// --- SERMON CARD ---
+
+interface SermonCardProps {
+  item: FavoriteItem
+  onRemove: () => void
+}
+
+function SermonCard({ item, onRemove }: SermonCardProps) {
+  const [isPlayLoading, setIsPlayLoading] = useState(false)
+  const { isPlaying, play, pause } = useAudio()
+
+  const audioId = `library-${item.file}`
+  const playing = isPlaying(audioId)
+
+  const handlePlay = async (e: React.MouseEvent) => {
+    e.stopPropagation()
+    if (playing) {
+      pause()
+      return
+    }
+    setIsPlayLoading(true)
+    try {
+      const url = await getAudioUrl(item.file)
+      await play(audioId, url, 0, item.file)
+    } catch (err) {
+      console.error('Failed to play sermon:', err)
+    } finally {
+      setIsPlayLoading(false)
+    }
+  }
+
+  const fullTitle = extractFullTitle(item.series, item.file)
+  const relativeTime = formatRelativeTime(item.savedAt)
+
+  return (
+    <div className="favorite-card sermon-card">
+      {/* Glow Effect */}
+      <div className="card-glow sermon-glow" />
+
+      {/* Card Content */}
+      <div className="card-header">
+        <div className="card-header-top">
+          <div className="badge-row">
+            <span className="card-badge sermon-badge">
+              <LibraryIcon /> Sermon
+            </span>
+            {item.topic && (
+              <span className="tag-pill emerald-tag">{item.topic}</span>
+            )}
+          </div>
+          <button
+            className="favorite-heart active"
+            onClick={(e) => { e.stopPropagation(); onRemove(); }}
+          >
+            <HeartFilledIcon />
+          </button>
+        </div>
+
+        <h3 className="card-title">{fullTitle}</h3>
+
+        <p className="card-description sermon-description">
+          {item.text.slice(0, 150)}{item.text.length > 150 ? '...' : ''}
+        </p>
+
+        {/* Footer */}
+        <div className="sermon-footer">
+          <div className="sermon-meta">
+            <span className="card-time-badge">{relativeTime}</span>
+            {item.duration_minutes && item.duration_minutes > 0 && (
+              <span className="sermon-duration">
+                <TimerIcon />
+                {item.duration_minutes} min
+              </span>
+            )}
+          </div>
+          <button
+            className="play-button-sermon"
+            onClick={handlePlay}
+            disabled={isPlayLoading}
+          >
+            {isPlayLoading ? (
+              <LoadingSpinner />
+            ) : playing ? (
+              <PauseIcon />
+            ) : (
+              <PlayIcon />
+            )}
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // --- ICONS ---
 
 function SearchIcon() {
@@ -586,6 +695,14 @@ function LoadingSpinner() {
     <svg className="icon spinner" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2">
       <circle cx="12" cy="12" r="10" strokeOpacity="0.25" />
       <path d="M12 2a10 10 0 0 1 10 10" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function LibraryIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+      <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z" />
     </svg>
   )
 }

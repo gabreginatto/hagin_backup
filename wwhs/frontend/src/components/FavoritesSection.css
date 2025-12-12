@@ -12,6 +12,8 @@
   --fav-accent-teal-dim: rgba(14, 165, 233, 0.1);
   --fav-accent-purple: #a855f7;
   --fav-accent-purple-dim: rgba(168, 85, 247, 0.1);
+  --fav-accent-emerald: #10b981;
+  --fav-accent-emerald-dim: rgba(16, 185, 129, 0.1);
   --fav-text-primary: #ffffff;
   --fav-text-secondary: #9ca3af;
   --fav-text-muted: #6b7280;
@@ -115,10 +117,10 @@
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
+  gap: 6px;
+  padding: 8px 14px;
   border-radius: 9999px;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: #18181b;
@@ -145,8 +147,8 @@
 }
 
 .filter-dot {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -159,6 +161,11 @@
 .filter-dot.purple {
   background: var(--fav-accent-purple);
   box-shadow: 0 0 8px var(--fav-accent-purple);
+}
+
+.filter-dot.emerald {
+  background: var(--fav-accent-emerald);
+  box-shadow: 0 0 8px var(--fav-accent-emerald);
 }
 
 .filter-pill.active .filter-dot {
@@ -309,6 +316,17 @@
   background: rgba(168, 85, 247, 0.15);
 }
 
+.sermon-glow {
+  right: -80px;
+  top: -80px;
+  background: var(--fav-accent-emerald-dim);
+}
+
+.sermon-card:hover .sermon-glow {
+  opacity: 1;
+  background: rgba(16, 185, 129, 0.15);
+}
+
 /* ==========================================================================
    CARD HEADER
    ========================================================================== */
@@ -360,6 +378,11 @@
 .deepdive-badge {
   background: var(--fav-accent-purple-dim);
   color: var(--fav-accent-purple);
+}
+
+.sermon-badge {
+  background: var(--fav-accent-emerald-dim);
+  color: var(--fav-accent-emerald);
 }
 
 .card-badge .icon {
@@ -441,6 +464,12 @@
 .deepdive-card .tag-pill {
   background: var(--fav-accent-purple-dim);
   color: var(--fav-accent-purple);
+}
+
+.sermon-card .tag-pill,
+.emerald-tag {
+  background: var(--fav-accent-emerald-dim);
+  color: var(--fav-accent-emerald);
 }
 
 /* Card Description */
@@ -654,6 +683,87 @@
 }
 
 /* ==========================================================================
+   SERMON CARD
+   ========================================================================== */
+
+.sermon-card .card-header {
+  cursor: default;
+}
+
+.sermon-description {
+  margin-bottom: 16px;
+}
+
+.sermon-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sermon-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sermon-duration {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--fav-text-muted);
+}
+
+.sermon-duration .icon {
+  width: 12px;
+  height: 12px;
+}
+
+.play-button-sermon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--fav-accent-emerald);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.35);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.play-button-sermon:hover {
+  background: #059669;
+  transform: scale(1.08);
+  box-shadow: 0 6px 28px rgba(16, 185, 129, 0.45);
+}
+
+.play-button-sermon:active {
+  transform: scale(0.95);
+}
+
+.play-button-sermon:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.play-button-sermon .icon {
+  width: 20px;
+  height: 20px;
+  margin-left: 2px;
+}
+
+.play-button-sermon .spinner {
+  animation: spin 1s linear infinite;
+  margin-left: 0;
+}
+
+/* ==========================================================================
    ANSWER CONTENT (Deep Dive)
    ========================================================================== */
 
@@ -730,8 +840,8 @@
   }
 
   .filter-pill {
-    padding: 8px 16px;
-    font-size: 0.8rem;
+    padding: 7px 12px;
+    font-size: 0.7rem;
   }
 
   .favorites-header h2 {

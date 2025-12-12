@@ -497,10 +497,19 @@
   }
 }
 
-.audio-card-close {
+/* Actions row - heart and close buttons */
+.audio-card-actions {
   position: absolute;
   top: 16px;
   right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.audio-card-close,
+.audio-card-heart {
   width: 36px;
   height: 36px;
   display: flex;
@@ -512,12 +521,21 @@
   color: var(--lib-text-muted);
   cursor: pointer;
   transition: all 0.2s ease;
-  z-index: 2;
 }
 
-.audio-card-close:hover {
+.audio-card-close:hover,
+.audio-card-heart:hover {
   background: rgba(255, 255, 255, 0.15);
   color: var(--lib-text-primary);
+}
+
+.audio-card-heart.active {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.audio-card-heart.active:hover {
+  background: rgba(239, 68, 68, 0.25);
 }
 
 .audio-card-header {

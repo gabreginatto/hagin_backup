@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { useAudio } from '../hooks/useAudio'
+import { useFavorites } from '../hooks/useFavorites'
 import { transcriptApi, type TranscriptSegment } from '../api'
 import './GlobalAudioPlayer.css'
 
@@ -33,8 +34,11 @@ export function GlobalAudioPlayer({ theme = 'blue' }: GlobalAudioPlayerProps) {
     playbackRate,
     currentTime,
     duration,
-    currentTrackFile
+    currentTrackFile,
+    currentTrackStartTime
   } = useAudio()
+
+  const { addFavorite, removeFavorite, isFavorite, isSermonFavorite } = useFavorites()
 
   const [isExpanded, setIsExpanded] = useState(false)
   const [transcript, setTranscript] = useState<TranscriptSegment[]>([])
@@ -179,6 +183,57 @@ export function GlobalAudioPlayer({ theme = 'blue' }: GlobalAudioPlayerProps) {
 
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0
 
+  // Determine if this is a sermon (from library) or an excerpt
+  const isSermon = currentPlayingId?.startsWith('library-')
+
+  // Check if current track is favorited
+  const isCurrentFavorited = currentTrackFile
+    ? isSermon
+      ? isSermonFavorite(currentTrackFile)
+      : isFavorite(currentTrackFile, currentTrackStartTime)
+    : false
+
+  // Format start time for excerpt favorites
+  const formatStartTime = (seconds: number): string => {
+    const mins = Math.floor(seconds / 60)
+    const secs = Math.floor(seconds % 60)
+    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`
+  }
+
+  // Toggle favorite
+  const handleToggleFavorite = () => {
+    if (!currentTrackFile) return
+
+    if (isCurrentFavorited) {
+      // Remove favorite
+      const id = isSermon
+        ? `sermon_${currentTrackFile}`
+        : `${currentTrackFile}_${currentTrackStartTime}`
+      removeFavorite(id)
+    } else {
+      // Add favorite
+      if (isSermon) {
+        addFavorite({
+          type: 'sermon',
+          text: displayName,
+          file: currentTrackFile,
+          start_time: '00:00',
+          start_seconds: 0,
+          series: displayName
+        })
+      } else {
+        addFavorite({
+          type: 'excerpt',
+          text: displayName,
+          file: currentTrackFile,
+          start_time: formatStartTime(currentTrackStartTime),
+          start_seconds: currentTrackStartTime,
+          series: displayName
+        })
+      }
+    }
+  }
+
   // Expanded Full-Screen Player (rendered via portal to escape parent constraints)
   if (isExpanded) {
     return createPortal(
@@ -192,9 +247,18 @@ export function GlobalAudioPlayer({ theme = 'blue' }: GlobalAudioPlayerProps) {
             <span className="expanded-header-label">Now Playing</span>
             <span className="expanded-header-source">WWHS Archive</span>
           </div>
-          <button className="expanded-more-btn" onClick={stop}>
-            <CloseIcon />
-          </button>
+          <div className="expanded-header-actions">
+            <button
+              className={`expanded-heart-btn ${isCurrentFavorited ? 'active' : ''}`}
+              onClick={handleToggleFavorite}
+              aria-label={isCurrentFavorited ? 'Remove from favorites' : 'Add to favorites'}
+            >
+              <HeartIcon filled={isCurrentFavorited} />
+            </button>
+            <button className="expanded-more-btn" onClick={stop}>
+              <CloseIcon />
+            </button>
+          </div>
         </header>
 
         {/* Main Content */}
@@ -504,6 +568,14 @@ function SpeedIcon() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
       <path d="M20.38 8.57l-1.23 1.85a8 8 0 0 1-.22 7.58H5.07A8 8 0 0 1 15.58 6.85l1.85-1.23A10 10 0 0 0 3.35 19a2 2 0 0 0 1.72 1h13.85a2 2 0 0 0 1.74-1 10 10 0 0 0-.27-10.44zm-9.79 6.84a2 2 0 0 0 2.83 0l5.66-8.49-8.49 5.66a2 2 0 0 0 0 2.83z"/>
+    </svg>
+  )
+}
+
+function HeartIcon({ filled }: { filled: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
     </svg>
   )
 }

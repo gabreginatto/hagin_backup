@@ -9,6 +9,9 @@ import {
   removeFavorite as removeFromLocalStorage
 } from '../utils/favorites'
 
+// Custom event name for localStorage favorites changes
+const FAVORITES_CHANGED_EVENT = 'wwhs-favorites-changed'
+
 export function useFavorites() {
   const { user } = useAuth()
   const [favorites, setFavorites] = useState<FavoriteItem[]>([])
@@ -35,14 +38,26 @@ export function useFavorites() {
     } else {
       // localStorage for guests or when Firebase is disabled
       setFavorites(getFavorites())
+
+      // Listen for changes from other hook instances
+      const handleFavoritesChange = () => {
+        setFavorites(getFavorites())
+      }
+      window.addEventListener(FAVORITES_CHANGED_EVENT, handleFavoritesChange)
+      return () => window.removeEventListener(FAVORITES_CHANGED_EVENT, handleFavoritesChange)
     }
   }, [user])
 
   const addFavorite = useCallback(async (item: Omit<FavoriteItem, 'id' | 'savedAt'>) => {
     // Generate ID based on type
-    const id = item.type === 'answer'
-      ? `answer_${Date.now()}`
-      : `${item.file}_${item.start_seconds}`
+    let id: string
+    if (item.type === 'answer') {
+      id = `answer_${Date.now()}`
+    } else if (item.type === 'sermon') {
+      id = `sermon_${item.file}`
+    } else {
+      id = `${item.file}_${item.start_seconds}`
+    }
 
     const newItem: FavoriteItem = {
       ...item,
@@ -51,30 +66,39 @@ export function useFavorites() {
       type: item.type || 'excerpt'
     }
 
-    if (user) {
+    if (firebaseEnabled && db && user) {
       // Firestore
       await setDoc(doc(db, 'users', user.uid, 'favorites', id), newItem)
     } else {
       // localStorage
       saveToLocalStorage(item)
       setFavorites(getFavorites())
+      // Notify other hook instances
+      window.dispatchEvent(new Event(FAVORITES_CHANGED_EVENT))
     }
     return newItem
-  }, [user])
+  }, [user, firebaseEnabled])
 
   const removeFavoriteById = useCallback(async (id: string) => {
-    if (user) {
+    if (firebaseEnabled && db && user) {
       // Firestore
       await deleteDoc(doc(db, 'users', user.uid, 'favorites', id))
     } else {
       // localStorage
       removeFromLocalStorage(id)
       setFavorites(getFavorites())
+      // Notify other hook instances
+      window.dispatchEvent(new Event(FAVORITES_CHANGED_EVENT))
     }
-  }, [user])
+  }, [user, firebaseEnabled])
 
   const checkIsFavorite = useCallback((file: string, startSeconds: number) => {
     const id = `${file}_${startSeconds}`
+    return favorites.some(f => f.id === id)
+  }, [favorites])
+
+  const checkIsSermonFavorite = useCallback((file: string) => {
+    const id = `sermon_${file}`
     return favorites.some(f => f.id === id)
   }, [favorites])
 
@@ -82,6 +106,7 @@ export function useFavorites() {
     favorites,
     addFavorite,
     removeFavorite: removeFavoriteById,
-    isFavorite: checkIsFavorite
+    isFavorite: checkIsFavorite,
+    isSermonFavorite: checkIsSermonFavorite
   }
 }
