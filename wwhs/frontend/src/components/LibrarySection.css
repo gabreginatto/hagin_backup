@@ -62,7 +62,7 @@
   background: transparent;
   border: none;
   outline: none;
-  font-size: 1rem;
+  font-size: 16px; /* Must be 16px to prevent iOS zoom on focus */
   font-weight: 400;
   color: var(--lib-text-primary);
   font-family: inherit;
@@ -696,7 +696,7 @@
   }
 
   .library-search-input {
-    font-size: 0.95rem;
+    font-size: 16px; /* Prevent iOS zoom on focus */
   }
 
   .library-header h2 {

@@ -64,7 +64,7 @@
   background: transparent;
   border: none;
   outline: none;
-  font-size: 1rem;
+  font-size: 16px; /* Must be 16px to prevent iOS zoom on focus */
   font-weight: 400;
   color: var(--fav-text-primary);
   font-family: inherit;
@@ -333,6 +333,8 @@
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
 }
 
 /* Card Badge */
@@ -346,6 +348,8 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .audio-badge {
@@ -722,7 +726,7 @@
   }
 
   .favorites-search-input {
-    font-size: 0.95rem;
+    font-size: 16px; /* Prevent iOS zoom on focus */
   }
 
   .filter-pill {
