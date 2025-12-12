@@ -426,8 +426,8 @@
   transform: scale(1.1);
 }
 
-/* Card Actions Container */
-.card-actions {
+/* Card Actions Container - scoped to favorite cards only */
+.favorite-card .card-actions {
   display: flex;
   align-items: center;
   gap: 6px;
