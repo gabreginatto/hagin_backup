@@ -1,4 +1,5 @@
 import os
+import threading
 import numpy as np
 import google.generativeai as genai
 from pathlib import Path
@@ -22,6 +23,17 @@ class VectorStore:
         self.timestamps = None
         self.series = None
         self.loaded = False
+        self._lock = threading.Lock()  # Thread-safe lazy loading
+
+    def _ensure_loaded(self):
+        """Lazy-load vectors on first access (thread-safe)."""
+        if self.loaded:
+            return True
+        with self._lock:
+            # Double-check after acquiring lock
+            if not self.loaded:
+                self.load()
+        return self.loaded
 
     def load(self):
         """Loads the compressed NPZ file into memory."""
@@ -46,7 +58,8 @@ class VectorStore:
         print(f"Loaded {len(self.ids)} vectors.")
 
     def search(self, query_vector: list[float], top_k: int = 5):
-        if not self.loaded:
+        # Lazy-load vectors on first search
+        if not self._ensure_loaded():
             return []
 
         # Convert query to numpy array
