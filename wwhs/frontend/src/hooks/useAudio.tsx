@@ -157,10 +157,9 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       audio.currentTime = startSeconds
     }
 
-    // Update state and play
+    // Update state
     setState(prev => ({
       ...prev,
-      isPlaying: true,
       currentId: id,
       audio,
       currentTime: startSeconds || 0,
@@ -168,7 +167,15 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       currentTrackStartTime: startSeconds || 0
     }))
 
-    await audio.play()
+    // Try to play - may fail on mobile without user interaction
+    try {
+      await audio.play()
+      setState(prev => ({ ...prev, isPlaying: true }))
+    } catch (err) {
+      // Autoplay blocked (common on mobile) - user will need to tap play
+      console.log('Autoplay blocked, user interaction required')
+      setState(prev => ({ ...prev, isPlaying: false }))
+    }
   }, [state.currentId, state.playbackRate])
 
   const isPlaying = useCallback((id: string) => {
