@@ -46,6 +46,8 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     currentTrackStartTime: 0
   })
   const audioRef = useRef<HTMLAudioElement | null>(null)
+  const startTimeRef = useRef<number>(0) // Ref to avoid stale closure in resume
+  const needsInitialSeekRef = useRef<boolean>(false) // Flag for one-shot seek on first play
 
   const stop = useCallback(() => {
     if (audioRef.current) {
@@ -53,6 +55,8 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       audioRef.current.src = ''
       audioRef.current = null
     }
+    startTimeRef.current = 0
+    needsInitialSeekRef.current = false
     setState({
       isPlaying: false,
       currentId: null,
@@ -74,6 +78,13 @@ export function AudioProvider({ children }: { children: ReactNode }) {
 
   const resume = useCallback(async () => {
     if (audioRef.current) {
+      // Re-enable watchdog if we have a start position and we're far from it
+      // This handles the case where browser reset currentTime while paused
+      if (startTimeRef.current > 0 &&
+          Math.abs(audioRef.current.currentTime - startTimeRef.current) > 2) {
+        needsInitialSeekRef.current = true
+        audioRef.current.currentTime = startTimeRef.current
+      }
       await audioRef.current.play()
       setState(prev => ({ ...prev, isPlaying: true }))
     }
@@ -115,8 +126,14 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const play = useCallback(async (id: string, url: string, startSeconds?: number, trackFile?: string) => {
-    // If same audio is playing, just resume
+    // If same audio is already loaded, just resume from correct position
     if (state.currentId === id && audioRef.current) {
+      // Re-enable watchdog if we have a start position and we're far from it
+      if (startTimeRef.current > 0 &&
+          Math.abs(audioRef.current.currentTime - startTimeRef.current) > 2) {
+        needsInitialSeekRef.current = true
+        audioRef.current.currentTime = startTimeRef.current
+      }
       await audioRef.current.play()
       setState(prev => ({ ...prev, isPlaying: true }))
       return
@@ -146,17 +163,43 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       setState(prev => ({ ...prev, isPlaying: true }))
     }
     audio.ontimeupdate = () => {
+      // WATCHDOG: Keep forcing seek until it sticks (handles mobile browser resets)
+      if (needsInitialSeekRef.current) {
+        const targetTime = startTimeRef.current
+        if (targetTime > 0) {
+          // If we're far from target, force seek
+          if (Math.abs(audio.currentTime - targetTime) > 2) {
+            audio.currentTime = targetTime
+          }
+          // Only clear flag when we're actually AT the target position
+          // This proves the seek actually worked
+          else if (audio.currentTime >= targetTime - 1) {
+            needsInitialSeekRef.current = false
+          }
+        }
+      }
+      // Always update UI state
       setState(prev => ({ ...prev, currentTime: audio.currentTime }))
     }
     audio.onloadedmetadata = () => {
       setState(prev => ({ ...prev, duration: audio.duration }))
-      // Set start time after metadata loads (required for mobile)
-      if (startSeconds !== undefined && startSeconds > 0) {
-        audio.currentTime = startSeconds
+    }
+    // First attempt at seeking when playback starts (belt-and-suspenders with ontimeupdate)
+    // Don't clear the flag here - let ontimeupdate verify the seek actually worked
+    audio.onplaying = () => {
+      if (needsInitialSeekRef.current) {
+        const targetTime = startTimeRef.current
+        if (targetTime > 0 && Math.abs(audio.currentTime - targetTime) > 2) {
+          audio.currentTime = targetTime
+        }
+        // Flag will be cleared by ontimeupdate when seek is verified
       }
     }
 
-    // Update state
+    // Update state and ref
+    startTimeRef.current = startSeconds || 0
+    // Set flag to seek on first play if we have a start position
+    needsInitialSeekRef.current = (startSeconds !== undefined && startSeconds > 0)
     setState(prev => ({
       ...prev,
       currentId: id,
