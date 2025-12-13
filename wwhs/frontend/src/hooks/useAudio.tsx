@@ -150,11 +150,10 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     }
     audio.onloadedmetadata = () => {
       setState(prev => ({ ...prev, duration: audio.duration }))
-    }
-
-    // Set start time if provided
-    if (startSeconds !== undefined) {
-      audio.currentTime = startSeconds
+      // Set start time after metadata loads (required for mobile)
+      if (startSeconds !== undefined && startSeconds > 0) {
+        audio.currentTime = startSeconds
+      }
     }
 
     // Update state
