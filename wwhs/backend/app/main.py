@@ -97,8 +97,8 @@ class TranscriptRequest(BaseModel):
 
 @app.on_event("startup")
 async def startup_event():
-    """Load vectors into memory on startup."""
-    store.load()
+    """Startup hook - vectors are lazy-loaded on first search request."""
+    print("Server ready - vectors will load on first search request")
 
 @app.get("/health")
 def health_check():
@@ -106,8 +106,7 @@ def health_check():
 
 @app.post("/api/search")
 async def search(request: SearchRequest):
-    if not store.loaded:
-        raise HTTPException(status_code=503, detail="Search index not ready")
+    # Vectors are lazy-loaded on first search - no need to check here
 
     try:
         # 0. Handle query refinement if there's history
