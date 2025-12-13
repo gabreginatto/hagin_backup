@@ -285,8 +285,9 @@ async def summarize_sermon(request: SermonSummaryRequest):
     This is more token-efficient than using the full transcript while
     still capturing the overall content and themes.
     """
-    if not store.loaded:
-        raise HTTPException(status_code=503, detail="Search index not ready")
+    # Lazy-load vectors if needed
+    if not store._ensure_loaded():
+        raise HTTPException(status_code=503, detail="Failed to load search index")
 
     try:
         # Find all segments for this file
@@ -423,8 +424,9 @@ async def get_transcript(request: TranscriptRequest):
     Get the full transcript for an audio file, returning all segments
     sorted by timestamp for live transcript display.
     """
-    if not store.loaded:
-        raise HTTPException(status_code=503, detail="Search index not ready")
+    # Lazy-load vectors if needed
+    if not store._ensure_loaded():
+        raise HTTPException(status_code=503, detail="Failed to load search index")
 
     try:
         filename = request.filename

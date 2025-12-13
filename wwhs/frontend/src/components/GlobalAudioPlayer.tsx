@@ -337,7 +337,7 @@ export function GlobalAudioPlayer({ theme = 'blue', forceExpanded, onExpandedCha
               ) : (
                 <div className="transcript-empty">
                   <GraphicEqIcon />
-                  <p>No transcript available</p>
+                  <p>Loading transcript...</p>
                 </div>
               )}
             </div>
