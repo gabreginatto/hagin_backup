@@ -40,20 +40,32 @@ SAMPLE_SIZE = 20
 OUTPUT_DIR = Path(__file__).parent.parent / "results"
 
 # Models to compare
-CHEAP_MODEL = "gemini-1.5-flash-8b"  # ~$0.0375/1M input tokens
-EXPENSIVE_MODEL = "gemini-2.0-flash"  # ~$0.10/1M input tokens (using flash as proxy for pro pricing comparison)
+CHEAP_MODEL = "gemini-2.5-flash-lite"  # $0.10/1M input, $0.40/1M output - CHEAPEST
+EXPENSIVE_MODEL = "gemini-2.0-flash"   # $0.15/1M input, $0.60/1M output - BASELINE
+
+# Predefined topics taxonomy (same as enrichment script)
+PREDEFINED_TOPICS = [
+    "faith", "healing", "prayer", "authority", "holy_spirit", "salvation",
+    "prosperity", "confession", "spiritual_warfare", "love", "wisdom",
+    "obedience", "grace", "word_of_god", "name_of_jesus", "anointing"
+]
+TOPICS_LIST = ", ".join(PREDEFINED_TOPICS)
 
 # The extraction prompt (same for both models)
-EXTRACTION_PROMPT = """Analyze this sermon transcript segment and extract the following metadata.
+EXTRACTION_PROMPT = """Analyze this sermon transcript segment and extract metadata.
+
+PREDEFINED TOPICS (select 1-3 that best apply):
+""" + TOPICS_LIST + """
 
 SEGMENT TEXT:
 "{text}"
 
-Extract and return a JSON object with these fields:
-1. "scripture_refs": Array of Bible references mentioned (e.g., ["John 3:16", "Romans 8:28"]). Empty array if none.
-2. "topics": Array of 1-3 main topics from this list: ["faith", "healing", "prayer", "finances", "authority", "salvation", "holy_spirit", "love", "wisdom", "prosperity", "confession", "spiritual_warfare", "obedience", "grace"]. Pick the most relevant.
-3. "is_illustration": Boolean - true if this segment contains a personal story, anecdote, or illustrative example.
-4. "confidence": Your confidence in this extraction from 1-10.
+Return a JSON object with these fields:
+1. "topics": Array of 1-3 topics from the predefined list above.
+2. "suggested_topic": If content has a theme NOT covered by predefined topics, suggest ONE new topic (lowercase, underscore-separated). Otherwise null.
+3. "scripture_refs": Array of Bible references mentioned (e.g., ["John 3:16", "Romans 8:28"]). Empty array if none.
+4. "is_illustration": true if this contains a personal story, testimony, or illustrative example. false otherwise.
+5. "confidence": Your confidence in this classification from 1-10.
 
 Return ONLY valid JSON, no markdown formatting."""
 
@@ -119,17 +131,21 @@ def extract_with_model(model_name: str, text: str) -> dict:
 
         # Clean up markdown if present
         if result_text.startswith("```"):
-            result_text = result_text.split("```")[1]
-            if result_text.startswith("json"):
-                result_text = result_text[4:]
+            lines = result_text.split("\n")
+            result_text = "\n".join(lines[1:-1])
         result_text = result_text.strip()
 
         # Parse JSON
         result = json.loads(result_text)
+
+        # Validate topics against predefined list
+        valid_topics = [t for t in result.get("topics", []) if t in PREDEFINED_TOPICS]
+
         return {
             "success": True,
             "scripture_refs": result.get("scripture_refs", []),
-            "topics": result.get("topics", []),
+            "topics": valid_topics,
+            "suggested_topic": result.get("suggested_topic"),
             "is_illustration": result.get("is_illustration", False),
             "confidence": result.get("confidence", 0),
             "raw": result_text
@@ -138,12 +154,22 @@ def extract_with_model(model_name: str, text: str) -> dict:
         return {
             "success": False,
             "error": f"JSON parse error: {e}",
-            "raw": result_text if 'result_text' in dir() else ""
+            "scripture_refs": [],
+            "topics": [],
+            "suggested_topic": None,
+            "is_illustration": False,
+            "confidence": 0,
+            "raw": result_text if 'result_text' in locals() else ""
         }
     except Exception as e:
         return {
             "success": False,
             "error": str(e),
+            "scripture_refs": [],
+            "topics": [],
+            "suggested_topic": None,
+            "is_illustration": False,
+            "confidence": 0,
             "raw": ""
         }
 
@@ -187,6 +213,7 @@ def run_comparison(segments: list[dict]) -> list[dict]:
             # Cheap model results
             "cheap_scripture": ", ".join(cheap_result.get("scripture_refs", [])),
             "cheap_topics": ", ".join(cheap_result.get("topics", [])),
+            "cheap_suggested": cheap_result.get("suggested_topic", ""),
             "cheap_illustration": cheap_result.get("is_illustration", ""),
             "cheap_confidence": cheap_result.get("confidence", ""),
             "cheap_success": cheap_result.get("success", False),
@@ -195,6 +222,7 @@ def run_comparison(segments: list[dict]) -> list[dict]:
             # Expensive model results
             "expensive_scripture": ", ".join(expensive_result.get("scripture_refs", [])),
             "expensive_topics": ", ".join(expensive_result.get("topics", [])),
+            "expensive_suggested": expensive_result.get("suggested_topic", ""),
             "expensive_illustration": expensive_result.get("is_illustration", ""),
             "expensive_confidence": expensive_result.get("confidence", ""),
             "expensive_success": expensive_result.get("success", False),
@@ -225,8 +253,8 @@ def save_results(results: list[dict], output_path: Path):
 
     fieldnames = [
         "segment_index", "file", "series", "text_preview",
-        "cheap_scripture", "cheap_topics", "cheap_illustration", "cheap_confidence", "cheap_success", "cheap_time",
-        "expensive_scripture", "expensive_topics", "expensive_illustration", "expensive_confidence", "expensive_success", "expensive_time",
+        "cheap_scripture", "cheap_topics", "cheap_suggested", "cheap_illustration", "cheap_confidence", "cheap_success", "cheap_time",
+        "expensive_scripture", "expensive_topics", "expensive_suggested", "expensive_illustration", "expensive_confidence", "expensive_success", "expensive_time",
         "match_scripture", "match_topics", "match_illustration", "full_match"
     ]
 
@@ -273,14 +301,14 @@ def print_summary(results: list[dict]):
     print("\n" + "=" * 60)
 
     if full_matches >= 18:  # 90%+ match
-        print("✓ RECOMMENDATION: Use the CHEAP model! Results are nearly identical.")
-        print(f"  Estimated savings: $100+ on 874K segments")
+        print("✓ RECOMMENDATION: Use Gemini 2.5 Flash-Lite! Results are nearly identical.")
+        print(f"  Estimated cost for 84K segments: ~$4 (vs ~$6 with 2.0 Flash)")
     elif full_matches >= 15:  # 75%+ match
-        print("⚠ RECOMMENDATION: Cheap model is decent but has some differences.")
+        print("⚠ RECOMMENDATION: Flash-Lite is decent but has some differences.")
         print("  Review the CSV to see if the differences matter for your use case.")
     else:
-        print("✗ RECOMMENDATION: Consider using the expensive model.")
-        print("  The cheap model shows significant differences in extraction quality.")
+        print("✗ RECOMMENDATION: Consider using Gemini 2.0 Flash.")
+        print("  Flash-Lite shows significant differences in extraction quality.")
 
     print("=" * 60)
 
