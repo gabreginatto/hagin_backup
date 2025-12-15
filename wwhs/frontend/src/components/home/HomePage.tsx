@@ -9,6 +9,7 @@ import { JumpBackIn } from './JumpBackIn'
 import { HomeSearchBar } from './HomeSearchBar'
 import { TestimoniesDrawer } from './TestimoniesDrawer'
 import { TopicsDrawer } from './TopicsDrawer'
+import { ScriptureDrawer } from './ScriptureDrawer'
 import type { TestimonyCondition, TopicCategory } from '../../types/home'
 import './HomePage.css'
 
@@ -33,6 +34,7 @@ export function HomePage({ setViewMode, hasConversation, onNewChat, onSearchWith
   const { favorites } = useFavorites()
   const [showTestimoniesDrawer, setShowTestimoniesDrawer] = useState(false)
   const [showTopicsDrawer, setShowTopicsDrawer] = useState(false)
+  const [showScriptureDrawer, setShowScriptureDrawer] = useState(false)
 
   const realHistory = getInProgress()
   // Always show mock data for demo (real history would override when user actually plays)
@@ -43,6 +45,8 @@ export function HomePage({ setViewMode, hasConversation, onNewChat, onSearchWith
       setShowTestimoniesDrawer(true)
     } else if (categoryId === 'topics') {
       setShowTopicsDrawer(true)
+    } else if (categoryId === 'scripture') {
+      setShowScriptureDrawer(true)
     } else {
       // Placeholder - will navigate to browse views when implemented
       console.log(`Filter selected: ${categoryId}`)
@@ -72,6 +76,21 @@ export function HomePage({ setViewMode, hasConversation, onNewChat, onSearchWith
         type: 'topic',
         value: topic.id,
         label: topic.label,
+      })
+    } else {
+      // Fallback: just navigate to search
+      setViewMode('search')
+    }
+  }
+
+  const handleScriptureSelect = (book: string, chapter: number) => {
+    setShowScriptureDrawer(false)
+    // Navigate to search with the scripture reference as a filter
+    if (onSearchWithFilter) {
+      onSearchWithFilter({
+        type: 'scripture',
+        value: `${book}-${chapter}`,
+        label: `${book} ${chapter}`,
       })
     } else {
       // Fallback: just navigate to search
@@ -174,6 +193,13 @@ export function HomePage({ setViewMode, hasConversation, onNewChat, onSearchWith
         isOpen={showTopicsDrawer}
         onClose={() => setShowTopicsDrawer(false)}
         onSelectTopic={handleTopicSelect}
+      />
+
+      {/* Scripture Drawer */}
+      <ScriptureDrawer
+        isOpen={showScriptureDrawer}
+        onClose={() => setShowScriptureDrawer(false)}
+        onSelectScripture={handleScriptureSelect}
       />
     </div>
   )

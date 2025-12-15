@@ -19,6 +19,7 @@ interface SearchInputProps {
 const filterIcons: Record<string, string> = {
   testimony: '🗣️',
   topic: '🔥',
+  scripture: '📖',
 }
 
 export default function SearchInput({ onSearch, loading, filter, onFilterClear }: SearchInputProps) {

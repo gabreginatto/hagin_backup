@@ -49,3 +49,10 @@ export interface TopicCategory {
   iconBgColor: string    // CSS color class
   sermonCount: number    // Number of sermons on this topic
 }
+
+export interface BibleBook {
+  id: string
+  name: string
+  chapters: number
+  testament: 'old' | 'new'
+}
