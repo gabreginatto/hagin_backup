@@ -1,4 +1,4 @@
-import type { FeaturedSermon, FilterCategory, PlaybackHistoryItem } from '../types/home'
+import type { FeaturedSermon, FilterCategory, PlaybackHistoryItem, TestimonyCondition } from '../types/home'
 
 // Featured Sermons for "Sermon of the Day" carousel
 // Using real filenames from the archive
@@ -83,6 +83,66 @@ export const mockPlaybackHistory: PlaybackHistoryItem[] = [
     duration: 2280, // 38 minutes total
     lastPlayedAt: Date.now() - 1000 * 60 * 60 * 24 * 5, // 5 days ago
     isCompleted: false,
+  },
+]
+
+// Testimony conditions for the Stories drawer
+export const mockTestimonyConditions: TestimonyCondition[] = [
+  {
+    id: 'cancer',
+    label: 'Cancer & Tumors',
+    icon: '🏥',
+    iconBgColor: 'blue',
+    storyCount: 42,
+  },
+  {
+    id: 'depression',
+    label: 'Depression & Anxiety',
+    icon: '🧠',
+    iconBgColor: 'purple',
+    storyCount: 18,
+  },
+  {
+    id: 'addiction',
+    label: 'Addiction Deliverance',
+    icon: '⛓️',
+    iconBgColor: 'amber',
+    storyCount: 31,
+  },
+  {
+    id: 'financial',
+    label: 'Financial Breakthrough',
+    icon: '📈',
+    iconBgColor: 'green',
+    storyCount: 120,
+  },
+  {
+    id: 'relationships',
+    label: 'Marriage & Relationships',
+    icon: '💕',
+    iconBgColor: 'pink',
+    storyCount: 45,
+  },
+  {
+    id: 'healing',
+    label: 'Physical Healing',
+    icon: '🩹',
+    iconBgColor: 'teal',
+    storyCount: 89,
+  },
+  {
+    id: 'faith',
+    label: 'Growing in Faith',
+    icon: '✨',
+    iconBgColor: 'yellow',
+    storyCount: 156,
+  },
+  {
+    id: 'salvation',
+    label: 'Salvation Stories',
+    icon: '🙏',
+    iconBgColor: 'indigo',
+    storyCount: 67,
   },
 ]
 

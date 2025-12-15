@@ -2,12 +2,20 @@ import { useState, useRef, useCallback } from 'react'
 import type { KeyboardEvent } from 'react'
 import './SearchInput.css'
 
+interface SearchFilter {
+  type: string
+  value: string
+  label: string
+}
+
 interface SearchInputProps {
   onSearch: (query: string) => void
   loading: boolean
+  filter?: SearchFilter | null
+  onFilterClear?: () => void
 }
 
-export default function SearchInput({ onSearch, loading }: SearchInputProps) {
+export default function SearchInput({ onSearch, loading, filter, onFilterClear }: SearchInputProps) {
   const [query, setQuery] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -29,6 +37,21 @@ export default function SearchInput({ onSearch, loading }: SearchInputProps) {
 
   return (
     <div className="search-form">
+      {filter && (
+        <div className="context-chips">
+          <span className="context-chip filter-chip">
+            <span className="filter-chip-icon">🗣️</span>
+            {filter.label}
+          </span>
+          {onFilterClear && (
+            <button className="clear-context" onClick={onFilterClear} aria-label="Clear filter">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          )}
+        </div>
+      )}
       <div className="search-container">
         <input
           ref={inputRef}

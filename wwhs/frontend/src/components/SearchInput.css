@@ -137,3 +137,14 @@
   width: 14px;
   height: 14px;
 }
+
+/* Filter chip from testimonies */
+.filter-chip {
+  background: rgba(10, 132, 255, 0.15);
+  color: var(--accent);
+  gap: 6px;
+}
+
+.filter-chip-icon {
+  font-size: 0.9rem;
+}

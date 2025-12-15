@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useAuth } from '../../contexts/AuthContext'
 import { usePlaybackHistory } from '../../hooks/usePlaybackHistory'
 import { useFavorites } from '../../hooks/useFavorites'
@@ -6,29 +7,57 @@ import { SermonOfTheDay } from './SermonOfTheDay'
 import { QuickFilterButtons } from './QuickFilterButtons'
 import { JumpBackIn } from './JumpBackIn'
 import { HomeSearchBar } from './HomeSearchBar'
+import { TestimoniesDrawer } from './TestimoniesDrawer'
+import type { TestimonyCondition } from '../../types/home'
 import './HomePage.css'
 
 type ViewMode = 'home' | 'search' | 'favorites' | 'profile' | 'library'
+
+interface SearchFilter {
+  type: string
+  value: string
+  label: string
+}
 
 interface HomePageProps {
   setViewMode: (mode: ViewMode) => void
   hasConversation?: boolean
   onNewChat?: () => void
+  onSearchWithFilter?: (filter: SearchFilter) => void
 }
 
-export function HomePage({ setViewMode, hasConversation, onNewChat }: HomePageProps) {
+export function HomePage({ setViewMode, hasConversation, onNewChat, onSearchWithFilter }: HomePageProps) {
   const { user } = useAuth()
   const { getInProgress } = usePlaybackHistory()
   const { favorites } = useFavorites()
+  const [showTestimoniesDrawer, setShowTestimoniesDrawer] = useState(false)
 
   const realHistory = getInProgress()
   // Always show mock data for demo (real history would override when user actually plays)
   const inProgressItems = mockPlaybackHistory
 
   const handleFilterSelect = (categoryId: string) => {
-    // Placeholder - will navigate to browse views when implemented
-    console.log(`Filter selected: ${categoryId}`)
-    // Future: setViewMode('browse', { filter: categoryId })
+    if (categoryId === 'stories') {
+      setShowTestimoniesDrawer(true)
+    } else {
+      // Placeholder - will navigate to browse views when implemented
+      console.log(`Filter selected: ${categoryId}`)
+    }
+  }
+
+  const handleConditionSelect = (condition: TestimonyCondition) => {
+    setShowTestimoniesDrawer(false)
+    // Navigate to search with the condition as a filter
+    if (onSearchWithFilter) {
+      onSearchWithFilter({
+        type: 'testimony',
+        value: condition.id,
+        label: condition.label,
+      })
+    } else {
+      // Fallback: just navigate to search
+      setViewMode('search')
+    }
   }
 
   const handleSeeAll = () => {
@@ -113,6 +142,13 @@ export function HomePage({ setViewMode, hasConversation, onNewChat }: HomePagePr
 
       {/* Fixed Search Bar */}
       <HomeSearchBar onTap={handleSearchTap} />
+
+      {/* Testimonies Drawer */}
+      <TestimoniesDrawer
+        isOpen={showTestimoniesDrawer}
+        onClose={() => setShowTestimoniesDrawer(false)}
+        onSelectCondition={handleConditionSelect}
+      />
     </div>
   )
 }

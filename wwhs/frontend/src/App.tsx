@@ -41,6 +41,7 @@ function AppContent() {
   const { play } = useAudio()
   const conversationEndRef = useRef<HTMLDivElement>(null)
   const [forcePlayerExpanded, setForcePlayerExpanded] = useState(false)
+  const [searchFilter, setSearchFilter] = useState<{ type: string; value: string; label: string } | null>(null)
 
   // Handle shared links on app load
   useEffect(() => {
@@ -140,6 +141,17 @@ function AppContent() {
     }
   }, [])
 
+  // Handle search with filter from testimonies drawer
+  const handleSearchWithFilter = useCallback((filter: { type: string; value: string; label: string }) => {
+    setSearchFilter(filter)
+    setViewMode('search')
+  }, [])
+
+  // Clear the search filter
+  const handleFilterClear = useCallback(() => {
+    setSearchFilter(null)
+  }, [])
+
   return (
     <div className={`app ${viewMode === 'home' ? 'home-view' : ''}`}>
       {viewMode !== 'home' && (
@@ -204,6 +216,7 @@ function AppContent() {
               setViewMode={setViewMode}
               hasConversation={conversation.length > 0}
               onNewChat={handleClearContext}
+              onSearchWithFilter={handleSearchWithFilter}
             />
             <div className="home-player-dock">
               <GlobalAudioPlayer forceExpanded={forcePlayerExpanded} onExpandedChange={handlePlayerExpandedChange} />
@@ -383,6 +396,8 @@ function AppContent() {
                 <SearchInput
                   onSearch={handleSearch}
                   loading={loading}
+                  filter={searchFilter}
+                  onFilterClear={handleFilterClear}
                 />
               </div>
             </div>
