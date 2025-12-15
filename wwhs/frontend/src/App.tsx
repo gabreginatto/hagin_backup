@@ -243,6 +243,20 @@ function AppContent() {
           </div>
         ) : (
           <div className="chat-container">
+            {/* Sticky filter context bar - show when filter is active AND conversation exists */}
+            {searchFilter && conversation.length > 0 && (
+              <div className="filter-context-bar">
+                <span className="filter-context-chip">
+                  {searchFilter.label}
+                  <button className="filter-context-clear" onClick={handleFilterClear} aria-label="Clear filter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14">
+                      <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                </span>
+              </div>
+            )}
+
             {/* Welcome message when no conversation */}
             {conversation.length === 0 && !loading && (
               <div className="welcome-message">
@@ -398,6 +412,7 @@ function AppContent() {
                   loading={loading}
                   filter={searchFilter}
                   onFilterClear={handleFilterClear}
+                  hideInlineFilter={conversation.length > 0}
                 />
               </div>
             </div>

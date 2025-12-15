@@ -13,9 +13,10 @@ interface SearchInputProps {
   loading: boolean
   filter?: SearchFilter | null
   onFilterClear?: () => void
+  hideInlineFilter?: boolean
 }
 
-export default function SearchInput({ onSearch, loading, filter, onFilterClear }: SearchInputProps) {
+export default function SearchInput({ onSearch, loading, filter, onFilterClear, hideInlineFilter }: SearchInputProps) {
   const [query, setQuery] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -38,7 +39,7 @@ export default function SearchInput({ onSearch, loading, filter, onFilterClear }
   return (
     <div className="search-form">
       <div className="search-container">
-        {filter && (
+        {filter && !hideInlineFilter && (
           <span className="inline-filter-chip">
             {filter.label}
             {onFilterClear && (
