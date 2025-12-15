@@ -1,4 +1,4 @@
-import type { FeaturedSermon, FilterCategory, PlaybackHistoryItem, TestimonyCondition } from '../types/home'
+import type { FeaturedSermon, FilterCategory, PlaybackHistoryItem, TestimonyCondition, TopicCategory } from '../types/home'
 
 // Featured Sermons for "Sermon of the Day" carousel
 // Using real filenames from the archive
@@ -143,6 +143,80 @@ export const mockTestimonyConditions: TestimonyCondition[] = [
     icon: '🙏',
     iconBgColor: 'indigo',
     storyCount: 67,
+  },
+]
+
+// Topic categories for the Topics drawer
+export const mockTopicCategories: TopicCategory[] = [
+  {
+    id: 'faith',
+    label: 'Faith & Believing',
+    icon: '🔥',
+    iconBgColor: 'amber',
+    sermonCount: 245,
+  },
+  {
+    id: 'healing',
+    label: 'Divine Healing',
+    icon: '💪',
+    iconBgColor: 'green',
+    sermonCount: 189,
+  },
+  {
+    id: 'holy-spirit',
+    label: 'Holy Spirit',
+    icon: '🕊️',
+    iconBgColor: 'blue',
+    sermonCount: 156,
+  },
+  {
+    id: 'authority',
+    label: 'Authority of the Believer',
+    icon: '👑',
+    iconBgColor: 'purple',
+    sermonCount: 98,
+  },
+  {
+    id: 'prayer',
+    label: 'Prayer & Intercession',
+    icon: '🙏',
+    iconBgColor: 'indigo',
+    sermonCount: 134,
+  },
+  {
+    id: 'word',
+    label: 'The Word of God',
+    icon: '📖',
+    iconBgColor: 'teal',
+    sermonCount: 167,
+  },
+  {
+    id: 'prosperity',
+    label: 'Prosperity & Provision',
+    icon: '💰',
+    iconBgColor: 'yellow',
+    sermonCount: 112,
+  },
+  {
+    id: 'spiritual-growth',
+    label: 'Spiritual Growth',
+    icon: '🌱',
+    iconBgColor: 'green',
+    sermonCount: 203,
+  },
+  {
+    id: 'love',
+    label: 'Love & Relationships',
+    icon: '❤️',
+    iconBgColor: 'pink',
+    sermonCount: 78,
+  },
+  {
+    id: 'ministry',
+    label: 'Ministry & Calling',
+    icon: '⭐',
+    iconBgColor: 'amber',
+    sermonCount: 145,
   },
 ]
 

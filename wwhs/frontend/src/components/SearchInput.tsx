@@ -15,6 +15,12 @@ interface SearchInputProps {
   onFilterClear?: () => void
 }
 
+// Icon mapping for filter types
+const filterIcons: Record<string, string> = {
+  testimony: '🗣️',
+  topic: '🔥',
+}
+
 export default function SearchInput({ onSearch, loading, filter, onFilterClear }: SearchInputProps) {
   const [query, setQuery] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
@@ -40,7 +46,7 @@ export default function SearchInput({ onSearch, loading, filter, onFilterClear }
       {filter && (
         <div className="context-chips">
           <span className="context-chip filter-chip">
-            <span className="filter-chip-icon">🗣️</span>
+            <span className="filter-chip-icon">{filterIcons[filter.type] || '🔍'}</span>
             {filter.label}
           </span>
           {onFilterClear && (

@@ -8,7 +8,8 @@ import { QuickFilterButtons } from './QuickFilterButtons'
 import { JumpBackIn } from './JumpBackIn'
 import { HomeSearchBar } from './HomeSearchBar'
 import { TestimoniesDrawer } from './TestimoniesDrawer'
-import type { TestimonyCondition } from '../../types/home'
+import { TopicsDrawer } from './TopicsDrawer'
+import type { TestimonyCondition, TopicCategory } from '../../types/home'
 import './HomePage.css'
 
 type ViewMode = 'home' | 'search' | 'favorites' | 'profile' | 'library'
@@ -31,6 +32,7 @@ export function HomePage({ setViewMode, hasConversation, onNewChat, onSearchWith
   const { getInProgress } = usePlaybackHistory()
   const { favorites } = useFavorites()
   const [showTestimoniesDrawer, setShowTestimoniesDrawer] = useState(false)
+  const [showTopicsDrawer, setShowTopicsDrawer] = useState(false)
 
   const realHistory = getInProgress()
   // Always show mock data for demo (real history would override when user actually plays)
@@ -39,6 +41,8 @@ export function HomePage({ setViewMode, hasConversation, onNewChat, onSearchWith
   const handleFilterSelect = (categoryId: string) => {
     if (categoryId === 'stories') {
       setShowTestimoniesDrawer(true)
+    } else if (categoryId === 'topics') {
+      setShowTopicsDrawer(true)
     } else {
       // Placeholder - will navigate to browse views when implemented
       console.log(`Filter selected: ${categoryId}`)
@@ -53,6 +57,21 @@ export function HomePage({ setViewMode, hasConversation, onNewChat, onSearchWith
         type: 'testimony',
         value: condition.id,
         label: condition.label,
+      })
+    } else {
+      // Fallback: just navigate to search
+      setViewMode('search')
+    }
+  }
+
+  const handleTopicSelect = (topic: TopicCategory) => {
+    setShowTopicsDrawer(false)
+    // Navigate to search with the topic as a filter
+    if (onSearchWithFilter) {
+      onSearchWithFilter({
+        type: 'topic',
+        value: topic.id,
+        label: topic.label,
       })
     } else {
       // Fallback: just navigate to search
@@ -148,6 +167,13 @@ export function HomePage({ setViewMode, hasConversation, onNewChat, onSearchWith
         isOpen={showTestimoniesDrawer}
         onClose={() => setShowTestimoniesDrawer(false)}
         onSelectCondition={handleConditionSelect}
+      />
+
+      {/* Topics Drawer */}
+      <TopicsDrawer
+        isOpen={showTopicsDrawer}
+        onClose={() => setShowTopicsDrawer(false)}
+        onSelectTopic={handleTopicSelect}
       />
     </div>
   )

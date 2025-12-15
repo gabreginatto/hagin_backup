@@ -41,3 +41,11 @@ export interface TestimonyCondition {
   iconBgColor: string    // CSS color class (e.g., 'blue', 'purple')
   storyCount: number     // Number of testimonies
 }
+
+export interface TopicCategory {
+  id: string
+  label: string
+  icon: string           // Emoji icon for display
+  iconBgColor: string    // CSS color class
+  sermonCount: number    // Number of sermons on this topic
+}
