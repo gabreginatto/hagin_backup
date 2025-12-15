@@ -6,9 +6,57 @@
   border-radius: var(--radius-pill);
   display: flex;
   align-items: center;
-  padding: 0 6px 0 20px;
+  padding: 0 6px 0 16px;
+  gap: 8px;
   transition: all 0.2s ease;
   border: 1px solid transparent;
+}
+
+/* Inline filter chip inside search bar */
+.inline-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  background: var(--accent);
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  animation: chipFadeIn 0.2s ease;
+}
+
+@keyframes chipFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.inline-chip-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  margin-left: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.inline-chip-clear:hover {
+  background: rgba(255, 255, 255, 0.3);
 }
 
 .search-container:focus-within {

@@ -53,6 +53,7 @@ export interface TopicCategory {
 export interface BibleBook {
   id: string
   name: string
+  abbrev: string           // Standard abbreviation (e.g., "Gen", "Exod", "Matt", "John")
   chapters: number
   testament: 'old' | 'new'
 }

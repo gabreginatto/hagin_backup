@@ -6,7 +6,7 @@ import './ScriptureDrawer.css'
 interface ScriptureDrawerProps {
   isOpen: boolean
   onClose: () => void
-  onSelectScripture: (book: string, chapter: number) => void
+  onSelectScripture: (bookAbbrev: string, chapter: number) => void
 }
 
 export function ScriptureDrawer({ isOpen, onClose, onSelectScripture }: ScriptureDrawerProps) {
@@ -36,7 +36,7 @@ export function ScriptureDrawer({ isOpen, onClose, onSelectScripture }: Scriptur
 
   const handleChapterSelect = (chapter: number) => {
     if (selectedBook) {
-      onSelectScripture(selectedBook.name, chapter)
+      onSelectScripture(selectedBook.abbrev, chapter)
     }
   }
 

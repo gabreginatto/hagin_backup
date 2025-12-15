@@ -83,14 +83,14 @@ export function HomePage({ setViewMode, hasConversation, onNewChat, onSearchWith
     }
   }
 
-  const handleScriptureSelect = (book: string, chapter: number) => {
+  const handleScriptureSelect = (bookAbbrev: string, chapter: number) => {
     setShowScriptureDrawer(false)
     // Navigate to search with the scripture reference as a filter
     if (onSearchWithFilter) {
       onSearchWithFilter({
         type: 'scripture',
-        value: `${book}-${chapter}`,
-        label: `${book} ${chapter}`,
+        value: `${bookAbbrev}-${chapter}`,
+        label: `${bookAbbrev} ${chapter}`,
       })
     } else {
       // Fallback: just navigate to search
