@@ -1,0 +1,343 @@
+/* SermonOfTheDay - Featured sermon carousel card */
+
+.sermon-of-day {
+  width: 100%;
+  padding: 0;
+}
+
+.sermon-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+
+/* Animated gradient background */
+.sermon-card-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    #1a1a2e 0%,
+    #16213e 25%,
+    #1a1a2e 50%,
+    #0f0f23 75%,
+    #1a1a2e 100%
+  );
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Waveform texture overlay */
+.sermon-card-texture {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.02) 2px,
+      rgba(255, 255, 255, 0.02) 4px
+    );
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+}
+
+/* Ambient glow effects */
+.sermon-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(99, 102, 241, 0.15) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+}
+
+.sermon-card::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  right: -30%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 70% 70%,
+    rgba(139, 92, 246, 0.12) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+}
+
+/* Content layer */
+.sermon-card-content {
+  position: relative;
+  z-index: 10;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+}
+
+/* Header with badge */
+.sermon-card-header {
+  display: flex;
+  align-items: flex-start;
+}
+
+.sermon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(99, 102, 241, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(199, 210, 254, 0.9);
+}
+
+.sermon-badge-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+}
+
+/* Body */
+.sermon-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px 0;
+}
+
+.sermon-title {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff;
+  letter-spacing: -0.02em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sermon-description {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.6);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Footer with play button and meta */
+.sermon-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sermon-play-btn {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow:
+    0 4px 20px rgba(10, 132, 255, 0.4),
+    0 0 0 0 rgba(10, 132, 255, 0.3);
+}
+
+.sermon-play-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow:
+    0 6px 28px rgba(10, 132, 255, 0.5),
+    0 0 0 4px rgba(10, 132, 255, 0.15);
+}
+
+.sermon-play-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.sermon-play-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.sermon-play-btn svg {
+  width: 28px;
+  height: 28px;
+  margin-left: 3px; /* Visual centering for play icon */
+}
+
+.sermon-play-btn.playing {
+  animation: playing-pulse 2s ease-in-out infinite;
+}
+
+@keyframes playing-pulse {
+  0%, 100% {
+    box-shadow:
+      0 4px 20px rgba(10, 132, 255, 0.4),
+      0 0 0 0 rgba(10, 132, 255, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 4px 20px rgba(10, 132, 255, 0.4),
+      0 0 0 8px rgba(10, 132, 255, 0.1);
+  }
+}
+
+/* Loading spinner */
+.sermon-play-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Equalizer for playing state */
+.sermon-equalizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+}
+
+.sermon-equalizer span {
+  width: 4px;
+  background: #fff;
+  border-radius: 2px;
+  animation: equalizer 0.8s ease-in-out infinite;
+}
+
+.sermon-equalizer span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.sermon-equalizer span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.sermon-equalizer span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes equalizer {
+  0%, 100% {
+    height: 6px;
+  }
+  50% {
+    height: 20px;
+  }
+}
+
+/* Meta info */
+.sermon-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sermon-duration {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.sermon-topic {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(139, 92, 246, 0.9);
+}
+
+/* Carousel dots */
+.sermon-carousel-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 20;
+}
+
+.sermon-dot {
+  width: 6px;
+  height: 6px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sermon-dot.active {
+  background: #fff;
+  width: 18px;
+  border-radius: 3px;
+}
+
+.sermon-dot:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.5);
+}

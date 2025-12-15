@@ -8,6 +8,7 @@ import { FavoritesSection } from './components/FavoritesSection'
 import { LibrarySection } from './components/LibrarySection'
 import { GlobalAudioPlayer } from './components/GlobalAudioPlayer'
 import { UserProfile } from './components/UserProfile'
+import { HomePage } from './components/home/HomePage'
 import { useFavorites } from './hooks/useFavorites'
 import { useRecentQueries } from './hooks/useRecentQueries'
 import { AudioProvider, useAudio } from './hooks/useAudio'
@@ -26,13 +27,13 @@ interface ConversationTurn {
   isDeepDive?: boolean
 }
 
-type ViewMode = 'search' | 'favorites' | 'profile' | 'library'
+type ViewMode = 'home' | 'search' | 'favorites' | 'profile' | 'library'
 
 function AppContent() {
   const [conversation, setConversation] = useState<ConversationTurn[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [viewMode, setViewMode] = useState<ViewMode>('search')
+  const [viewMode, setViewMode] = useState<ViewMode>('home')
   const [expandedResults, setExpandedResults] = useState<string | null>(null)
   const { favorites, addFavorite, removeFavorite, isFavorite, isAnswerSaved, getAnswerFavoriteId } = useFavorites()
   const { recentQueries, saveQuery } = useRecentQueries()
@@ -140,10 +141,11 @@ function AppContent() {
   }, [])
 
   return (
-    <div className="app">
+    <div className={`app ${viewMode === 'home' ? 'home-view' : ''}`}>
+      {viewMode !== 'home' && (
       <header className="app-header">
         <div className="header-content">
-          <h1 className="app-title" onClick={() => setViewMode('search')} style={{ cursor: 'pointer' }}>WWHS</h1>
+          <h1 className="app-title" onClick={() => setViewMode('home')} style={{ cursor: 'pointer' }}>WWHS</h1>
           <p className="app-subtitle">{viewMode === 'favorites' ? 'Wisdom Archive' : 'What Would Hagin Say'}</p>
         </div>
         <div className="header-actions">
@@ -193,9 +195,21 @@ function AppContent() {
           </button>
         </div>
       </header>
+      )}
 
       <main className="app-main">
-        {viewMode === 'profile' ? (
+        {viewMode === 'home' ? (
+          <div className="home-container">
+            <HomePage
+              setViewMode={setViewMode}
+              hasConversation={conversation.length > 0}
+              onNewChat={handleClearContext}
+            />
+            <div className="home-player-dock">
+              <GlobalAudioPlayer forceExpanded={forcePlayerExpanded} onExpandedChange={handlePlayerExpandedChange} />
+            </div>
+          </div>
+        ) : viewMode === 'profile' ? (
           <UserProfile />
         ) : viewMode === 'library' ? (
           <div className="library-container">

@@ -1,0 +1,118 @@
+import { useState, useEffect } from 'react'
+import { useAudio } from '../../hooks/useAudio'
+import { getAudioUrl } from '../../api'
+import type { FeaturedSermon } from '../../types/home'
+import { formatDuration } from '../../data/mockData'
+import './SermonOfTheDay.css'
+
+interface SermonOfTheDayProps {
+  sermons: FeaturedSermon[]
+}
+
+export function SermonOfTheDay({ sermons }: SermonOfTheDayProps) {
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const [isLoading, setIsLoading] = useState(false)
+  const { play, currentPlayingId, isCurrentlyPlaying } = useAudio()
+
+  const currentSermon = sermons[currentIndex]
+  const isThisPlaying = currentPlayingId === `featured-${currentSermon?.id}` && isCurrentlyPlaying
+
+  // Auto-rotate carousel every 8 seconds (only if not playing)
+  useEffect(() => {
+    if (isThisPlaying || sermons.length <= 1) return
+
+    const timer = setInterval(() => {
+      setCurrentIndex(prev => (prev + 1) % sermons.length)
+    }, 8000)
+
+    return () => clearInterval(timer)
+  }, [sermons.length, isThisPlaying])
+
+  const handlePlay = async () => {
+    if (!currentSermon || isLoading) return
+
+    setIsLoading(true)
+    try {
+      const url = await getAudioUrl(currentSermon.file)
+      await play(`featured-${currentSermon.id}`, url, 0, currentSermon.file)
+    } catch (err) {
+      console.error('Failed to play featured sermon:', err)
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const goToSlide = (index: number) => {
+    setCurrentIndex(index)
+  }
+
+  if (!currentSermon) return null
+
+  return (
+    <section className="sermon-of-day">
+      <div className="sermon-card">
+        {/* Animated gradient background */}
+        <div className="sermon-card-bg" />
+
+        {/* Waveform texture overlay */}
+        <div className="sermon-card-texture" />
+
+        {/* Content */}
+        <div className="sermon-card-content">
+          <div className="sermon-card-header">
+            <span className="sermon-badge">
+              <span className="sermon-badge-dot" />
+              Sermon of the Day
+            </span>
+          </div>
+
+          <div className="sermon-card-body">
+            <h2 className="sermon-title">{currentSermon.title}</h2>
+            <p className="sermon-description">{currentSermon.description}</p>
+          </div>
+
+          <div className="sermon-card-footer">
+            <button
+              className={`sermon-play-btn ${isThisPlaying ? 'playing' : ''} ${isLoading ? 'loading' : ''}`}
+              onClick={handlePlay}
+              disabled={isLoading}
+              aria-label={isThisPlaying ? 'Now playing' : 'Play sermon'}
+            >
+              {isLoading ? (
+                <span className="sermon-play-spinner" />
+              ) : isThisPlaying ? (
+                <span className="sermon-equalizer">
+                  <span /><span /><span />
+                </span>
+              ) : (
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              )}
+            </button>
+            <div className="sermon-meta">
+              <span className="sermon-duration">{formatDuration(currentSermon.durationMinutes)}</span>
+              {currentSermon.topic && (
+                <span className="sermon-topic">#{currentSermon.topic}</span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Carousel dots */}
+        {sermons.length > 1 && (
+          <div className="sermon-carousel-dots">
+            {sermons.map((_, index) => (
+              <button
+                key={index}
+                className={`sermon-dot ${index === currentIndex ? 'active' : ''}`}
+                onClick={() => goToSlide(index)}
+                aria-label={`Go to sermon ${index + 1}`}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}

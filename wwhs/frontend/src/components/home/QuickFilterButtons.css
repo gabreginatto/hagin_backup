@@ -1,0 +1,70 @@
+/* QuickFilterButtons - Full-width filter chips */
+
+.quick-filters {
+  width: 100%;
+}
+
+.quick-filters-scroll {
+  display: flex;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.filter-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  padding: 14px 12px;
+  background: var(--surface-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.filter-chip:hover {
+  background: var(--surface-tertiary);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.filter-chip:active {
+  transform: scale(0.98);
+  background: var(--surface-tertiary);
+}
+
+.filter-chip-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.filter-chip-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-white);
+  letter-spacing: -0.01em;
+}
+
+/* Hover glow effect */
+.filter-chip::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.2) 0%,
+    transparent 50%,
+    rgba(139, 92, 246, 0.2) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.filter-chip:hover::before {
+  opacity: 1;
+}

@@ -1,0 +1,118 @@
+import { useAuth } from '../../contexts/AuthContext'
+import { usePlaybackHistory } from '../../hooks/usePlaybackHistory'
+import { useFavorites } from '../../hooks/useFavorites'
+import { mockFeaturedSermons, mockFilterCategories, mockPlaybackHistory } from '../../data/mockData'
+import { SermonOfTheDay } from './SermonOfTheDay'
+import { QuickFilterButtons } from './QuickFilterButtons'
+import { JumpBackIn } from './JumpBackIn'
+import { HomeSearchBar } from './HomeSearchBar'
+import './HomePage.css'
+
+type ViewMode = 'home' | 'search' | 'favorites' | 'profile' | 'library'
+
+interface HomePageProps {
+  setViewMode: (mode: ViewMode) => void
+  hasConversation?: boolean
+  onNewChat?: () => void
+}
+
+export function HomePage({ setViewMode, hasConversation, onNewChat }: HomePageProps) {
+  const { user } = useAuth()
+  const { getInProgress } = usePlaybackHistory()
+  const { favorites } = useFavorites()
+
+  const realHistory = getInProgress()
+  // Always show mock data for demo (real history would override when user actually plays)
+  const inProgressItems = mockPlaybackHistory
+
+  const handleFilterSelect = (categoryId: string) => {
+    // Placeholder - will navigate to browse views when implemented
+    console.log(`Filter selected: ${categoryId}`)
+    // Future: setViewMode('browse', { filter: categoryId })
+  }
+
+  const handleSeeAll = () => {
+    setViewMode('library')
+  }
+
+  const handleSearchTap = () => {
+    setViewMode('search')
+  }
+
+  return (
+    <div className="home-page">
+      {/* Header */}
+      <header className="home-header">
+        <h1 className="home-logo">WWHS</h1>
+        <div className="home-header-actions">
+          {/* New Chat Button - only show when there's a conversation */}
+          {hasConversation && onNewChat && (
+            <button
+              className="home-nav-btn"
+              onClick={onNewChat}
+              title="New Chat"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
+                <path d="M12 5v14M5 12h14" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          )}
+          {/* Library Button */}
+          <button
+            className="home-nav-btn"
+            onClick={() => setViewMode('library')}
+            title="Library"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+          </button>
+          {/* Favorites Button */}
+          <button
+            className="home-nav-btn"
+            onClick={() => setViewMode('favorites')}
+            title="Favorites"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            {favorites.length > 0 && <span className="home-nav-badge">{favorites.length}</span>}
+          </button>
+          {/* Profile Button */}
+          <button
+            className="home-nav-btn home-profile-btn"
+            onClick={() => setViewMode('profile')}
+            title="Profile"
+          >
+            {user?.photoURL ? (
+              <img src={user.photoURL} alt="" className="home-nav-avatar" />
+            ) : (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+              </svg>
+            )}
+          </button>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="home-content">
+        <SermonOfTheDay sermons={mockFeaturedSermons} />
+
+        <QuickFilterButtons
+          categories={mockFilterCategories}
+          onFilterSelect={handleFilterSelect}
+        />
+
+        <JumpBackIn
+          items={inProgressItems}
+          onSeeAll={handleSeeAll}
+        />
+      </main>
+
+      {/* Fixed Search Bar */}
+      <HomeSearchBar onTap={handleSearchTap} />
+    </div>
+  )
+}

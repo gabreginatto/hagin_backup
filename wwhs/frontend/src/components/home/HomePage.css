@@ -1,0 +1,159 @@
+/* HomePage - Main container for the home view */
+
+.home-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--bg);
+  position: relative;
+}
+
+/* Header */
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(var(--safe-area-top, 20px) + 12px) 20px 16px;
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.home-logo {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-white);
+  background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.85) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Header Actions */
+.home-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.home-nav-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-gray);
+}
+
+.home-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-white);
+}
+
+.home-nav-btn:active {
+  transform: scale(0.95);
+}
+
+.home-nav-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.home-nav-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  background: var(--accent);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.home-nav-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+}
+
+.home-profile-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Main content area */
+.home-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 0 16px;
+  padding-bottom: 140px; /* Space for fixed search bar + player */
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Smooth scrolling */
+.home-content {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar but keep functionality */
+.home-content::-webkit-scrollbar {
+  display: none;
+}
+
+.home-content {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Animation for page load */
+@keyframes home-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.home-content > * {
+  animation: home-fade-in 0.5s ease-out forwards;
+}
+
+.home-content > *:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.home-content > *:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.home-content > *:nth-child(3) {
+  animation-delay: 0.2s;
+}

@@ -1,5 +1,28 @@
 # WWHS Project - Claude Instructions
 
+---
+
+## ⛔️ CRITICAL DEPLOYMENT RULE ⛔️
+
+```
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║   🚨🚨🚨  ALL DEPLOYMENTS MUST GO TO TEST, NEVER TO PRODUCTION  🚨🚨🚨      ║
+║                                                                              ║
+║   This is LAW. No exceptions unless the user EXPLICITLY says "deploy to     ║
+║   production" or "deploy to prod".                                          ║
+║                                                                              ║
+║   ✅ ALWAYS USE:  firebase deploy --only hosting:test                       ║
+║   ❌ NEVER USE:   firebase deploy --only hosting:production                 ║
+║                                                                              ║
+║   Test URL:  https://wwhs-test.web.app                                       ║
+║   Prod URL:  https://hagin-480221.web.app  (DO NOT DEPLOY HERE)             ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+```
+
+---
+
 ## Project Overview
 WWHS (What Would Hagin Say) is a semantic search application for Kenneth Hagin's teachings.
 - **Frontend**: React + Vite, deployed to Firebase Hosting
