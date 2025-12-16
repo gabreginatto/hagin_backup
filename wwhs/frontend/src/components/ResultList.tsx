@@ -217,8 +217,8 @@ function ResultCard({
       {/* Series Badge */}
       <div className="card-badge">{seriesName}</div>
 
-      {/* Quote Text */}
-      <p className="card-quote">"{result.text}"</p>
+      {/* Summary or Quote Text */}
+      <p className="card-quote">{result.summary || `"${result.text.slice(0, 200)}..."`}</p>
 
       {/* Bottom Row: Time + Actions */}
       <div className="card-footer">

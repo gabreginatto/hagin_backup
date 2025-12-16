@@ -26,7 +26,7 @@ export default function AnswerCard({ result, onPlay }: Props) {
       </div>
 
       <p className="text-gray-700 text-lg leading-relaxed mb-4 font-serif italic border-l-4 border-blue-200 pl-4">
-        "{result.text}..."
+        {result.summary || `"${result.text.slice(0, 200)}..."`}
       </p>
 
       <div className="flex items-center text-sm text-gray-500 gap-4">

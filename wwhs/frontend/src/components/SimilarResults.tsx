@@ -20,7 +20,7 @@ export default function SimilarResults({ results, onPlay }: Props) {
           >
             <div className="flex-1 min-w-0 mr-4">
               <p className="text-sm text-gray-800 font-medium truncate">
-                {r.text}
+                {r.summary || r.text.slice(0, 150)}
               </p>
               <div className="text-xs text-gray-500 mt-1 flex gap-2">
                 <span>{r.start_time}</span>

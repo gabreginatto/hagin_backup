@@ -250,6 +250,9 @@ class VectorStore:
                 "start_seconds": start_seconds,
                 "series": str(self.series[idx]),
                 "score": float(scores[idx]),
+                # Summary from enrichment data
+                "summary": seg_enrichment.get("summary", ""),
+                # Topic and filter metadata
                 "parent_topics": seg_enrichment.get("parent_topics", []),
                 "parent_conditions": seg_enrichment.get("parent_conditions", []),
                 "specific_condition_ids": seg_enrichment.get("specific_condition_ids", []),

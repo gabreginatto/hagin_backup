@@ -8,6 +8,12 @@ export interface SearchResult {
   series: string
   score: number
   audio_url?: string
+  // Enrichment fields
+  summary?: string
+  parent_topics?: string[]
+  parent_conditions?: string[]
+  specific_condition_ids?: string[]
+  scripture_ids?: string[]
 }
 
 export interface SearchResponse {
