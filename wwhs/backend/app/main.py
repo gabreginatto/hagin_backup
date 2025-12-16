@@ -84,6 +84,7 @@ class SearchRequest(BaseModel):
     topic: Optional[str] = None  # Parent topic filter (e.g., "Faith", "Healing")
     condition: Optional[str] = None  # Parent condition filter (e.g., "Cancer & Terminal Illness")
     specific_condition: Optional[str] = None  # Specific condition ID from type-ahead (e.g., "cancer")
+    scripture: Optional[str] = None  # Scripture ID from drawer (e.g., "John_3", "Mark_11")
 
 class SummarizeRequest(BaseModel):
     text: str
@@ -144,13 +145,14 @@ Output only the new query string, nothing else."""
         )
         query_vector = result['embedding']
 
-        # 2. Search local store (with optional topic/condition filter)
+        # 2. Search local store (with optional topic/condition/scripture filter)
         results = store.search(
             query_vector,
             top_k=request.top_k,
             topic_filter=request.topic,
             condition_filter=request.condition,
-            specific_condition=request.specific_condition
+            specific_condition=request.specific_condition,
+            scripture=request.scripture
         )
 
         # Format response for frontend

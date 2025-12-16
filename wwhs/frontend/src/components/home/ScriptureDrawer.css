@@ -144,6 +144,7 @@
   position: relative;
   display: flex;
   align-items: center;
+  justify-content: space-between;
 }
 
 .scripture-book-btn:hover {
@@ -157,6 +158,25 @@
 
 .scripture-book-btn.selected:hover {
   background: rgba(255, 255, 255, 0.1);
+}
+
+.scripture-book-btn.no-content {
+  opacity: 0.4;
+}
+
+/* Book count badge */
+.book-count {
+  font-size: 12px;
+  color: var(--text-gray);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: auto;
+}
+
+.scripture-book-btn.selected .book-count {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-light-gray);
 }
 
 /* Selection indicator */
@@ -181,6 +201,9 @@
 
 .chapters-header {
   padding: 16px 20px 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
 }
 
 .chapters-header h2 {
@@ -188,6 +211,11 @@
   font-size: 20px;
   font-weight: 700;
   color: var(--text-white);
+}
+
+.chapters-total {
+  font-size: 13px;
+  color: var(--text-gray);
 }
 
 .chapters-grid-container {
@@ -218,8 +246,10 @@
 .chapter-btn {
   aspect-ratio: 1;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 2px;
   background: rgba(255, 255, 255, 0.06);
   border: none;
   border-radius: 50%;
@@ -230,16 +260,44 @@
   transition: all 0.15s ease;
 }
 
+.chapter-btn.has-content {
+  background: rgba(74, 144, 226, 0.15);
+  color: var(--text-white);
+}
+
+.chapter-btn.no-content {
+  opacity: 0.35;
+}
+
 .chapter-btn:hover {
   background: rgba(255, 255, 255, 0.12);
   color: var(--text-white);
   transform: scale(1.05);
 }
 
+.chapter-btn.has-content:hover {
+  background: rgba(74, 144, 226, 0.25);
+}
+
 .chapter-btn:active {
   transform: scale(0.95);
   background: var(--accent);
   color: white;
+}
+
+.chapter-number {
+  line-height: 1;
+}
+
+.chapter-count {
+  font-size: 9px;
+  font-weight: 400;
+  color: var(--text-gray);
+  line-height: 1;
+}
+
+.chapter-btn.has-content .chapter-count {
+  color: rgba(74, 144, 226, 0.9);
 }
 
 /* Animations */

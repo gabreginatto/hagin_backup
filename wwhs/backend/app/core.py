@@ -152,7 +152,17 @@ class VectorStore:
         specific_conditions = seg_data.get("specific_condition_ids", [])
         return condition_id in specific_conditions
 
-    def search(self, query_vector: list[float], top_k: int = 5, topic_filter: Optional[str] = None, condition_filter: Optional[str] = None, specific_condition: Optional[str] = None):
+    def _has_scripture(self, idx: int, scripture_id: str) -> bool:
+        """Check if a segment has the specified scripture ID (e.g., 'John_3')."""
+        if not self.enrichment_loaded:
+            return True  # If no enrichment data, allow all
+
+        seg_id = self._get_segment_id(idx)
+        seg_data = self.enrichment_data.get(seg_id, {})
+        scripture_ids = seg_data.get("scripture_ids", [])
+        return scripture_id in scripture_ids
+
+    def search(self, query_vector: list[float], top_k: int = 5, topic_filter: Optional[str] = None, condition_filter: Optional[str] = None, specific_condition: Optional[str] = None, scripture: Optional[str] = None):
         # Lazy-load vectors on first search
         if not self._ensure_loaded():
             return []
@@ -191,6 +201,13 @@ class VectorStore:
             specific_mask = np.array([self._has_specific_condition(i, specific_condition) for i in range(len(scores))])
             # Set scores to -inf for segments that don't match
             scores = np.where(specific_mask, scores, -np.inf)
+
+        # If scripture filter is specified, apply it (for scripture drawer)
+        if scripture and self.enrichment_loaded:
+            # Create a mask for segments that have the specified scripture ID
+            scripture_mask = np.array([self._has_scripture(i, scripture) for i in range(len(scores))])
+            # Set scores to -inf for segments that don't match
+            scores = np.where(scripture_mask, scores, -np.inf)
 
         # Get top K indices
         # argsort is ascending, so we take the last K and reverse them
@@ -236,6 +253,7 @@ class VectorStore:
                 "parent_topics": seg_enrichment.get("parent_topics", []),
                 "parent_conditions": seg_enrichment.get("parent_conditions", []),
                 "specific_condition_ids": seg_enrichment.get("specific_condition_ids", []),
+                "scripture_ids": seg_enrichment.get("scripture_ids", []),
             })
 
         return results

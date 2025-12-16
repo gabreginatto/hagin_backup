@@ -1,7 +1,10 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import type { BibleBook } from '../../types/home'
 import { bibleBooks } from '../../data/mockData'
 import './ScriptureDrawer.css'
+
+// Scripture stats type: { "John": { "3": 277, "14": 791 }, ... }
+type ScriptureStats = Record<string, Record<string, number>>
 
 interface ScriptureDrawerProps {
   isOpen: boolean
@@ -12,6 +15,32 @@ interface ScriptureDrawerProps {
 export function ScriptureDrawer({ isOpen, onClose, onSelectScripture }: ScriptureDrawerProps) {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedBook, setSelectedBook] = useState<BibleBook | null>(bibleBooks.find(b => b.id === 'john') || null)
+  const [stats, setStats] = useState<ScriptureStats>({})
+
+  // Load scripture stats on mount
+  useEffect(() => {
+    fetch('/scripture_stats.json')
+      .then(res => res.json())
+      .then(data => setStats(data))
+      .catch(err => console.error('Failed to load scripture stats:', err))
+  }, [])
+
+  // Get total count for a book
+  const getBookTotal = (abbrev: string): number => {
+    const bookStats = stats[abbrev]
+    if (!bookStats) return 0
+    return Object.values(bookStats).reduce((sum, count) => sum + count, 0)
+  }
+
+  // Get count for a specific chapter
+  const getChapterCount = (abbrev: string, chapter: number): number => {
+    return stats[abbrev]?.[String(chapter)] || 0
+  }
+
+  // Check if book has any content
+  const bookHasContent = (abbrev: string): boolean => {
+    return getBookTotal(abbrev) > 0
+  }
 
   // Filter books based on search query
   const filteredBooks = useMemo(() => {
@@ -44,6 +73,14 @@ export function ScriptureDrawer({ isOpen, onClose, onSelectScripture }: Scriptur
   const chapters = selectedBook
     ? Array.from({ length: selectedBook.chapters }, (_, i) => i + 1)
     : []
+
+  // Format large numbers (e.g., 1234 -> "1.2k")
+  const formatCount = (count: number): string => {
+    if (count >= 1000) {
+      return (count / 1000).toFixed(1).replace(/\.0$/, '') + 'k'
+    }
+    return String(count)
+  }
 
   return (
     <>
@@ -92,6 +129,8 @@ export function ScriptureDrawer({ isOpen, onClose, onSelectScripture }: Scriptur
               const isSelected = selectedBook?.id === book.id
               const isFirstNewTestament = book.testament === 'new' &&
                 (index === 0 || filteredBooks[index - 1]?.testament === 'old')
+              const hasContent = bookHasContent(book.abbrev)
+              const bookTotal = getBookTotal(book.abbrev)
 
               return (
                 <div key={book.id}>
@@ -106,11 +145,14 @@ export function ScriptureDrawer({ isOpen, onClose, onSelectScripture }: Scriptur
                     </div>
                   )}
                   <button
-                    className={`scripture-book-btn ${isSelected ? 'selected' : ''}`}
+                    className={`scripture-book-btn ${isSelected ? 'selected' : ''} ${!hasContent ? 'no-content' : ''}`}
                     onClick={() => handleBookSelect(book)}
                   >
                     {isSelected && <div className="book-indicator" />}
                     <span className={isSelected ? 'font-medium' : ''}>{book.name}</span>
+                    {hasContent && (
+                      <span className="book-count">{formatCount(bookTotal)}</span>
+                    )}
                   </button>
                 </div>
               )
@@ -123,18 +165,31 @@ export function ScriptureDrawer({ isOpen, onClose, onSelectScripture }: Scriptur
               <>
                 <div className="chapters-header">
                   <h2>{selectedBook.name}</h2>
+                  {getBookTotal(selectedBook.abbrev) > 0 && (
+                    <span className="chapters-total">
+                      {getBookTotal(selectedBook.abbrev).toLocaleString()} clips
+                    </span>
+                  )}
                 </div>
                 <div className="chapters-grid-container">
                   <div className="chapters-grid">
-                    {chapters.map(chapter => (
-                      <button
-                        key={chapter}
-                        className="chapter-btn"
-                        onClick={() => handleChapterSelect(chapter)}
-                      >
-                        {chapter}
-                      </button>
-                    ))}
+                    {chapters.map(chapter => {
+                      const count = getChapterCount(selectedBook.abbrev, chapter)
+                      const hasContent = count > 0
+                      return (
+                        <button
+                          key={chapter}
+                          className={`chapter-btn ${hasContent ? 'has-content' : 'no-content'}`}
+                          onClick={() => handleChapterSelect(chapter)}
+                          title={hasContent ? `${count} clips` : 'No clips'}
+                        >
+                          <span className="chapter-number">{chapter}</span>
+                          {hasContent && (
+                            <span className="chapter-count">{count}</span>
+                          )}
+                        </button>
+                      )
+                    })}
                   </div>
                 </div>
               </>
