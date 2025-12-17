@@ -731,7 +731,6 @@
   min-height: 100%;
   position: relative;
   padding-bottom: 90px;
-  /* Space for floating player */
 }
 
 .favorites-player-dock {
@@ -761,6 +760,16 @@
 .app.home-view .app-main {
   padding: 0;
   /* HomePage has its own header and padding */
+}
+
+.app.favorites-view .app-main {
+  padding-top: 70px;
+  /* Reduced top padding for favorites - sticky header handles the rest */
+}
+
+.app.library-view .app-main {
+  padding-top: 70px;
+  /* Match favorites exactly */
 }
 
 .home-container {

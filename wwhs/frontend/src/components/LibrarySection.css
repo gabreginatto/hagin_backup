@@ -28,6 +28,23 @@
 }
 
 /* ==========================================================================
+   STICKY HEADER - Search + Title (Matches FavoritesSection)
+   ========================================================================== */
+
+.library-sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--lib-bg);
+  padding-top: 8px;
+  padding-bottom: 8px;
+  margin-left: -1rem;
+  margin-right: -1rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* ==========================================================================
    SEARCH BAR - Rounded Dark Input (Matches FavoritesSection)
    ========================================================================== */
 
@@ -39,7 +56,7 @@
   border: none;
   border-radius: 16px;
   padding: 14px 18px;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
   transition: box-shadow 0.2s ease, background 0.2s ease;
 }
 
@@ -99,7 +116,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-top: 12px;
+  margin-bottom: 0;
+  padding-bottom: 12px;
 }
 
 .library-header h2 {
