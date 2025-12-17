@@ -94,6 +94,19 @@ export function ScriptureDrawer({ isOpen, onClose, onSelectScripture }: Scriptur
           <div className="drawer-handle" />
         </div>
 
+        {/* Header */}
+        <div className="drawer-header">
+          <div className="drawer-header-text">
+            <h2 className="drawer-title">Browse Scripture</h2>
+            <p className="drawer-subtitle">Find teachings by Bible reference.</p>
+          </div>
+          <button className="drawer-close-btn" onClick={onClose} aria-label="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
+              <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
+
         {/* Search bar */}
         <div className="scripture-search-container">
           <div className="scripture-search">

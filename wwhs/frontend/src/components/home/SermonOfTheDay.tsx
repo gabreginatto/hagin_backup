@@ -46,6 +46,14 @@ export function SermonOfTheDay({ sermons }: SermonOfTheDayProps) {
     setCurrentIndex(index)
   }
 
+  const goToPrev = () => {
+    setCurrentIndex(prev => (prev - 1 + sermons.length) % sermons.length)
+  }
+
+  const goToNext = () => {
+    setCurrentIndex(prev => (prev + 1) % sermons.length)
+  }
+
   if (!currentSermon) return null
 
   return (
@@ -98,6 +106,30 @@ export function SermonOfTheDay({ sermons }: SermonOfTheDayProps) {
             </div>
           </div>
         </div>
+
+        {/* Navigation arrows */}
+        {sermons.length > 1 && (
+          <>
+            <button
+              className="sermon-nav-btn sermon-nav-prev"
+              onClick={goToPrev}
+              aria-label="Previous sermon"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
+                <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <button
+              className="sermon-nav-btn sermon-nav-next"
+              onClick={goToNext}
+              aria-label="Next sermon"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
+                <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </>
+        )}
 
         {/* Carousel dots */}
         {sermons.length > 1 && (

@@ -5,7 +5,8 @@
   padding: 0;
 }
 
-.sermon-card {
+/* Scope all sermon-card styles to sermon-of-day to prevent bleeding into Favorites */
+.sermon-of-day .sermon-card {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -17,7 +18,7 @@
 }
 
 /* Animated gradient background */
-.sermon-card-bg {
+.sermon-of-day .sermon-card-bg {
   position: absolute;
   inset: 0;
   background: linear-gradient(
@@ -42,7 +43,7 @@
 }
 
 /* Waveform texture overlay */
-.sermon-card-texture {
+.sermon-of-day .sermon-card-texture {
   position: absolute;
   inset: 0;
   background-image:
@@ -58,7 +59,7 @@
 }
 
 /* Ambient glow effects */
-.sermon-card::before {
+.sermon-of-day .sermon-card::before {
   content: '';
   position: absolute;
   top: -50%;
@@ -73,7 +74,7 @@
   pointer-events: none;
 }
 
-.sermon-card::after {
+.sermon-of-day .sermon-card::after {
   content: '';
   position: absolute;
   bottom: -30%;
@@ -89,7 +90,7 @@
 }
 
 /* Content layer */
-.sermon-card-content {
+.sermon-of-day .sermon-card-content {
   position: relative;
   z-index: 10;
   height: 100%;
@@ -100,12 +101,12 @@
 }
 
 /* Header with badge */
-.sermon-card-header {
+.sermon-of-day .sermon-card-header {
   display: flex;
   align-items: flex-start;
 }
 
-.sermon-badge {
+.sermon-of-day .sermon-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -122,7 +123,7 @@
   color: rgba(199, 210, 254, 0.9);
 }
 
-.sermon-badge-dot {
+.sermon-of-day .sermon-badge-dot {
   width: 6px;
   height: 6px;
   background: var(--accent);
@@ -142,7 +143,7 @@
 }
 
 /* Body */
-.sermon-card-body {
+.sermon-of-day .sermon-card-body {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -150,7 +151,7 @@
   padding: 16px 0;
 }
 
-.sermon-title {
+.sermon-of-day .sermon-title {
   margin: 0 0 8px;
   font-size: 22px;
   font-weight: 700;
@@ -163,7 +164,7 @@
   overflow: hidden;
 }
 
-.sermon-description {
+.sermon-of-day .sermon-description {
   margin: 0;
   font-size: 13px;
   font-weight: 400;
@@ -176,13 +177,13 @@
 }
 
 /* Footer with play button and meta */
-.sermon-card-footer {
+.sermon-of-day .sermon-card-footer {
   display: flex;
   align-items: center;
   gap: 16px;
 }
 
-.sermon-play-btn {
+.sermon-of-day .sermon-play-btn {
   position: relative;
   width: 56px;
   height: 56px;
@@ -200,29 +201,29 @@
     0 0 0 0 rgba(10, 132, 255, 0.3);
 }
 
-.sermon-play-btn:hover:not(:disabled) {
+.sermon-of-day .sermon-play-btn:hover:not(:disabled) {
   transform: scale(1.05);
   box-shadow:
     0 6px 28px rgba(10, 132, 255, 0.5),
     0 0 0 4px rgba(10, 132, 255, 0.15);
 }
 
-.sermon-play-btn:active:not(:disabled) {
+.sermon-of-day .sermon-play-btn:active:not(:disabled) {
   transform: scale(0.98);
 }
 
-.sermon-play-btn:disabled {
+.sermon-of-day .sermon-play-btn:disabled {
   opacity: 0.7;
   cursor: not-allowed;
 }
 
-.sermon-play-btn svg {
+.sermon-of-day .sermon-play-btn svg {
   width: 28px;
   height: 28px;
   margin-left: 3px; /* Visual centering for play icon */
 }
 
-.sermon-play-btn.playing {
+.sermon-of-day .sermon-play-btn.playing {
   animation: playing-pulse 2s ease-in-out infinite;
 }
 
@@ -240,7 +241,7 @@
 }
 
 /* Loading spinner */
-.sermon-play-spinner {
+.sermon-of-day .sermon-play-spinner {
   width: 24px;
   height: 24px;
   border: 2px solid rgba(255, 255, 255, 0.3);
@@ -256,29 +257,29 @@
 }
 
 /* Equalizer for playing state */
-.sermon-equalizer {
+.sermon-of-day .sermon-equalizer {
   display: flex;
   align-items: flex-end;
   gap: 3px;
   height: 20px;
 }
 
-.sermon-equalizer span {
+.sermon-of-day .sermon-equalizer span {
   width: 4px;
   background: #fff;
   border-radius: 2px;
   animation: equalizer 0.8s ease-in-out infinite;
 }
 
-.sermon-equalizer span:nth-child(1) {
+.sermon-of-day .sermon-equalizer span:nth-child(1) {
   animation-delay: 0s;
 }
 
-.sermon-equalizer span:nth-child(2) {
+.sermon-of-day .sermon-equalizer span:nth-child(2) {
   animation-delay: 0.2s;
 }
 
-.sermon-equalizer span:nth-child(3) {
+.sermon-of-day .sermon-equalizer span:nth-child(3) {
   animation-delay: 0.4s;
 }
 
@@ -292,26 +293,26 @@
 }
 
 /* Meta info */
-.sermon-meta {
+.sermon-of-day .sermon-meta {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.sermon-duration {
+.sermon-of-day .sermon-duration {
   font-size: 14px;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.8);
 }
 
-.sermon-topic {
+.sermon-of-day .sermon-topic {
   font-size: 12px;
   font-weight: 500;
   color: rgba(139, 92, 246, 0.9);
 }
 
 /* Carousel dots */
-.sermon-carousel-dots {
+.sermon-of-day .sermon-carousel-dots {
   position: absolute;
   bottom: 16px;
   left: 50%;
@@ -321,7 +322,7 @@
   z-index: 20;
 }
 
-.sermon-dot {
+.sermon-of-day .sermon-dot {
   width: 6px;
   height: 6px;
   border: none;
@@ -332,12 +333,54 @@
   transition: all 0.3s ease;
 }
 
-.sermon-dot.active {
+.sermon-of-day .sermon-dot.active {
   background: #fff;
   width: 18px;
   border-radius: 3px;
 }
 
-.sermon-dot:hover:not(.active) {
+.sermon-of-day .sermon-dot:hover:not(.active) {
   background: rgba(255, 255, 255, 0.5);
+}
+
+/* Navigation arrows */
+.sermon-of-day .sermon-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.2);
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  transition: all 0.2s ease;
+}
+
+.sermon-of-day .sermon-nav-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sermon-of-day .sermon-nav-btn:hover {
+  background: rgba(0, 0, 0, 0.4);
+  color: rgba(255, 255, 255, 0.9);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.sermon-of-day .sermon-nav-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.sermon-of-day .sermon-nav-prev {
+  left: 4px;
+}
+
+.sermon-of-day .sermon-nav-next {
+  right: 4px;
 }

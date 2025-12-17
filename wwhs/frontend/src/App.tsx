@@ -473,7 +473,11 @@ function AppContent() {
                   {!chatHidden && turn.deepDiveAnswer && (
                     <div className="deep-dive-answer">
                       <div className="deep-dive-label">Expanded Answer</div>
-                      <p>{turn.deepDiveAnswer}</p>
+                      <AnswerText
+                        text={turn.deepDiveAnswer}
+                        results={turn.results}
+                        onSourceClick={handleSourceClick}
+                      />
                     </div>
                   )}
 
