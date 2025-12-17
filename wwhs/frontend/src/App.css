@@ -19,7 +19,7 @@
   left: 0;
   right: 0;
   z-index: 50;
-  padding: calc(var(--safe-area-top) + 12px) 24px 12px;
+  padding: calc(var(--safe-area-top, 20px) + 12px) 20px 12px;
   background: rgba(0, 0, 0, 0.8);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -81,8 +81,8 @@
 
 /* Chat Toggle Button - in filter row, styled like nav buttons */
 .chat-toggle-btn {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -108,13 +108,13 @@
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
 
 /* New Chat Button */
 .new-chat-btn {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -137,8 +137,8 @@
 
 /* Library Nav Button */
 .library-nav-btn {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -160,8 +160,8 @@
 
 /* Favorites Nav Button */
 .favorites-nav-btn {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -201,8 +201,8 @@
 
 /* Profile Nav Button */
 .profile-nav-btn {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -233,21 +233,25 @@
 }
 
 .app-title {
-  font-size: 2rem;
-  /* Big but fits */
+  margin: 0;
+  font-size: 26px;
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   color: var(--text-white);
+  background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.85) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   line-height: 1;
-  margin-bottom: 4px;
 }
 
 .app-subtitle {
-  font-size: 0.8rem;
+  font-size: 0.65rem;
   font-weight: 500;
   color: var(--text-gray);
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  margin-top: 2px;
 }
 
 /* Hide header elements when scrolling? (Optional, skipping for simplicity but keeping structure) */
