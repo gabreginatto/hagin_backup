@@ -9,8 +9,10 @@ import { LibrarySection } from './components/LibrarySection'
 import { GlobalAudioPlayer } from './components/GlobalAudioPlayer'
 import { UserProfile } from './components/UserProfile'
 import { HomePage } from './components/home/HomePage'
+import { ChatHistoryDrawer } from './components/ChatHistoryDrawer'
 import { useFavorites } from './hooks/useFavorites'
 import { useRecentQueries } from './hooks/useRecentQueries'
+import { useChatHistory } from './hooks/useChatHistory'
 import { AudioProvider, useAudio } from './hooks/useAudio'
 import { AuthProvider, useAuth } from './contexts/AuthContext'
 import { searchApi, getAudioUrl } from './api'
@@ -44,8 +46,10 @@ function AppContent() {
   const [expandedResults, setExpandedResults] = useState<string | null>(null)
   const { favorites, addFavorite, removeFavorite, isFavorite, isAnswerSaved, getAnswerFavoriteId } = useFavorites()
   const { recentQueries, saveQuery } = useRecentQueries()
+  const { chats, currentChatId, loadChat, deleteChat, startNewChat, updateCurrentChat } = useChatHistory()
   const { user } = useAuth()
   const { play } = useAudio()
+  const [showChatHistory, setShowChatHistory] = useState(false)
   const [forcePlayerExpanded, setForcePlayerExpanded] = useState(false)
   const [searchFilter, setSearchFilter] = useState<{ type: string; value: string; label: string } | null>(null)
   const [chatHidden, setChatHidden] = useState(false)
@@ -114,6 +118,13 @@ function AppContent() {
       doSearch()
     }
   }, [pendingAutoSearch, viewMode])
+
+  // Auto-save conversation to chat history
+  useEffect(() => {
+    if (conversation.length > 0 && viewMode === 'search') {
+      updateCurrentChat(conversation)
+    }
+  }, [conversation, viewMode, updateCurrentChat])
 
   const queryHistory = conversation.map(turn => turn.query)
 
@@ -236,10 +247,13 @@ function AppContent() {
   }, [play])
 
   const handleClearContext = useCallback(() => {
+    startNewChat()
     setConversation([])
     setError(null)
     setExpandedResults(null)
-  }, [])
+    setSearchFilter(null) // Clear any active filter for a clean slate
+    setChatHidden(false)
+  }, [startNewChat])
 
   // Handle player expansion changes
   const handlePlayerExpandedChange = useCallback((expanded: boolean) => {
@@ -251,19 +265,44 @@ function AppContent() {
 
   // Handle search with filter from drawers - immediately triggers search with chat hidden
   const handleSearchWithFilter = useCallback((filter: { type: string; value: string; label: string }) => {
+    startNewChat() // Create a new chat for each filter search
+    setConversation([]) // Clear old conversation to prevent auto-save with stale data
     setSearchFilter(filter)
     setViewMode('search')
     // Trigger auto-search via useEffect
     setPendingAutoSearch(filter.label)
-  }, [])
+  }, [startNewChat])
 
   // Clear the search filter
   const handleFilterClear = useCallback(() => {
     setSearchFilter(null)
   }, [])
 
+  // Chat history handlers
+  const handleLoadChat = useCallback((chatId: string) => {
+    const turns = loadChat(chatId)
+    if (turns) {
+      setConversation(turns)
+      setSearchFilter(null) // Clear filter when loading a previous chat
+      setShowChatHistory(false)
+      setViewMode('search')
+      setChatHidden(false)
+    }
+  }, [loadChat])
+
+  const handleNewChatFromDrawer = useCallback(() => {
+    startNewChat()
+    setConversation([])
+    setSearchFilter(null) // Clear any active filter for a clean slate
+    setChatHidden(false)
+    setShowChatHistory(false)
+    setViewMode('search')
+  }, [startNewChat])
+
   // Handle type-ahead topic/condition selection - sets filter and triggers search
   const handleTopicSelect = useCallback((topic: TopicSuggestion) => {
+    startNewChat() // Create a new chat for each topic selection
+    setConversation([]) // Clear old conversation to prevent auto-save with stale data
     const filter = {
       type: topic.type || 'topic',
       value: topic.id,
@@ -272,21 +311,32 @@ function AppContent() {
     setSearchFilter(filter)
     // Trigger topic-only search
     setPendingAutoSearch(topic.displayName)
-  }, [])
+  }, [startNewChat])
 
   return (
-    <div className={`app ${viewMode === 'home' ? 'home-view' : ''}`}>
+    <div className={`app ${viewMode === 'home' ? 'home-view' : ''} ${viewMode === 'favorites' ? 'favorites-view' : ''} ${viewMode === 'library' ? 'library-view' : ''}`}>
       {viewMode !== 'home' && (
       <header className="app-header">
         <div className="header-content">
-          <h1 className="app-title" onClick={() => setViewMode('home')} style={{ cursor: 'pointer' }}>WWHS</h1>
+          <h1 className="app-title" onClick={() => setShowChatHistory(true)} style={{ cursor: 'pointer' }}>WWHS</h1>
           <p className="app-subtitle">{viewMode === 'favorites' ? 'Wisdom Archive' : 'WHAT WOULD HAGIN SAY'}</p>
         </div>
         <div className="header-actions">
+          {/* Home Button */}
+          <button
+            className="home-nav-btn"
+            onClick={() => setViewMode('home')}
+            title="Home"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" strokeLinecap="round" strokeLinejoin="round" />
+              <polyline points="9 22 9 12 15 12 15 22" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
           {/* Library Button */}
           <button
             className={`library-nav-btn ${viewMode === 'library' ? 'active' : ''}`}
-            onClick={() => setViewMode(viewMode === 'library' ? 'search' : 'library')}
+            onClick={() => setViewMode(viewMode === 'library' ? 'home' : 'library')}
             title="Library"
           >
             <svg viewBox="0 0 24 24" fill={viewMode === 'library' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" width="20" height="20">
@@ -294,21 +344,9 @@ function AppContent() {
               <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
             </svg>
           </button>
-          {/* New Chat Button - only show when there's a conversation */}
-          {conversation.length > 0 && viewMode === 'search' && (
-            <button
-              className="new-chat-btn"
-              onClick={handleClearContext}
-              title="New Chat"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
-                <path d="M12 5v14M5 12h14" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          )}
           <button
             className={`favorites-nav-btn ${viewMode === 'favorites' ? 'active' : ''}`}
-            onClick={() => setViewMode(viewMode === 'favorites' ? 'search' : 'favorites')}
+            onClick={() => setViewMode(viewMode === 'favorites' ? 'home' : 'favorites')}
           >
             <svg viewBox="0 0 24 24" fill={viewMode === 'favorites' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" width="20" height="20">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
@@ -317,7 +355,7 @@ function AppContent() {
           </button>
           <button
             className={`profile-nav-btn ${viewMode === 'profile' ? 'active' : ''}`}
-            onClick={() => setViewMode(viewMode === 'profile' ? 'search' : 'profile')}
+            onClick={() => setViewMode(viewMode === 'profile' ? 'home' : 'profile')}
           >
             {user?.photoURL ? (
               <img src={user.photoURL} alt="" className="nav-avatar" />
@@ -343,25 +381,36 @@ function AppContent() {
             ) : (
               <div />
             )}
-            {/* Chat Visibility Toggle */}
+            {/* Action buttons - New Chat and Chat Toggle */}
             {conversation.length > 0 && (
-              <button
-                className={`chat-toggle-btn ${chatHidden ? 'hidden-mode' : ''}`}
-                onClick={() => setChatHidden(!chatHidden)}
-                title={chatHidden ? 'Show Chat' : 'Hide Chat'}
-              >
-                {chatHidden ? (
+              <div className="header-filter-actions">
+                <button
+                  className="new-chat-btn"
+                  onClick={handleClearContext}
+                  title="New Chat"
+                >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" strokeLinecap="round" strokeLinejoin="round" />
-                    <line x1="9" y1="10" x2="15" y2="10" strokeLinecap="round" />
+                    <path d="M12 5v14M5 12h14" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                ) : (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" strokeLinecap="round" strokeLinejoin="round" />
-                    <line x1="3" y1="3" x2="21" y2="21" strokeLinecap="round" />
-                  </svg>
-                )}
-              </button>
+                </button>
+                <button
+                  className={`chat-toggle-btn ${chatHidden ? 'hidden-mode' : ''}`}
+                  onClick={() => setChatHidden(!chatHidden)}
+                  title={chatHidden ? 'Show Chat' : 'Hide Chat'}
+                >
+                  {chatHidden ? (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" strokeLinecap="round" strokeLinejoin="round" />
+                      <line x1="9" y1="10" x2="15" y2="10" strokeLinecap="round" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" strokeLinecap="round" strokeLinejoin="round" />
+                      <line x1="3" y1="3" x2="21" y2="21" strokeLinecap="round" />
+                    </svg>
+                  )}
+                </button>
+              </div>
             )}
           </div>
         )}
@@ -373,9 +422,8 @@ function AppContent() {
           <div className="home-container">
             <HomePage
               setViewMode={setViewMode}
-              hasConversation={conversation.length > 0}
-              onNewChat={handleClearContext}
               onSearchWithFilter={handleSearchWithFilter}
+              onOpenChatHistory={() => setShowChatHistory(true)}
             />
             <div className="home-player-dock">
               <GlobalAudioPlayer forceExpanded={forcePlayerExpanded} onExpandedChange={handlePlayerExpandedChange} />
@@ -602,6 +650,17 @@ function AppContent() {
       <footer className="app-footer">
         <p>Powered by faith and vectors</p>
       </footer>
+
+      {/* Chat History Drawer */}
+      <ChatHistoryDrawer
+        isOpen={showChatHistory}
+        onClose={() => setShowChatHistory(false)}
+        chats={chats}
+        currentChatId={currentChatId}
+        onSelectChat={handleLoadChat}
+        onDeleteChat={deleteChat}
+        onNewChat={handleNewChatFromDrawer}
+      />
     </div >
   )
 }

@@ -23,12 +23,11 @@ interface SearchFilter {
 
 interface HomePageProps {
   setViewMode: (mode: ViewMode) => void
-  hasConversation?: boolean
-  onNewChat?: () => void
   onSearchWithFilter?: (filter: SearchFilter) => void
+  onOpenChatHistory?: () => void
 }
 
-export function HomePage({ setViewMode, hasConversation, onNewChat, onSearchWithFilter }: HomePageProps) {
+export function HomePage({ setViewMode, onSearchWithFilter, onOpenChatHistory }: HomePageProps) {
   const { user } = useAuth()
   const { getInProgress } = usePlaybackHistory()
   const { favorites } = useFavorites()
@@ -110,20 +109,8 @@ export function HomePage({ setViewMode, hasConversation, onNewChat, onSearchWith
     <div className="home-page">
       {/* Header */}
       <header className="home-header">
-        <h1 className="home-logo">WWHS</h1>
+        <h1 className="home-logo" onClick={onOpenChatHistory} style={{ cursor: 'pointer' }}>WWHS</h1>
         <div className="home-header-actions">
-          {/* New Chat Button - only show when there's a conversation */}
-          {hasConversation && onNewChat && (
-            <button
-              className="home-nav-btn"
-              onClick={onNewChat}
-              title="New Chat"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
-                <path d="M12 5v14M5 12h14" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          )}
           {/* Library Button */}
           <button
             className="home-nav-btn"

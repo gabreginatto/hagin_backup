@@ -1,0 +1,407 @@
+/* ChatHistoryDrawer - Slide-up drawer matching app aesthetic */
+
+/* Backdrop */
+.chat-history-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 200;
+  animation: chatHistoryFadeIn 0.2s ease-out;
+}
+
+@keyframes chatHistoryFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Drawer panel - Bottom slide-up like TestimoniesDrawer */
+.chat-history-drawer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 85vh;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--surface-secondary, #1a1a1a);
+  border-radius: 24px 24px 0 0;
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  animation: chatHistorySlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    0 -8px 40px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+@keyframes chatHistorySlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Drag handle */
+.chat-history-handle-container {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 8px;
+  cursor: grab;
+}
+
+.chat-history-handle {
+  width: 40px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+/* Header */
+.chat-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 8px 20px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.chat-history-header-text {
+  flex: 1;
+}
+
+.chat-history-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-white, #fff);
+  letter-spacing: -0.02em;
+}
+
+.chat-history-subtitle {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--text-gray, #8E8E93);
+  font-weight: 500;
+}
+
+.chat-history-close-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  border-radius: 50%;
+  color: var(--text-gray, #8E8E93);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-left: 12px;
+  flex-shrink: 0;
+}
+
+.chat-history-close-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-white, #fff);
+}
+
+.chat-history-close-btn:active {
+  transform: scale(0.95);
+}
+
+.chat-history-close-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* New Chat Button - Prominent action */
+.chat-history-new-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: calc(100% - 32px);
+  margin: 16px 16px 8px;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(99, 102, 241, 0.15) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 16px;
+  color: #60a5fa;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chat-history-new-btn:hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.3) 0%, rgba(99, 102, 241, 0.25) 100%);
+  border-color: rgba(59, 130, 246, 0.5);
+  transform: translateY(-1px);
+}
+
+.chat-history-new-btn:active {
+  transform: scale(0.98);
+}
+
+.chat-history-new-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Chat list */
+.chat-history-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 16px;
+  padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Hide scrollbar but keep functionality */
+.chat-history-list::-webkit-scrollbar {
+  display: none;
+}
+
+.chat-history-list {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Time group label */
+.chat-history-time-group {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dark-gray, #48484A);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 4px 6px;
+  margin-top: 4px;
+}
+
+.chat-history-time-group:first-child {
+  margin-top: 0;
+  padding-top: 8px;
+}
+
+/* Chat item wrapper for swipe */
+.chat-item-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+/* Delete background (for swipe) - Hidden */
+.chat-item-delete-bg {
+  display: none;
+}
+
+/* Chat item card */
+.chat-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.chat-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.chat-item:active {
+  transform: scale(0.98);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.chat-item.active {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.25);
+}
+
+.chat-item.active:hover {
+  background: rgba(59, 130, 246, 0.18);
+}
+
+/* Chat icon */
+.chat-item-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.chat-item:hover .chat-item-icon {
+  transform: scale(1.05);
+}
+
+.chat-item-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Icon color variants based on chat type */
+.chat-item-icon.topic {
+  background: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+}
+
+.chat-item-icon.scripture {
+  background: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+}
+
+.chat-item-icon.testimony {
+  background: rgba(168, 85, 247, 0.2);
+  color: #a855f7;
+}
+
+.chat-item-icon.search {
+  background: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+/* Chat content */
+.chat-item-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chat-item-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-white, #fff);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.chat-item-preview {
+  font-size: 13px;
+  color: var(--text-gray, #8E8E93);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* Meta info badge */
+.chat-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.chat-item-time {
+  font-size: 12px;
+  color: var(--text-dark-gray, #636366);
+  font-weight: 500;
+}
+
+.chat-item-count {
+  font-size: 11px;
+  color: var(--text-dark-gray, #636366);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* Delete button - bottom right corner, always visible with red icon */
+.chat-item-delete-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 69, 58, 0.1);
+  border: none;
+  border-radius: 8px;
+  color: #ff6b6b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chat-item-delete-btn:hover {
+  background: rgba(255, 69, 58, 0.25);
+  color: #ff453a;
+}
+
+.chat-item-delete-btn:active {
+  transform: scale(0.9);
+  background: rgba(255, 69, 58, 0.35);
+  color: #ff453a;
+}
+
+.chat-item-delete-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Empty state */
+.chat-history-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 32px;
+  text-align: center;
+}
+
+.chat-history-empty-icon {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 20px;
+  color: var(--text-dark-gray, #48484A);
+  opacity: 0.4;
+}
+
+.chat-history-empty-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-gray, #8E8E93);
+  margin: 0 0 10px;
+}
+
+.chat-history-empty-text {
+  font-size: 14px;
+  color: var(--text-dark-gray, #636366);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Mobile optimizations */
+@media (max-width: 480px) {
+  .chat-history-drawer {
+    max-width: none;
+  }
+}

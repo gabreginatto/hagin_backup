@@ -104,6 +104,13 @@
   color: var(--accent);
 }
 
+/* Filter row actions container - groups New Chat and Chat Toggle */
+.header-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 /* Header Actions Container */
 .header-actions {
   display: flex;
@@ -133,6 +140,26 @@
 
 .new-chat-btn:active {
   transform: scale(0.95);
+}
+
+/* Home Nav Button */
+.home-nav-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--text-gray);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.home-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-white);
 }
 
 /* Library Nav Button */
