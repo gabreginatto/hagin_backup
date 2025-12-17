@@ -125,7 +125,13 @@ function AppContent() {
 
   const handleSearch = useCallback(async (query: string, deepDive: boolean = false, topicOnly: boolean = false, topicLabel?: string) => {
     // For topic-only search, use the topic as the query
-    const actualQuery = topicOnly && topicLabel ? `Tell me about ${topicLabel}` : query
+    let actualQuery = topicOnly && topicLabel ? `Tell me about ${topicLabel}` : query
+
+    // If there's a search filter, combine it with the query
+    if (searchFilter && query.trim() && !topicOnly) {
+      actualQuery = `${query} about ${searchFilter.label}`
+    }
+
     if (!actualQuery.trim()) return
 
     setLoading(true)
@@ -163,7 +169,7 @@ function AppContent() {
     } finally {
       setLoading(false)
     }
-  }, [queryHistory, saveQuery])
+  }, [queryHistory, saveQuery, searchFilter])
 
   const handleSuggestionClick = useCallback(async (suggestion: string, isExpand: boolean, originalQuery: string, turnId?: string) => {
     if (isExpand && turnId) {
