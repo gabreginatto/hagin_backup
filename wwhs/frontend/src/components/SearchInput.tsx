@@ -10,24 +10,31 @@ interface SearchFilter {
 
 interface SearchInputProps {
   onSearch: (query: string) => void
+  onTopicOnlySearch?: (topicLabel: string) => void
   loading: boolean
   filter?: SearchFilter | null
   onFilterClear?: () => void
   hideInlineFilter?: boolean
 }
 
-export default function SearchInput({ onSearch, loading, filter, onFilterClear, hideInlineFilter }: SearchInputProps) {
+export default function SearchInput({ onSearch, onTopicOnlySearch, loading, filter, onFilterClear, hideInlineFilter }: SearchInputProps) {
   const [query, setQuery] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
 
   const handleSearch = useCallback(() => {
-    if (query.trim() && !loading) {
+    if (loading) return
+
+    if (query.trim()) {
+      // Normal search with query
       onSearch(query.trim())
       setQuery('')
-      // Blur input to dismiss keyboard on mobile
+      inputRef.current?.blur()
+    } else if (filter && onTopicOnlySearch) {
+      // Topic-only search: filter exists but no query
+      onTopicOnlySearch(filter.label)
       inputRef.current?.blur()
     }
-  }, [query, loading, onSearch])
+  }, [query, loading, onSearch, onTopicOnlySearch, filter])
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
@@ -70,7 +77,7 @@ export default function SearchInput({ onSearch, loading, filter, onFilterClear, 
         <button
           type="button"
           className="search-button"
-          disabled={loading || !query.trim()}
+          disabled={loading || (!query.trim() && !filter)}
           onClick={handleSearch}
           aria-label="Search"
         >

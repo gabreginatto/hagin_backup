@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useEffect } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import './App.css'
 import SearchInput from './components/SearchInput'
 import ResultList from './components/ResultList'
@@ -25,6 +25,12 @@ interface ConversationTurn {
   results: SearchResult[]
   timestamp: Date
   isDeepDive?: boolean
+  // Deep dive expansion (shows before cards)
+  deepDiveAnswer?: string | null
+  deepDiveLoading?: boolean
+  // Topic-only search (no user query, just filter)
+  isTopicOnly?: boolean
+  topicLabel?: string
 }
 
 type ViewMode = 'home' | 'search' | 'favorites' | 'profile' | 'library'
@@ -39,9 +45,10 @@ function AppContent() {
   const { recentQueries, saveQuery } = useRecentQueries()
   const { user } = useAuth()
   const { play } = useAudio()
-  const conversationEndRef = useRef<HTMLDivElement>(null)
   const [forcePlayerExpanded, setForcePlayerExpanded] = useState(false)
   const [searchFilter, setSearchFilter] = useState<{ type: string; value: string; label: string } | null>(null)
+  const [chatHidden, setChatHidden] = useState(false)
+  const [pendingAutoSearch, setPendingAutoSearch] = useState<string | null>(null)
 
   // Handle shared links on app load
   useEffect(() => {
@@ -67,27 +74,69 @@ function AppContent() {
     }
   }, [play])
 
-  // Auto-scroll to bottom when new messages arrive
+  // Scroll to top when new search results arrive
   useEffect(() => {
-    if (conversationEndRef.current) {
-      conversationEndRef.current.scrollIntoView({ behavior: 'smooth' })
+    if (conversation.length > 0) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
     }
-  }, [conversation, loading])
+  }, [conversation.length])
+
+  // Handle auto-search when selecting a filter from drawers
+  useEffect(() => {
+    if (pendingAutoSearch && viewMode === 'search') {
+      const doSearch = async () => {
+        const actualQuery = `Tell me about ${pendingAutoSearch}`
+        setLoading(true)
+        setError(null)
+        try {
+          const response = await searchApi(actualQuery, [], false)
+          const newTurn: ConversationTurn = {
+            id: `turn-${Date.now()}`,
+            query: '',
+            answer: response.answer || null,
+            suggestions: response.suggestions || [],
+            results: response.top_result
+              ? [response.top_result, ...(response.similar_results || [])]
+              : response.similar_results || [],
+            timestamp: new Date(),
+            isDeepDive: false,
+            isTopicOnly: true,
+            topicLabel: pendingAutoSearch,
+          }
+          setConversation([newTurn])
+          setExpandedResults(newTurn.id)
+          setChatHidden(true)
+        } catch (err) {
+          setError(err instanceof Error ? err.message : 'Search failed')
+        } finally {
+          setLoading(false)
+          setPendingAutoSearch(null)
+        }
+      }
+      doSearch()
+    }
+  }, [pendingAutoSearch, viewMode])
 
   const queryHistory = conversation.map(turn => turn.query)
 
-  const handleSearch = useCallback(async (query: string, deepDive: boolean = false) => {
-    if (!query.trim()) return
+  const handleSearch = useCallback(async (query: string, deepDive: boolean = false, topicOnly: boolean = false, topicLabel?: string) => {
+    // For topic-only search, use the topic as the query
+    const actualQuery = topicOnly && topicLabel ? `Tell me about ${topicLabel}` : query
+    if (!actualQuery.trim()) return
 
     setLoading(true)
     setError(null)
-    saveQuery(query) // Save to recent queries
+
+    // Don't save topic-only searches to recent queries
+    if (!topicOnly) {
+      saveQuery(query)
+    }
 
     try {
-      const response = await searchApi(query, queryHistory, deepDive)
+      const response = await searchApi(actualQuery, queryHistory, deepDive)
       const newTurn: ConversationTurn = {
         id: `turn-${Date.now()}`,
-        query,
+        query: topicOnly ? '' : query, // Empty query for topic-only
         answer: response.answer || null,
         suggestions: response.suggestions || [],
         results: response.top_result
@@ -95,9 +144,16 @@ function AppContent() {
           : response.similar_results || [],
         timestamp: new Date(),
         isDeepDive: deepDive,
+        isTopicOnly: topicOnly,
+        topicLabel: topicLabel,
       }
       setConversation(prev => [...prev, newTurn])
-      setExpandedResults(newTurn.id) // Auto-expand latest results
+      setExpandedResults(newTurn.id)
+
+      // Auto-hide chat for topic-only searches
+      if (topicOnly) {
+        setChatHidden(true)
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Search failed')
     } finally {
@@ -105,15 +161,35 @@ function AppContent() {
     }
   }, [queryHistory, saveQuery])
 
-  const handleSuggestionClick = useCallback((suggestion: string, isExpand: boolean, originalQuery: string) => {
-    if (isExpand) {
-      // Re-send SAME query with deep_dive=true
-      handleSearch(originalQuery, true)
+  const handleSuggestionClick = useCallback(async (suggestion: string, isExpand: boolean, originalQuery: string, turnId?: string) => {
+    if (isExpand && turnId) {
+      // Expand on this topic - update current turn with deep dive answer (before cards)
+      // Set loading state for the turn
+      setConversation(prev => prev.map(turn =>
+        turn.id === turnId ? { ...turn, deepDiveLoading: true } : turn
+      ))
+
+      try {
+        const response = await searchApi(originalQuery, queryHistory, true)
+        // Update the turn with deep dive answer
+        setConversation(prev => prev.map(turn =>
+          turn.id === turnId ? {
+            ...turn,
+            deepDiveLoading: false,
+            deepDiveAnswer: response.answer || null
+          } : turn
+        ))
+      } catch (err) {
+        console.error('Deep dive failed:', err)
+        setConversation(prev => prev.map(turn =>
+          turn.id === turnId ? { ...turn, deepDiveLoading: false } : turn
+        ))
+      }
     } else {
       // Send suggestion as NEW query with deep_dive=false
       handleSearch(suggestion, false)
     }
-  }, [handleSearch])
+  }, [handleSearch, queryHistory])
 
   // Handle citation clicks - play audio from source
   const handleSourceClick = useCallback(async (result: SearchResult) => {
@@ -141,10 +217,12 @@ function AppContent() {
     }
   }, [])
 
-  // Handle search with filter from testimonies drawer
+  // Handle search with filter from drawers - immediately triggers search with chat hidden
   const handleSearchWithFilter = useCallback((filter: { type: string; value: string; label: string }) => {
     setSearchFilter(filter)
     setViewMode('search')
+    // Trigger auto-search via useEffect
+    setPendingAutoSearch(filter.label)
   }, [])
 
   // Clear the search filter
@@ -158,7 +236,7 @@ function AppContent() {
       <header className="app-header">
         <div className="header-content">
           <h1 className="app-title" onClick={() => setViewMode('home')} style={{ cursor: 'pointer' }}>WWHS</h1>
-          <p className="app-subtitle">{viewMode === 'favorites' ? 'Wisdom Archive' : 'What Would Hagin Say'}</p>
+          <p className="app-subtitle">{viewMode === 'favorites' ? 'Wisdom Archive' : 'WHAT WOULD HAGIN SAY'}</p>
         </div>
         <div className="header-actions">
           {/* Library Button */}
@@ -206,6 +284,43 @@ function AppContent() {
             )}
           </button>
         </div>
+        {/* Filter row - spans full width below header content */}
+        {viewMode === 'search' && (searchFilter || conversation.length > 0) && (
+          <div className="header-filter-row">
+            {searchFilter ? (
+              <span className="header-filter-chip">
+                {searchFilter.label}
+                <button className="header-chip-clear" onClick={handleFilterClear} aria-label="Clear filter">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14">
+                    <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+              </span>
+            ) : (
+              <div />
+            )}
+            {/* Chat Visibility Toggle */}
+            {conversation.length > 0 && (
+              <button
+                className={`chat-toggle-btn ${chatHidden ? 'hidden-mode' : ''}`}
+                onClick={() => setChatHidden(!chatHidden)}
+                title={chatHidden ? 'Show Chat' : 'Hide Chat'}
+              >
+                {chatHidden ? (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" strokeLinecap="round" strokeLinejoin="round" />
+                    <line x1="9" y1="10" x2="15" y2="10" strokeLinecap="round" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" strokeLinecap="round" strokeLinejoin="round" />
+                    <line x1="3" y1="3" x2="21" y2="21" strokeLinecap="round" />
+                  </svg>
+                )}
+              </button>
+            )}
+          </div>
+        )}
       </header>
       )}
 
@@ -243,20 +358,6 @@ function AppContent() {
           </div>
         ) : (
           <div className="chat-container">
-            {/* Sticky filter context bar - show when filter is active AND conversation exists */}
-            {searchFilter && conversation.length > 0 && (
-              <div className="filter-context-bar">
-                <span className="filter-context-chip">
-                  {searchFilter.label}
-                  <button className="filter-context-clear" onClick={handleFilterClear} aria-label="Clear filter">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14">
-                      <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </button>
-                </span>
-              </div>
-            )}
-
             {/* Welcome message when no conversation */}
             {conversation.length === 0 && !loading && (
               <div className="welcome-message">
@@ -285,98 +386,120 @@ function AppContent() {
             <div className="conversation-thread">
               {conversation.map((turn) => (
                 <div key={turn.id} className="conversation-turn">
-                  {/* User query bubble */}
-                  <div className="chat-bubble user-bubble">
-                    <span className="bubble-text">{turn.query}</span>
-                  </div>
+                  {/* User query bubble - hide when chatHidden */}
+                  {!chatHidden && (
+                    <div className="chat-bubble user-bubble">
+                      <span className="bubble-text">
+                        {turn.isTopicOnly && turn.topicLabel
+                          ? `What else do you want to know about ${turn.topicLabel}?`
+                          : turn.query
+                        }
+                      </span>
+                    </div>
+                  )}
 
-                  {/* AI response */}
-                  <div className="chat-bubble ai-bubble">
-                    {turn.answer && (
-                      <div className="ai-answer">
-                        <AnswerText
-                          text={turn.answer}
-                          results={turn.results}
-                          onSourceClick={handleSourceClick}
-                        />
+                  {/* AI response - hide when chatHidden */}
+                  {!chatHidden && (
+                    <div className="chat-bubble ai-bubble">
+                      {turn.answer && (
+                        <div className="ai-answer">
+                          <AnswerText
+                            text={turn.answer}
+                            results={turn.results}
+                            onSourceClick={handleSourceClick}
+                          />
 
-                        {/* Save Answer Button */}
-                        {turn.isDeepDive && (
-                          <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '8px' }}>
-                            {(() => {
-                              const saved = isAnswerSaved(turn.query)
-                              return (
-                                <button
-                                  className={`save-answer-btn ${saved ? 'saved' : ''}`}
-                                  onClick={() => {
-                                    if (saved) {
-                                      const favoriteId = getAnswerFavoriteId(turn.query)
-                                      if (favoriteId) {
-                                        removeFavorite(favoriteId)
+                          {/* Save Answer Button */}
+                          {turn.isDeepDive && (
+                            <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '8px' }}>
+                              {(() => {
+                                const saved = isAnswerSaved(turn.query)
+                                return (
+                                  <button
+                                    className={`save-answer-btn ${saved ? 'saved' : ''}`}
+                                    onClick={() => {
+                                      if (saved) {
+                                        const favoriteId = getAnswerFavoriteId(turn.query)
+                                        if (favoriteId) {
+                                          removeFavorite(favoriteId)
+                                        }
+                                      } else {
+                                        addFavorite({
+                                          type: 'answer',
+                                          text: turn.answer!,
+                                          query: turn.query,
+                                          file: 'ai_generated',
+                                          start_time: '00:00',
+                                          start_seconds: 0,
+                                          series: 'Deep Dive',
+                                          relatedResults: turn.results
+                                        })
                                       }
-                                    } else {
-                                      addFavorite({
-                                        type: 'answer',
-                                        text: turn.answer!,
-                                        query: turn.query,
-                                        file: 'ai_generated',
-                                        start_time: '00:00',
-                                        start_seconds: 0,
-                                        series: 'Deep Dive',
-                                        relatedResults: turn.results
-                                      })
-                                    }
-                                  }}
-                                  title={saved ? "Remove from saved" : "Save this answer"}
-                                >
-                                  <svg viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" width="16" height="16" style={{ marginRight: 6 }}>
-                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                                  </svg>
-                                  {saved ? 'Saved' : 'Save Answer'}
-                                </button>
-                              )
-                            })()}
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
+                                    }}
+                                    title={saved ? "Remove from saved" : "Save this answer"}
+                                  >
+                                    <svg viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" width="16" height="16" style={{ marginRight: 6 }}>
+                                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                                    </svg>
+                                    {saved ? 'Saved' : 'Save Answer'}
+                                  </button>
+                                )
+                              })()}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
 
-                  {/* Suggestion Chips - Below answer, above results */}
-                  {
-                    turn.suggestions && turn.suggestions.length > 0 && (
-                      <SuggestionChips
-                        suggestions={turn.suggestions}
-                        onSuggestionClick={(s, isExpand) => handleSuggestionClick(s, isExpand, turn.query)}
-                      />
-                    )
-                  }
+                  {/* Suggestion Chips - Below answer, above results - hide when chatHidden */}
+                  {!chatHidden && turn.suggestions && turn.suggestions.length > 0 && !turn.deepDiveAnswer && (
+                    <SuggestionChips
+                      suggestions={turn.suggestions}
+                      onSuggestionClick={(s, isExpand) => handleSuggestionClick(s, isExpand, turn.query, turn.id)}
+                    />
+                  )}
+
+                  {/* Deep Dive Answer - appears BEFORE cards when expanded */}
+                  {!chatHidden && turn.deepDiveLoading && (
+                    <div className="deep-dive-loading">
+                      <div className="typing-indicator">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </div>
+                    </div>
+                  )}
+                  {!chatHidden && turn.deepDiveAnswer && (
+                    <div className="deep-dive-answer">
+                      <div className="deep-dive-label">Expanded Answer</div>
+                      <p>{turn.deepDiveAnswer}</p>
+                    </div>
+                  )}
 
                   {/* Results - always show */}
-                  {
-                    turn.results.length > 0 && (
-                      <div className="turn-results">
-                        <ResultList
-                          results={turn.results}
-                          isFavorite={isFavorite}
-                          onToggleFavorite={(result) => {
-                            if (isFavorite(result.file, result.start_seconds)) {
-                              removeFavorite(`${result.file}_${result.start_seconds}`)
-                            } else {
-                              addFavorite({
-                                type: 'excerpt',
-                                text: result.text,
-                                file: result.file,
-                                start_time: result.start_time,
-                                start_seconds: result.start_seconds,
-                                series: result.series || result.file.replace(/\.[^/.]+$/, '')
-                              })
-                            }
-                          }}
-                        />
-                      </div>
-                    )
-                  }
+                  {turn.results.length > 0 && (
+                    <div className="turn-results">
+                      <ResultList
+                        results={turn.results}
+                        isFavorite={isFavorite}
+                        onToggleFavorite={(result) => {
+                          if (isFavorite(result.file, result.start_seconds)) {
+                            removeFavorite(`${result.file}_${result.start_seconds}`)
+                          } else {
+                            addFavorite({
+                              type: 'excerpt',
+                              text: result.text,
+                              file: result.file,
+                              start_time: result.start_time,
+                              start_seconds: result.start_seconds,
+                              series: result.series || result.file.replace(/\.[^/.]+$/, '')
+                            })
+                          }
+                        }}
+                      />
+                    </div>
+                  )}
                 </div>
               ))}
 
@@ -400,7 +523,6 @@ function AppContent() {
                 </div>
               )}
 
-              <div ref={conversationEndRef} />
             </div>
 
             {/* Fixed Footer: Global Player + Search Input */}
@@ -409,10 +531,11 @@ function AppContent() {
               <div className="chat-input-container">
                 <SearchInput
                   onSearch={handleSearch}
+                  onTopicOnlySearch={(topicLabel) => handleSearch('', false, true, topicLabel)}
                   loading={loading}
                   filter={searchFilter}
                   onFilterClear={handleFilterClear}
-                  hideInlineFilter={conversation.length > 0}
+                  hideInlineFilter={true}
                 />
               </div>
             </div>

@@ -151,10 +151,10 @@
 }
 
 .sermon-title {
-  margin: 0 0 12px;
-  font-size: 28px;
+  margin: 0 0 8px;
+  font-size: 22px;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.2;
   color: #fff;
   letter-spacing: -0.02em;
   display: -webkit-box;
@@ -165,9 +165,9 @@
 
 .sermon-description {
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.4;
   color: rgba(255, 255, 255, 0.6);
   display: -webkit-box;
   -webkit-line-clamp: 2;
