@@ -1,0 +1,7886 @@
+{
+  "suggestions": [
+    {
+      "id": "discernment_of_spirits",
+      "display_name": "Discernment of Spirits",
+      "search_variations": [
+        "discernment of spirits",
+        "spiritual discernment",
+        "discerning of spirits",
+        "discerning spirits"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 299
+    },
+    {
+      "id": "near_death_experience",
+      "display_name": "Near Death Experience",
+      "search_variations": [
+        "near death experience",
+        "out of body experience",
+        "afterlife experiences"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 162
+    },
+    {
+      "id": "divine_encounter",
+      "display_name": "Divine Encounter",
+      "search_variations": [
+        "divine encounter",
+        "divine encounters",
+        "divine intervention",
+        "divine manifestation",
+        "divine manifestations"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 139
+    },
+    {
+      "id": "biblical_interpretation",
+      "display_name": "Biblical Interpretation",
+      "search_variations": [
+        "biblical interpretation",
+        "hermeneutics",
+        "interpretation of scripture",
+        "biblical hermeneutics",
+        "interpreting scripture"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 132
+    },
+    {
+      "id": "speaking_in_tongues",
+      "display_name": "Speaking in Tongues",
+      "search_variations": [
+        "speaking in tongues",
+        "glossolalia",
+        "praying in tongues",
+        "speaking in unknown tongues",
+        "speaking in unknown languages"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 97
+    },
+    {
+      "id": "pastoral_ministry",
+      "display_name": "Pastoral Ministry",
+      "search_variations": [
+        "pastoral care",
+        "pastoral challenges",
+        "pastoral calling",
+        "pastoral support"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 86
+    },
+    {
+      "id": "prophetic_ministry",
+      "display_name": "Prophetic Ministry",
+      "search_variations": [
+        "prophetic ministry",
+        "prophetic utterance",
+        "prophetic utterances",
+        "prophetic office",
+        "gift of prophecy"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 83
+    },
+    {
+      "id": "spiritual_visions",
+      "display_name": "Spiritual Visions",
+      "search_variations": [
+        "spiritual visions",
+        "divine visions",
+        "spiritual vision",
+        "visions and revelations",
+        "heavenly vision",
+        "seeing in the spirit"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 83
+    },
+    {
+      "id": "spiritual_gifts",
+      "display_name": "Spiritual Gifts",
+      "search_variations": [
+        "spiritual gifts",
+        "understanding spiritual gifts",
+        "manifestations of the spirit",
+        "supernatural manifestations"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 81
+    },
+    {
+      "id": "deliverance_ministry",
+      "display_name": "Deliverance Ministry",
+      "search_variations": [
+        "deliverance ministry",
+        "casting out demons",
+        "demon possession",
+        "demonic possession",
+        "spiritual deliverance"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 79
+    },
+    {
+      "id": "overcoming_fear",
+      "display_name": "Overcoming Fear",
+      "search_variations": [
+        "overcoming fear",
+        "overcoming anxiety",
+        "overcoming worry",
+        "anxiety management",
+        "worry and anxiety",
+        "casting cares"
+      ],
+      "parent_category": "Faith",
+      "count": 76
+    },
+    {
+      "id": "five_fold_ministry",
+      "display_name": "Five-Fold Ministry",
+      "search_variations": [
+        "five fold ministry",
+        "apostolic ministry",
+        "apostolic office",
+        "apostolic calling"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 71
+    },
+    {
+      "id": "confession_of_faith",
+      "display_name": "Confession of Faith",
+      "search_variations": [
+        "confession of faith",
+        "declarations of faith",
+        "positive confession",
+        "declarative faith"
+      ],
+      "parent_category": "Faith",
+      "count": 67
+    },
+    {
+      "id": "renewing_the_mind",
+      "display_name": "Renewing the Mind",
+      "search_variations": [
+        "renewing the mind",
+        "mind renewal",
+        "thought control"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 67
+    },
+    {
+      "id": "power_of_words",
+      "display_name": "Power Of Words",
+      "search_variations": [
+        "power of words"
+      ],
+      "parent_category": "Faith",
+      "count": 61
+    },
+    {
+      "id": "word_of_knowledge",
+      "display_name": "Word Of Knowledge",
+      "search_variations": [
+        "word of knowledge"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 57
+    },
+    {
+      "id": "angelic_ministry",
+      "display_name": "Angelic Ministry",
+      "search_variations": [
+        "angelic ministry",
+        "angelic encounters",
+        "angelic assistance"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 52
+    },
+    {
+      "id": "church_leadership",
+      "display_name": "Church Leadership",
+      "search_variations": [
+        "church governance",
+        "church administration",
+        "church discipline"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 52
+    },
+    {
+      "id": "identity_in_christ",
+      "display_name": "Identity in Christ",
+      "search_variations": [
+        "identity in christ",
+        "freedom in christ",
+        "new creation identity"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 50
+    },
+    {
+      "id": "stewardship",
+      "display_name": "Stewardship",
+      "search_variations": [
+        "stewardship",
+        "financial stewardship",
+        "stewardship of resources"
+      ],
+      "parent_category": "Finances & Prosperity",
+      "count": 44
+    },
+    {
+      "id": "preaching_methods",
+      "display_name": "Preaching Methods",
+      "search_variations": [
+        "preaching methods",
+        "preaching style",
+        "preaching styles"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 43
+    },
+    {
+      "id": "praying_in_the_spirit",
+      "display_name": "Praying in the Spirit",
+      "search_variations": [
+        "praying in the spirit",
+        "prayer in the spirit",
+        "spirit led prayer"
+      ],
+      "parent_category": "Prayer",
+      "count": 40
+    },
+    {
+      "id": "travailing_prayer",
+      "display_name": "Travailing Prayer",
+      "search_variations": [
+        "travailing prayer",
+        "praying through",
+        "spiritual travail"
+      ],
+      "parent_category": "Prayer",
+      "count": 37
+    },
+    {
+      "id": "spiritual_birth",
+      "display_name": "Spiritual Birth",
+      "search_variations": [
+        "spiritual birth"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 37
+    },
+    {
+      "id": "spiritual_discipline",
+      "display_name": "Spiritual Discipline",
+      "search_variations": [
+        "spiritual discipline"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 35
+    },
+    {
+      "id": "manifestations_of_god",
+      "display_name": "Manifestations Of God",
+      "search_variations": [
+        "manifestations of god",
+        "supernatural manifestation",
+        "spiritual manifestations"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 34
+    },
+    {
+      "id": "gender_roles_in_church",
+      "display_name": "Gender Roles In Church",
+      "search_variations": [
+        "gender roles in church"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 34
+    },
+    {
+      "id": "divine_direction",
+      "display_name": "Divine Direction",
+      "search_variations": [
+        "divine direction",
+        "divine instruction",
+        "divine guidance"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 32
+    },
+    {
+      "id": "women_in_ministry",
+      "display_name": "Women In Ministry",
+      "search_variations": [
+        "women in ministry"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 32
+    },
+    {
+      "id": "unforgiveness",
+      "display_name": "Unforgiveness",
+      "search_variations": [
+        "unforgiveness",
+        "holding grudges"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 31
+    },
+    {
+      "id": "perseverance",
+      "display_name": "Perseverance",
+      "search_variations": [
+        "perseverance",
+        "persistence in faith",
+        "perseverance in faith"
+      ],
+      "parent_category": "Faith",
+      "count": 29
+    },
+    {
+      "id": "spiritual_laws",
+      "display_name": "Spiritual Laws",
+      "search_variations": [
+        "spiritual laws"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 29
+    },
+    {
+      "id": "false_prophecy",
+      "display_name": "False Prophecy",
+      "search_variations": [
+        "false prophecy",
+        "false prophets"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 28
+    },
+    {
+      "id": "personal_responsibility",
+      "display_name": "Personal Responsibility",
+      "search_variations": [
+        "personal responsibility",
+        "personal responsibility in faith"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 28
+    },
+    {
+      "id": "overcoming_adversity",
+      "display_name": "Overcoming Adversity",
+      "search_variations": [
+        "overcoming adversity"
+      ],
+      "parent_category": "Faith",
+      "count": 28
+    },
+    {
+      "id": "divine_empowerment",
+      "display_name": "Divine Empowerment",
+      "search_variations": [
+        "divine empowerment",
+        "preaching anointing"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 27
+    },
+    {
+      "id": "spiritual_oppression",
+      "display_name": "Spiritual Oppression",
+      "search_variations": [
+        "spiritual oppression"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 27
+    },
+    {
+      "id": "spiritual_intuition",
+      "display_name": "Spiritual Intuition",
+      "search_variations": [
+        "spiritual intuition"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 26
+    },
+    {
+      "id": "pentecostal_history",
+      "display_name": "Pentecostal History",
+      "search_variations": [
+        "pentecostal history"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 26
+    },
+    {
+      "id": "divine_revelation",
+      "display_name": "Divine Revelation",
+      "search_variations": [
+        "divine revelation",
+        "divine inspiration"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 25
+    },
+    {
+      "id": "manifestation_of_gods_glory",
+      "display_name": "Manifestation Of Gods Glory",
+      "search_variations": [
+        "manifestation of gods glory",
+        "glory of god manifestation",
+        "manifest presence of god"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 25
+    },
+    {
+      "id": "childhood_trauma",
+      "display_name": "Childhood Trauma",
+      "search_variations": [
+        "childhood trauma"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 25
+    },
+    {
+      "id": "divine_protection",
+      "display_name": "Divine Protection",
+      "search_variations": [
+        "divine protection"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 25
+    },
+    {
+      "id": "ministerial_calling",
+      "display_name": "Ministerial Calling",
+      "search_variations": [
+        "ministerial calling",
+        "apostleship"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 22
+    },
+    {
+      "id": "spiritual_maturity",
+      "display_name": "Spiritual Maturity",
+      "search_variations": [
+        "spiritual maturity"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 21
+    },
+    {
+      "id": "church_finances",
+      "display_name": "Church Finances",
+      "search_variations": [
+        "church finances"
+      ],
+      "parent_category": "Finances & Prosperity",
+      "count": 21
+    },
+    {
+      "id": "addiction_recovery",
+      "display_name": "Addiction Recovery",
+      "search_variations": [
+        "addiction recovery"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 20
+    },
+    {
+      "id": "revival_meetings",
+      "display_name": "Revival Meetings",
+      "search_variations": [
+        "revival meetings"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 20
+    },
+    {
+      "id": "divine_communication",
+      "display_name": "Divine Communication",
+      "search_variations": [
+        "divine communication",
+        "hearing gods voice"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 19
+    },
+    {
+      "id": "church_planting",
+      "display_name": "Church Planting",
+      "search_variations": [
+        "church planting"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 19
+    },
+    {
+      "id": "pentecostal_experience",
+      "display_name": "Pentecostal Experience",
+      "search_variations": [
+        "pentecostal experience"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 19
+    },
+    {
+      "id": "church_politics",
+      "display_name": "Church Politics",
+      "search_variations": [
+        "church politics"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 18
+    },
+    {
+      "id": "parenting_challenges",
+      "display_name": "Parenting Challenges",
+      "search_variations": [
+        "parenting challenges"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 18
+    },
+    {
+      "id": "church_conflict",
+      "display_name": "Church Conflict",
+      "search_variations": [
+        "church conflict",
+        "church division"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 17
+    },
+    {
+      "id": "obedience_to_divine_instruction",
+      "display_name": "Obedience To Divine Instruction",
+      "search_variations": [
+        "obedience to divine instruction",
+        "obedience to gods leading"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 17
+    },
+    {
+      "id": "origin_of_evil",
+      "display_name": "Origin Of Evil",
+      "search_variations": [
+        "origin of evil"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 17
+    },
+    {
+      "id": "divine_calling",
+      "display_name": "Divine Calling",
+      "search_variations": [
+        "divine calling"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 17
+    },
+    {
+      "id": "ministry_challenges",
+      "display_name": "Ministry Challenges",
+      "search_variations": [
+        "ministry challenges",
+        "ministerial challenges"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 16
+    },
+    {
+      "id": "sermon_preparation",
+      "display_name": "Sermon Preparation",
+      "search_variations": [
+        "sermon preparation",
+        "preaching preparation"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 16
+    },
+    {
+      "id": "spiritual_understanding",
+      "display_name": "Spiritual Understanding",
+      "search_variations": [
+        "spiritual understanding"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 16
+    },
+    {
+      "id": "obedience_to_god",
+      "display_name": "Obedience To God",
+      "search_variations": [
+        "obedience to god"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 16
+    },
+    {
+      "id": "manifestation_of_the_spirit",
+      "display_name": "Manifestation Of The Spirit",
+      "search_variations": [
+        "manifestation of the spirit",
+        "manifestations of gods power"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 15
+    },
+    {
+      "id": "fall_of_lucifer",
+      "display_name": "Fall Of Lucifer",
+      "search_variations": [
+        "fall of lucifer"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 15
+    },
+    {
+      "id": "mental_illness",
+      "display_name": "Mental Illness",
+      "search_variations": [
+        "mental illness"
+      ],
+      "parent_category": "Healing",
+      "count": 15
+    },
+    {
+      "id": "satsang",
+      "display_name": "Satsang",
+      "search_variations": [
+        "satsang"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 15
+    },
+    {
+      "id": "flesh_vs_spirit",
+      "display_name": "Flesh Vs Spirit",
+      "search_variations": [
+        "flesh vs spirit"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 14
+    },
+    {
+      "id": "spiritual_atmosphere",
+      "display_name": "Spiritual Atmosphere",
+      "search_variations": [
+        "spiritual atmosphere"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 14
+    },
+    {
+      "id": "preaching_the_gospel",
+      "display_name": "Preaching The Gospel",
+      "search_variations": [
+        "preaching the gospel"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 14
+    },
+    {
+      "id": "purpose_driven_life",
+      "display_name": "Purpose Driven Life",
+      "search_variations": [
+        "purpose driven life"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 14
+    },
+    {
+      "id": "perseverance_in_ministry",
+      "display_name": "Perseverance In Ministry",
+      "search_variations": [
+        "perseverance in ministry"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 13
+    },
+    {
+      "id": "spiritual_realms",
+      "display_name": "Spiritual Realms",
+      "search_variations": [
+        "spiritual realms"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 13
+    },
+    {
+      "id": "spiritual_edification",
+      "display_name": "Spiritual Edification",
+      "search_variations": [
+        "spiritual edification"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 12
+    },
+    {
+      "id": "glory_of_god",
+      "display_name": "Glory Of God",
+      "search_variations": [
+        "glory of god"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 12
+    },
+    {
+      "id": "dominion_mandate",
+      "display_name": "Dominion Mandate",
+      "search_variations": [
+        "dominion mandate"
+      ],
+      "parent_category": "The Believer's Authority",
+      "count": 12
+    },
+    {
+      "id": "overcoming_doubt",
+      "display_name": "Overcoming Doubt",
+      "search_variations": [
+        "overcoming doubt"
+      ],
+      "parent_category": "Faith",
+      "count": 12
+    },
+    {
+      "id": "generational_curses",
+      "display_name": "Generational Curses",
+      "search_variations": [
+        "generational curses"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 12
+    },
+    {
+      "id": "preaching_effectiveness",
+      "display_name": "Preaching Effectiveness",
+      "search_variations": [
+        "preaching effectiveness"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 12
+    },
+    {
+      "id": "spiritual_blindness",
+      "display_name": "Spiritual Blindness",
+      "search_variations": [
+        "spiritual blindness"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 12
+    },
+    {
+      "id": "relationship_with_god",
+      "display_name": "Relationship With God",
+      "search_variations": [
+        "relationship with god"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 12
+    },
+    {
+      "id": "leadership_development",
+      "display_name": "Leadership Development",
+      "search_variations": [
+        "leadership development"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 12
+    },
+    {
+      "id": "spiritual_sensitivity",
+      "display_name": "Spiritual Sensitivity",
+      "search_variations": [
+        "spiritual sensitivity"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 11
+    },
+    {
+      "id": "christian_conduct",
+      "display_name": "Christian Conduct",
+      "search_variations": [
+        "christian conduct"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 11
+    },
+    {
+      "id": "negative_confession",
+      "display_name": "Negative Confession",
+      "search_variations": [
+        "negative confession"
+      ],
+      "parent_category": "Faith",
+      "count": 11
+    },
+    {
+      "id": "possessing_promises",
+      "display_name": "Possessing Promises",
+      "search_variations": [
+        "possessing promises"
+      ],
+      "parent_category": "Faith",
+      "count": 11
+    },
+    {
+      "id": "acting_on_the_word",
+      "display_name": "Acting On The Word",
+      "search_variations": [
+        "acting on the word"
+      ],
+      "parent_category": "Faith",
+      "count": 10
+    },
+    {
+      "id": "parental_responsibility",
+      "display_name": "Parental Responsibility",
+      "search_variations": [
+        "parental responsibility"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 10
+    },
+    {
+      "id": "rhema_and_logos",
+      "display_name": "Rhema And Logos",
+      "search_variations": [
+        "rhema and logos"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 10
+    },
+    {
+      "id": "resurrection_power",
+      "display_name": "Resurrection Power",
+      "search_variations": [
+        "resurrection power"
+      ],
+      "parent_category": "The Believer's Authority",
+      "count": 10
+    },
+    {
+      "id": "waiting_on_god",
+      "display_name": "Waiting On God",
+      "search_variations": [
+        "waiting on god"
+      ],
+      "parent_category": "Prayer",
+      "count": 10
+    },
+    {
+      "id": "humility_in_ministry",
+      "display_name": "Humility In Ministry",
+      "search_variations": [
+        "humility in ministry"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 10
+    },
+    {
+      "id": "self_control",
+      "display_name": "Self Control",
+      "search_variations": [
+        "self control"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 10
+    },
+    {
+      "id": "denominational_differences",
+      "display_name": "Denominational Differences",
+      "search_variations": [
+        "denominational differences"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 10
+    },
+    {
+      "id": "prayer_effectiveness",
+      "display_name": "Prayer Effectiveness",
+      "search_variations": [
+        "prayer effectiveness"
+      ],
+      "parent_category": "Prayer",
+      "count": 10
+    },
+    {
+      "id": "spiritual_pride",
+      "display_name": "Spiritual Pride",
+      "search_variations": [
+        "spiritual pride"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 10
+    },
+    {
+      "id": "inspired_utterance",
+      "display_name": "Inspired Utterance",
+      "search_variations": [
+        "inspired utterance"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 10
+    },
+    {
+      "id": "death_and_dying",
+      "display_name": "Death And Dying",
+      "search_variations": [
+        "death and dying"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 10
+    },
+    {
+      "id": "falling_under_the_power",
+      "display_name": "Falling Under The Power",
+      "search_variations": [
+        "falling under the power"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 10
+    },
+    {
+      "id": "religious_legalism",
+      "display_name": "Religious Legalism",
+      "search_variations": [
+        "religious legalism"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 10
+    },
+    {
+      "id": "divine_timing",
+      "display_name": "Divine Timing",
+      "search_variations": [
+        "divine timing"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 10
+    },
+    {
+      "id": "interpretation_of_tongues",
+      "display_name": "Interpretation Of Tongues",
+      "search_variations": [
+        "interpretation of tongues"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 9
+    },
+    {
+      "id": "inward_witness",
+      "display_name": "Inward Witness",
+      "search_variations": [
+        "inward witness"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 9
+    },
+    {
+      "id": "intercessory_prayer",
+      "display_name": "Intercessory Prayer",
+      "search_variations": [
+        "intercessory prayer"
+      ],
+      "parent_category": "Prayer",
+      "count": 9
+    },
+    {
+      "id": "discernment_of_prophecy",
+      "display_name": "Discernment Of Prophecy",
+      "search_variations": [
+        "discernment of prophecy"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 9
+    },
+    {
+      "id": "personal_transformation",
+      "display_name": "Personal Transformation",
+      "search_variations": [
+        "personal transformation"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 9
+    },
+    {
+      "id": "media_ministry",
+      "display_name": "Media Ministry",
+      "search_variations": [
+        "media ministry"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 9
+    },
+    {
+      "id": "controlling_the_tongue",
+      "display_name": "Controlling The Tongue",
+      "search_variations": [
+        "controlling the tongue"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 9
+    },
+    {
+      "id": "anointing_transfer",
+      "display_name": "Anointing Transfer",
+      "search_variations": [
+        "anointing transfer"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 9
+    },
+    {
+      "id": "spirit_filled_life",
+      "display_name": "Spirit Filled Life",
+      "search_variations": [
+        "spirit filled life"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 9
+    },
+    {
+      "id": "familiar_spirits",
+      "display_name": "Familiar Spirits",
+      "search_variations": [
+        "familiar spirits"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 9
+    },
+    {
+      "id": "curses_and_blessings",
+      "display_name": "Curses And Blessings",
+      "search_variations": [
+        "curses and blessings"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 9
+    },
+    {
+      "id": "gender_roles_in_ministry",
+      "display_name": "Gender Roles In Ministry",
+      "search_variations": [
+        "gender roles in ministry"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 9
+    },
+    {
+      "id": "apostolic_authority",
+      "display_name": "Apostolic Authority",
+      "search_variations": [
+        "apostolic authority"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 9
+    },
+    {
+      "id": "religious_brainwashing",
+      "display_name": "Religious Brainwashing",
+      "search_variations": [
+        "religious brainwashing"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 9
+    },
+    {
+      "id": "conflict_resolution",
+      "display_name": "Conflict Resolution",
+      "search_variations": [
+        "conflict resolution"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 9
+    },
+    {
+      "id": "spirit_soul_body_distinction",
+      "display_name": "Spirit Soul Body Distinction",
+      "search_variations": [
+        "spirit soul body distinction"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 9
+    },
+    {
+      "id": "doubt_and_unbelief",
+      "display_name": "Doubt And Unbelief",
+      "search_variations": [
+        "doubt and unbelief"
+      ],
+      "parent_category": "Faith",
+      "count": 9
+    },
+    {
+      "id": "self_forgiveness",
+      "display_name": "Self Forgiveness",
+      "search_variations": [
+        "self forgiveness"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 9
+    },
+    {
+      "id": "church_history",
+      "display_name": "Church History",
+      "search_variations": [
+        "church history"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 9
+    },
+    {
+      "id": "misuse_of_spiritual_gifts",
+      "display_name": "Misuse Of Spiritual Gifts",
+      "search_variations": [
+        "misuse of spiritual gifts"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 9
+    },
+    {
+      "id": "historical_economic_conditions",
+      "display_name": "Historical Economic Conditions",
+      "search_variations": [
+        "historical economic conditions"
+      ],
+      "parent_category": "Finances & Prosperity",
+      "count": 8
+    },
+    {
+      "id": "ministerial_accountability",
+      "display_name": "Ministerial Accountability",
+      "search_variations": [
+        "ministerial accountability"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 8
+    },
+    {
+      "id": "entrepreneurship",
+      "display_name": "Entrepreneurship",
+      "search_variations": [
+        "entrepreneurship"
+      ],
+      "parent_category": "Finances & Prosperity",
+      "count": 8
+    },
+    {
+      "id": "spiritual_awakening",
+      "display_name": "Spiritual Awakening",
+      "search_variations": [
+        "spiritual awakening"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 8
+    },
+    {
+      "id": "sin_and_repentance",
+      "display_name": "Sin And Repentance",
+      "search_variations": [
+        "sin and repentance"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 8
+    },
+    {
+      "id": "holiness_standards",
+      "display_name": "Holiness Standards",
+      "search_variations": [
+        "holiness standards"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 8
+    },
+    {
+      "id": "evangelism_methods",
+      "display_name": "Evangelism Methods",
+      "search_variations": [
+        "evangelism methods"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 8
+    },
+    {
+      "id": "faith_development",
+      "display_name": "Faith Development",
+      "search_variations": [
+        "faith development"
+      ],
+      "parent_category": "Faith",
+      "count": 8
+    },
+    {
+      "id": "inner_transformation",
+      "display_name": "Inner Transformation",
+      "search_variations": [
+        "inner transformation"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 8
+    },
+    {
+      "id": "dominion_over_creation",
+      "display_name": "Dominion Over Creation",
+      "search_variations": [
+        "dominion over creation"
+      ],
+      "parent_category": "The Believer's Authority",
+      "count": 8
+    },
+    {
+      "id": "roles_in_marriage",
+      "display_name": "Roles In Marriage",
+      "search_variations": [
+        "roles in marriage"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 8
+    },
+    {
+      "id": "nature_of_man",
+      "display_name": "Nature Of Man",
+      "search_variations": [
+        "nature of man"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 8
+    },
+    {
+      "id": "spiritual_deception",
+      "display_name": "Spiritual Deception",
+      "search_variations": [
+        "spiritual deception"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 8
+    },
+    {
+      "id": "street_preaching",
+      "display_name": "Street Preaching",
+      "search_variations": [
+        "street preaching"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 8
+    },
+    {
+      "id": "communication_principles",
+      "display_name": "Communication Principles",
+      "search_variations": [
+        "communication principles"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 8
+    },
+    {
+      "id": "yoke_destruction",
+      "display_name": "Yoke Destruction",
+      "search_variations": [
+        "yoke destruction"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 8
+    },
+    {
+      "id": "church_attendance",
+      "display_name": "Church Attendance",
+      "search_variations": [
+        "church attendance"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 8
+    },
+    {
+      "id": "origin_of_sickness",
+      "display_name": "Origin Of Sickness",
+      "search_variations": [
+        "origin of sickness"
+      ],
+      "parent_category": "Healing",
+      "count": 8
+    },
+    {
+      "id": "anger_management",
+      "display_name": "Anger Management",
+      "search_variations": [
+        "anger management"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 8
+    },
+    {
+      "id": "divine_purpose",
+      "display_name": "Divine Purpose",
+      "search_variations": [
+        "divine purpose"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 8
+    },
+    {
+      "id": "prophetic_word",
+      "display_name": "Prophetic Word",
+      "search_variations": [
+        "prophetic word"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 8
+    },
+    {
+      "id": "permissive_will_of_god",
+      "display_name": "Permissive Will Of God",
+      "search_variations": [
+        "permissive will of god"
+      ],
+      "parent_category": "Prayer",
+      "count": 8
+    },
+    {
+      "id": "sins_of_omission",
+      "display_name": "Sins Of Omission",
+      "search_variations": [
+        "sins of omission"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 8
+    },
+    {
+      "id": "modesty_in_dress",
+      "display_name": "Modesty In Dress",
+      "search_variations": [
+        "modesty in dress"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 8
+    },
+    {
+      "id": "disobedience_consequences",
+      "display_name": "Disobedience Consequences",
+      "search_variations": [
+        "disobedience consequences"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 8
+    },
+    {
+      "id": "praying_in_unknown_tongues",
+      "display_name": "Praying In Unknown Tongues",
+      "search_variations": [
+        "praying in unknown tongues"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 8
+    },
+    {
+      "id": "evangelism_strategy",
+      "display_name": "Evangelism Strategy",
+      "search_variations": [
+        "evangelism strategy"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 8
+    },
+    {
+      "id": "exorcism",
+      "display_name": "Exorcism",
+      "search_variations": [
+        "exorcism"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 8
+    },
+    {
+      "id": "spiritual_language",
+      "display_name": "Spiritual Language",
+      "search_variations": [
+        "spiritual language"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 8
+    },
+    {
+      "id": "mooji_teachings",
+      "display_name": "Mooji Teachings",
+      "search_variations": [
+        "mooji teachings"
+      ],
+      "parent_category": null,
+      "count": 8
+    },
+    {
+      "id": "inner_man",
+      "display_name": "Inner Man",
+      "search_variations": [
+        "inner man"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 8
+    },
+    {
+      "id": "pride_and_humility",
+      "display_name": "Pride And Humility",
+      "search_variations": [
+        "pride and humility"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 8
+    },
+    {
+      "id": "spiritual_songs",
+      "display_name": "Spiritual Songs",
+      "search_variations": [
+        "spiritual songs"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 8
+    },
+    {
+      "id": "born_again_experience",
+      "display_name": "Born Again Experience",
+      "search_variations": [
+        "born again experience"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 8
+    },
+    {
+      "id": "sin_unto_death",
+      "display_name": "Sin Unto Death",
+      "search_variations": [
+        "sin unto death"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 8
+    },
+    {
+      "id": "spirit_man",
+      "display_name": "Spirit Man",
+      "search_variations": [
+        "spirit man"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 8
+    },
+    {
+      "id": "unbelief_hindering_healing",
+      "display_name": "Unbelief Hindering Healing",
+      "search_variations": [
+        "unbelief hindering healing"
+      ],
+      "parent_category": "Healing",
+      "count": 8
+    },
+    {
+      "id": "teaching_methodology",
+      "display_name": "Teaching Methodology",
+      "search_variations": [
+        "teaching methodology"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 7
+    },
+    {
+      "id": "learning_from_mistakes",
+      "display_name": "Learning From Mistakes",
+      "search_variations": [
+        "learning from mistakes"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 7
+    },
+    {
+      "id": "discerning_voices",
+      "display_name": "Discerning Voices",
+      "search_variations": [
+        "discerning voices"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 7
+    },
+    {
+      "id": "mantle_transfer",
+      "display_name": "Mantle Transfer",
+      "search_variations": [
+        "mantle transfer"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 7
+    },
+    {
+      "id": "visions",
+      "display_name": "Visions",
+      "search_variations": [
+        "visions"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 7
+    },
+    {
+      "id": "misinterpretation_of_scripture",
+      "display_name": "Misinterpretation Of Scripture",
+      "search_variations": [
+        "misinterpretation of scripture"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 7
+    },
+    {
+      "id": "victorious_living",
+      "display_name": "Victorious Living",
+      "search_variations": [
+        "victorious living"
+      ],
+      "parent_category": "The Believer's Authority",
+      "count": 7
+    },
+    {
+      "id": "gossip_and_slander",
+      "display_name": "Gossip And Slander",
+      "search_variations": [
+        "gossip and slander"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 7
+    },
+    {
+      "id": "trust_in_god",
+      "display_name": "Trust In God",
+      "search_variations": [
+        "trust in god"
+      ],
+      "parent_category": "Faith",
+      "count": 7
+    },
+    {
+      "id": "spiritual_identity",
+      "display_name": "Spiritual Identity",
+      "search_variations": [
+        "spiritual identity"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 7
+    },
+    {
+      "id": "discerning_gods_will",
+      "display_name": "Discerning Gods Will",
+      "search_variations": [
+        "discerning gods will"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 7
+    },
+    {
+      "id": "soul_winning",
+      "display_name": "Soul Winning",
+      "search_variations": [
+        "soul winning"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 7
+    },
+    {
+      "id": "sowing_and_reaping",
+      "display_name": "Sowing And Reaping",
+      "search_variations": [
+        "sowing and reaping"
+      ],
+      "parent_category": "Finances & Prosperity",
+      "count": 7
+    },
+    {
+      "id": "demonology",
+      "display_name": "Demonology",
+      "search_variations": [
+        "demonology"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 7
+    },
+    {
+      "id": "missionary_work",
+      "display_name": "Missionary Work",
+      "search_variations": [
+        "missionary work"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 7
+    },
+    {
+      "id": "gifts_of_the_spirit",
+      "display_name": "Gifts Of The Spirit",
+      "search_variations": [
+        "gifts of the spirit"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 7
+    },
+    {
+      "id": "fleece_testing",
+      "display_name": "Fleece Testing",
+      "search_variations": [
+        "fleece testing"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 7
+    },
+    {
+      "id": "deliverance_from_addiction",
+      "display_name": "Deliverance From Addiction",
+      "search_variations": [
+        "deliverance from addiction"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 7
+    },
+    {
+      "id": "inner_voice",
+      "display_name": "Inner Voice",
+      "search_variations": [
+        "inner voice"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 7
+    },
+    {
+      "id": "ministering_to_the_lord",
+      "display_name": "Ministering To The Lord",
+      "search_variations": [
+        "ministering to the lord"
+      ],
+      "parent_category": "Prayer",
+      "count": 7
+    },
+    {
+      "id": "unforgiveness_hindering_healing",
+      "display_name": "Unforgiveness Hindering Healing",
+      "search_variations": [
+        "unforgiveness hindering healing"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 7
+    },
+    {
+      "id": "spiritual_dominion",
+      "display_name": "Spiritual Dominion",
+      "search_variations": [
+        "spiritual dominion"
+      ],
+      "parent_category": "The Believer's Authority",
+      "count": 7
+    },
+    {
+      "id": "prophecy",
+      "display_name": "Prophecy",
+      "search_variations": [
+        "prophecy"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 7
+    },
+    {
+      "id": "types_of_prayer",
+      "display_name": "Types Of Prayer",
+      "search_variations": [
+        "types of prayer"
+      ],
+      "parent_category": "Prayer",
+      "count": 7
+    },
+    {
+      "id": "spiritual_burden",
+      "display_name": "Spiritual Burden",
+      "search_variations": [
+        "spiritual burden"
+      ],
+      "parent_category": "Prayer",
+      "count": 7
+    },
+    {
+      "id": "facing_death",
+      "display_name": "Facing Death",
+      "search_variations": [
+        "facing death"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 7
+    },
+    {
+      "id": "spiritual_intercession",
+      "display_name": "Spiritual Intercession",
+      "search_variations": [
+        "spiritual intercession"
+      ],
+      "parent_category": "Prayer",
+      "count": 7
+    },
+    {
+      "id": "corporate_prayer",
+      "display_name": "Corporate Prayer",
+      "search_variations": [
+        "corporate prayer"
+      ],
+      "parent_category": "Prayer",
+      "count": 7
+    },
+    {
+      "id": "persistence_in_prayer",
+      "display_name": "Persistence In Prayer",
+      "search_variations": [
+        "persistence in prayer"
+      ],
+      "parent_category": "Prayer",
+      "count": 7
+    },
+    {
+      "id": "spiritual_influence",
+      "display_name": "Spiritual Influence",
+      "search_variations": [
+        "spiritual influence"
+      ],
+      "parent_category": "The Believer's Authority",
+      "count": 7
+    },
+    {
+      "id": "unforgiving_spirit",
+      "display_name": "Unforgiving Spirit",
+      "search_variations": [
+        "unforgiving spirit"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 7
+    },
+    {
+      "id": "false_apostles",
+      "display_name": "False Apostles",
+      "search_variations": [
+        "false apostles"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 7
+    },
+    {
+      "id": "prophetic_gift",
+      "display_name": "Prophetic Gift",
+      "search_variations": [
+        "prophetic gift"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 7
+    },
+    {
+      "id": "childhood_memories",
+      "display_name": "Childhood Memories",
+      "search_variations": [
+        "childhood memories"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 7
+    },
+    {
+      "id": "apostolic_succession",
+      "display_name": "Apostolic Succession",
+      "search_variations": [
+        "apostolic succession"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 7
+    },
+    {
+      "id": "spiritology",
+      "display_name": "Spiritology",
+      "search_variations": [
+        "spiritology"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 6
+    },
+    {
+      "id": "listening_to_gods_voice",
+      "display_name": "Listening To Gods Voice",
+      "search_variations": [
+        "listening to gods voice"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 6
+    },
+    {
+      "id": "self_examination",
+      "display_name": "Self Examination",
+      "search_variations": [
+        "self examination"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 6
+    },
+    {
+      "id": "self_pity",
+      "display_name": "Self Pity",
+      "search_variations": [
+        "self pity"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 6
+    },
+    {
+      "id": "biblical_languages",
+      "display_name": "Biblical Languages",
+      "search_variations": [
+        "biblical languages"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 6
+    },
+    {
+      "id": "full_gospel_movement",
+      "display_name": "Full Gospel Movement",
+      "search_variations": [
+        "full gospel movement"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 6
+    },
+    {
+      "id": "ministry_gifts",
+      "display_name": "Ministry Gifts",
+      "search_variations": [
+        "ministry gifts"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 6
+    },
+    {
+      "id": "near_death_experiences",
+      "display_name": "Near Death Experiences",
+      "search_variations": [
+        "near death experiences"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 6
+    },
+    {
+      "id": "transfer_of_anointing",
+      "display_name": "Transfer Of Anointing",
+      "search_variations": [
+        "transfer of anointing"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 6
+    },
+    {
+      "id": "false_teaching",
+      "display_name": "False Teaching",
+      "search_variations": [
+        "false teaching"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 6
+    },
+    {
+      "id": "office_of_prophet",
+      "display_name": "Office Of Prophet",
+      "search_variations": [
+        "office of prophet"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 6
+    },
+    {
+      "id": "new_covenant_realities",
+      "display_name": "New Covenant Realities",
+      "search_variations": [
+        "new covenant realities"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 6
+    },
+    {
+      "id": "spontaneous_worship",
+      "display_name": "Spontaneous Worship",
+      "search_variations": [
+        "spontaneous worship"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 6
+    },
+    {
+      "id": "angels_ministry",
+      "display_name": "Angels Ministry",
+      "search_variations": [
+        "angels ministry"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 6
+    },
+    {
+      "id": "youth_ministry",
+      "display_name": "Youth Ministry",
+      "search_variations": [
+        "youth ministry"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 6
+    },
+    {
+      "id": "breaking_addictions",
+      "display_name": "Breaking Addictions",
+      "search_variations": [
+        "breaking addictions"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 6
+    },
+    {
+      "id": "marital_conflict_resolution",
+      "display_name": "Marital Conflict Resolution",
+      "search_variations": [
+        "marital conflict resolution"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 6
+    },
+    {
+      "id": "satanic_bondage",
+      "display_name": "Satanic Bondage",
+      "search_variations": [
+        "satanic bondage"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 6
+    },
+    {
+      "id": "endurance_in_faith",
+      "display_name": "Endurance In Faith",
+      "search_variations": [
+        "endurance in faith"
+      ],
+      "parent_category": "Faith",
+      "count": 6
+    },
+    {
+      "id": "spiritual_death",
+      "display_name": "Spiritual Death",
+      "search_variations": [
+        "spiritual death"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 6
+    },
+    {
+      "id": "divine_glory",
+      "display_name": "Divine Glory",
+      "search_variations": [
+        "divine glory"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 6
+    },
+    {
+      "id": "controlling_speech",
+      "display_name": "Controlling Speech",
+      "search_variations": [
+        "controlling speech"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 6
+    },
+    {
+      "id": "gender_roles",
+      "display_name": "Gender Roles",
+      "search_variations": [
+        "gender roles"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 6
+    },
+    {
+      "id": "overcoming_limitations",
+      "display_name": "Overcoming Limitations",
+      "search_variations": [
+        "overcoming limitations"
+      ],
+      "parent_category": "The Believer's Authority",
+      "count": 6
+    },
+    {
+      "id": "new_birth",
+      "display_name": "New Birth",
+      "search_variations": [
+        "new birth"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 6
+    },
+    {
+      "id": "spiritual_communication",
+      "display_name": "Spiritual Communication",
+      "search_variations": [
+        "spiritual communication"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 6
+    },
+    {
+      "id": "deliverance_from_demonic_possession",
+      "display_name": "Deliverance From Demonic Possession",
+      "search_variations": [
+        "deliverance from demonic possession"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 6
+    },
+    {
+      "id": "end_times_prophecy",
+      "display_name": "End Times Prophecy",
+      "search_variations": [
+        "end times prophecy"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 6
+    },
+    {
+      "id": "nature_of_god",
+      "display_name": "Nature Of God",
+      "search_variations": [
+        "nature of god"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 6
+    },
+    {
+      "id": "gender_roles_in_marriage",
+      "display_name": "Gender Roles In Marriage",
+      "search_variations": [
+        "gender roles in marriage"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 6
+    },
+    {
+      "id": "submission_in_marriage",
+      "display_name": "Submission In Marriage",
+      "search_variations": [
+        "submission in marriage"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 6
+    },
+    {
+      "id": "overcoming_addiction",
+      "display_name": "Overcoming Addiction",
+      "search_variations": [
+        "overcoming addiction"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 6
+    },
+    {
+      "id": "universalism_heresy",
+      "display_name": "Universalism Heresy",
+      "search_variations": [
+        "universalism heresy"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 6
+    },
+    {
+      "id": "church_customs",
+      "display_name": "Church Customs",
+      "search_variations": [
+        "church customs"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 6
+    },
+    {
+      "id": "pastoral_responsibility",
+      "display_name": "Pastoral Responsibility",
+      "search_variations": [
+        "pastoral responsibility"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 6
+    },
+    {
+      "id": "discipleship",
+      "display_name": "Discipleship",
+      "search_variations": [
+        "discipleship"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 6
+    },
+    {
+      "id": "restoration_of_fallen_believers",
+      "display_name": "Restoration Of Fallen Believers",
+      "search_variations": [
+        "restoration of fallen believers"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 6
+    },
+    {
+      "id": "pastoral_accountability",
+      "display_name": "Pastoral Accountability",
+      "search_variations": [
+        "pastoral accountability"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 6
+    },
+    {
+      "id": "domestic_violence",
+      "display_name": "Domestic Violence",
+      "search_variations": [
+        "domestic violence"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 6
+    },
+    {
+      "id": "guarding_the_mind",
+      "display_name": "Guarding The Mind",
+      "search_variations": [
+        "guarding the mind"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 6
+    },
+    {
+      "id": "misinterpreting_scripture",
+      "display_name": "Misinterpreting Scripture",
+      "search_variations": [
+        "misinterpreting scripture"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 6
+    },
+    {
+      "id": "altar_call",
+      "display_name": "Altar Call",
+      "search_variations": [
+        "altar call"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 6
+    },
+    {
+      "id": "maintaining_healing",
+      "display_name": "Maintaining Healing",
+      "search_variations": [
+        "maintaining healing"
+      ],
+      "parent_category": "Healing",
+      "count": 6
+    },
+    {
+      "id": "pastoral_integrity",
+      "display_name": "Pastoral Integrity",
+      "search_variations": [
+        "pastoral integrity"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 6
+    },
+    {
+      "id": "sovereignty_of_god",
+      "display_name": "Sovereignty Of God",
+      "search_variations": [
+        "sovereignty of god"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 6
+    },
+    {
+      "id": "pride_in_ministry",
+      "display_name": "Pride In Ministry",
+      "search_variations": [
+        "pride in ministry"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 6
+    },
+    {
+      "id": "supernatural_ministry",
+      "display_name": "Supernatural Ministry",
+      "search_variations": [
+        "supernatural ministry"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 6
+    },
+    {
+      "id": "spiritual_languages",
+      "display_name": "Spiritual Languages",
+      "search_variations": [
+        "spiritual languages"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 6
+    },
+    {
+      "id": "fallen_angels",
+      "display_name": "Fallen Angels",
+      "search_variations": [
+        "fallen angels"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 6
+    },
+    {
+      "id": "self_discipline",
+      "display_name": "Self Discipline",
+      "search_variations": [
+        "self discipline"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 6
+    },
+    {
+      "id": "boldness_in_preaching",
+      "display_name": "Boldness In Preaching",
+      "search_variations": [
+        "boldness in preaching"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 6
+    },
+    {
+      "id": "faith_and_finances",
+      "display_name": "Faith And Finances",
+      "search_variations": [
+        "faith and finances"
+      ],
+      "parent_category": "Finances & Prosperity",
+      "count": 6
+    },
+    {
+      "id": "intercessory_prayer_for_others",
+      "display_name": "Intercessory Prayer For Others",
+      "search_variations": [
+        "intercessory prayer for others"
+      ],
+      "parent_category": "Prayer",
+      "count": 6
+    },
+    {
+      "id": "consequences_of_sin",
+      "display_name": "Consequences Of Sin",
+      "search_variations": [
+        "consequences of sin"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 6
+    },
+    {
+      "id": "seeking_gods_will",
+      "display_name": "Seeking Gods Will",
+      "search_variations": [
+        "seeking gods will"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 6
+    },
+    {
+      "id": "intercessory_prayer_for_family",
+      "display_name": "Intercessory Prayer For Family",
+      "search_variations": [
+        "intercessory prayer for family"
+      ],
+      "parent_category": "Prayer",
+      "count": 6
+    },
+    {
+      "id": "deliverance",
+      "display_name": "Deliverance",
+      "search_variations": [
+        "deliverance"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 6
+    },
+    {
+      "id": "spiritual_experience",
+      "display_name": "Spiritual Experience",
+      "search_variations": [
+        "spiritual experience"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 6
+    },
+    {
+      "id": "expressions_of_joy",
+      "display_name": "Expressions Of Joy",
+      "search_variations": [
+        "expressions of joy"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 6
+    },
+    {
+      "id": "ministry_direction",
+      "display_name": "Ministry Direction",
+      "search_variations": [
+        "ministry direction"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 6
+    },
+    {
+      "id": "dealing_with_grief",
+      "display_name": "Dealing With Grief",
+      "search_variations": [
+        "dealing with grief"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 6
+    },
+    {
+      "id": "spiritual_intoxication",
+      "display_name": "Spiritual Intoxication",
+      "search_variations": [
+        "spiritual intoxication"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 6
+    },
+    {
+      "id": "burden_to_pray",
+      "display_name": "Burden To Pray",
+      "search_variations": [
+        "burden to pray"
+      ],
+      "parent_category": "Prayer",
+      "count": 6
+    },
+    {
+      "id": "ministering_spirits",
+      "display_name": "Ministering Spirits",
+      "search_variations": [
+        "ministering spirits"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 6
+    },
+    {
+      "id": "charismatic_movement",
+      "display_name": "Charismatic Movement",
+      "search_variations": [
+        "charismatic movement"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 6
+    },
+    {
+      "id": "claiming_property",
+      "display_name": "Claiming Property",
+      "search_variations": [
+        "claiming property"
+      ],
+      "parent_category": "Finances & Prosperity",
+      "count": 6
+    },
+    {
+      "id": "ministerial_ethics",
+      "display_name": "Ministerial Ethics",
+      "search_variations": [
+        "ministerial ethics"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 6
+    },
+    {
+      "id": "heavenly_visions",
+      "display_name": "Heavenly Visions",
+      "search_variations": [
+        "heavenly visions"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 6
+    },
+    {
+      "id": "spiritual_immaturity",
+      "display_name": "Spiritual Immaturity",
+      "search_variations": [
+        "spiritual immaturity"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 6
+    },
+    {
+      "id": "divine_provision",
+      "display_name": "Divine Provision",
+      "search_variations": [
+        "divine provision"
+      ],
+      "parent_category": "Finances & Prosperity",
+      "count": 6
+    },
+    {
+      "id": "overcoming_obstacles",
+      "display_name": "Overcoming Obstacles",
+      "search_variations": [
+        "overcoming obstacles"
+      ],
+      "parent_category": "Faith",
+      "count": 6
+    },
+    {
+      "id": "spirit_led_worship",
+      "display_name": "Spirit Led Worship",
+      "search_variations": [
+        "spirit led worship"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 6
+    },
+    {
+      "id": "divine_leading",
+      "display_name": "Divine Leading",
+      "search_variations": [
+        "divine leading"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 6
+    },
+    {
+      "id": "thought_life_management",
+      "display_name": "Thought Life Management",
+      "search_variations": [
+        "thought life management"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 6
+    },
+    {
+      "id": "finding_purpose",
+      "display_name": "Finding Purpose",
+      "search_variations": [
+        "finding purpose"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 6
+    },
+    {
+      "id": "indwelling_of_god",
+      "display_name": "Indwelling Of God",
+      "search_variations": [
+        "indwelling of god"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 5
+    },
+    {
+      "id": "conviction_of_sin",
+      "display_name": "Conviction Of Sin",
+      "search_variations": [
+        "conviction of sin"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "obedience_to_calling",
+      "display_name": "Obedience To Calling",
+      "search_variations": [
+        "obedience to calling"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "human_spirit_development",
+      "display_name": "Human Spirit Development",
+      "search_variations": [
+        "human spirit development"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 5
+    },
+    {
+      "id": "controlling_relationships",
+      "display_name": "Controlling Relationships",
+      "search_variations": [
+        "controlling relationships"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 5
+    },
+    {
+      "id": "time_management",
+      "display_name": "Time Management",
+      "search_variations": [
+        "time management"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "interfaith_dialogue",
+      "display_name": "Interfaith Dialogue",
+      "search_variations": [
+        "interfaith dialogue"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "spiritual_consciousness",
+      "display_name": "Spiritual Consciousness",
+      "search_variations": [
+        "spiritual consciousness"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 5
+    },
+    {
+      "id": "ministry_effectiveness",
+      "display_name": "Ministry Effectiveness",
+      "search_variations": [
+        "ministry effectiveness"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "office_of_helps",
+      "display_name": "Office Of Helps",
+      "search_variations": [
+        "office of helps"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "spirit_consciousness",
+      "display_name": "Spirit Consciousness",
+      "search_variations": [
+        "spirit consciousness"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 5
+    },
+    {
+      "id": "word_of_knowledge_gift",
+      "display_name": "Word Of Knowledge Gift",
+      "search_variations": [
+        "word of knowledge gift"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 5
+    },
+    {
+      "id": "demonic_manifestation",
+      "display_name": "Demonic Manifestation",
+      "search_variations": [
+        "demonic manifestation"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 5
+    },
+    {
+      "id": "demon_manifestation",
+      "display_name": "Demon Manifestation",
+      "search_variations": [
+        "demon manifestation"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 5
+    },
+    {
+      "id": "corporate_anointing",
+      "display_name": "Corporate Anointing",
+      "search_variations": [
+        "corporate anointing"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 5
+    },
+    {
+      "id": "preaching_calling",
+      "display_name": "Preaching Calling",
+      "search_variations": [
+        "preaching calling"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "prophetic_anointing",
+      "display_name": "Prophetic Anointing",
+      "search_variations": [
+        "prophetic anointing"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 5
+    },
+    {
+      "id": "claiming_promises",
+      "display_name": "Claiming Promises",
+      "search_variations": [
+        "claiming promises"
+      ],
+      "parent_category": "Faith",
+      "count": 5
+    },
+    {
+      "id": "personal_boundaries",
+      "display_name": "Personal Boundaries",
+      "search_variations": [
+        "personal boundaries"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 5
+    },
+    {
+      "id": "experiencing_gods_presence",
+      "display_name": "Experiencing Gods Presence",
+      "search_variations": [
+        "experiencing gods presence"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 5
+    },
+    {
+      "id": "taking_initiative",
+      "display_name": "Taking Initiative",
+      "search_variations": [
+        "taking initiative"
+      ],
+      "parent_category": "Faith",
+      "count": 5
+    },
+    {
+      "id": "acting_on_faith",
+      "display_name": "Acting On Faith",
+      "search_variations": [
+        "acting on faith"
+      ],
+      "parent_category": "Faith",
+      "count": 5
+    },
+    {
+      "id": "seed_faith_giving",
+      "display_name": "Seed Faith Giving",
+      "search_variations": [
+        "seed faith giving"
+      ],
+      "parent_category": "Finances & Prosperity",
+      "count": 5
+    },
+    {
+      "id": "holiness",
+      "display_name": "Holiness",
+      "search_variations": [
+        "holiness"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "christology",
+      "display_name": "Christology",
+      "search_variations": [
+        "christology"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "overcoming_discouragement",
+      "display_name": "Overcoming Discouragement",
+      "search_variations": [
+        "overcoming discouragement"
+      ],
+      "parent_category": "Faith",
+      "count": 5
+    },
+    {
+      "id": "interdenominational_ministry",
+      "display_name": "Interdenominational Ministry",
+      "search_variations": [
+        "interdenominational ministry"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "addiction_deliverance",
+      "display_name": "Addiction Deliverance",
+      "search_variations": [
+        "addiction deliverance"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 5
+    },
+    {
+      "id": "kingdom_of_god",
+      "display_name": "Kingdom Of God",
+      "search_variations": [
+        "kingdom of god"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "persistent_prayer",
+      "display_name": "Persistent Prayer",
+      "search_variations": [
+        "persistent prayer"
+      ],
+      "parent_category": "Prayer",
+      "count": 5
+    },
+    {
+      "id": "listening_to_the_spirit",
+      "display_name": "Listening To The Spirit",
+      "search_variations": [
+        "listening to the spirit"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 5
+    },
+    {
+      "id": "visions_and_revelation",
+      "display_name": "Visions And Revelation",
+      "search_variations": [
+        "visions and revelation"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 5
+    },
+    {
+      "id": "endurance_in_ministry",
+      "display_name": "Endurance In Ministry",
+      "search_variations": [
+        "endurance in ministry"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "gods_timing",
+      "display_name": "Gods Timing",
+      "search_variations": [
+        "gods timing"
+      ],
+      "parent_category": "Faith",
+      "count": 5
+    },
+    {
+      "id": "gender_roles_in_christianity",
+      "display_name": "Gender Roles In Christianity",
+      "search_variations": [
+        "gender roles in christianity"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 5
+    },
+    {
+      "id": "marital_conflict",
+      "display_name": "Marital Conflict",
+      "search_variations": [
+        "marital conflict"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 5
+    },
+    {
+      "id": "parenting_discipline",
+      "display_name": "Parenting Discipline",
+      "search_variations": [
+        "parenting discipline"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 5
+    },
+    {
+      "id": "persistent_faith",
+      "display_name": "Persistent Faith",
+      "search_variations": [
+        "persistent faith"
+      ],
+      "parent_category": "Faith",
+      "count": 5
+    },
+    {
+      "id": "demon_oppression",
+      "display_name": "Demon Oppression",
+      "search_variations": [
+        "demon oppression"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 5
+    },
+    {
+      "id": "inner_strength",
+      "display_name": "Inner Strength",
+      "search_variations": [
+        "inner strength"
+      ],
+      "parent_category": "Faith",
+      "count": 5
+    },
+    {
+      "id": "discernment_in_ministry",
+      "display_name": "Discernment In Ministry",
+      "search_variations": [
+        "discernment in ministry"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "call_to_ministry",
+      "display_name": "Call To Ministry",
+      "search_variations": [
+        "call to ministry"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "prophecy_interpretation",
+      "display_name": "Prophecy Interpretation",
+      "search_variations": [
+        "prophecy interpretation"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 5
+    },
+    {
+      "id": "free_moral_agency",
+      "display_name": "Free Moral Agency",
+      "search_variations": [
+        "free moral agency"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "effective_prayer",
+      "display_name": "Effective Prayer",
+      "search_variations": [
+        "effective prayer"
+      ],
+      "parent_category": "Prayer",
+      "count": 5
+    },
+    {
+      "id": "listening_to_god",
+      "display_name": "Listening To God",
+      "search_variations": [
+        "listening to god"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 5
+    },
+    {
+      "id": "new_creation_realities",
+      "display_name": "New Creation Realities",
+      "search_variations": [
+        "new creation realities"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "old_covenant_vs_new_covenant",
+      "display_name": "Old Covenant Vs New Covenant",
+      "search_variations": [
+        "old covenant vs new covenant"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "apostasy",
+      "display_name": "Apostasy",
+      "search_variations": [
+        "apostasy"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "new_covenant_vs_old_covenant",
+      "display_name": "New Covenant Vs Old Covenant",
+      "search_variations": [
+        "new covenant vs old covenant"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "obedience_to_gods_calling",
+      "display_name": "Obedience To Gods Calling",
+      "search_variations": [
+        "obedience to gods calling"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "dealing_with_criticism",
+      "display_name": "Dealing With Criticism",
+      "search_variations": [
+        "dealing with criticism"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "new_covenant_prayer",
+      "display_name": "New Covenant Prayer",
+      "search_variations": [
+        "new covenant prayer"
+      ],
+      "parent_category": "Prayer",
+      "count": 5
+    },
+    {
+      "id": "covenant_rights",
+      "display_name": "Covenant Rights",
+      "search_variations": [
+        "covenant rights"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "spiritual_opposition",
+      "display_name": "Spiritual Opposition",
+      "search_variations": [
+        "spiritual opposition"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 5
+    },
+    {
+      "id": "edification_through_prayer",
+      "display_name": "Edification Through Prayer",
+      "search_variations": [
+        "edification through prayer"
+      ],
+      "parent_category": "Prayer",
+      "count": 5
+    },
+    {
+      "id": "mentorship",
+      "display_name": "Mentorship",
+      "search_variations": [
+        "mentorship"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "boldness_in_speaking",
+      "display_name": "Boldness In Speaking",
+      "search_variations": [
+        "boldness in speaking"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "lordship_of_christ",
+      "display_name": "Lordship Of Christ",
+      "search_variations": [
+        "lordship of christ"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "communing_with_god",
+      "display_name": "Communing With God",
+      "search_variations": [
+        "communing with god"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 5
+    },
+    {
+      "id": "prophetic_warning",
+      "display_name": "Prophetic Warning",
+      "search_variations": [
+        "prophetic warning"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 5
+    },
+    {
+      "id": "rebuking_death",
+      "display_name": "Rebuking Death",
+      "search_variations": [
+        "rebuking death"
+      ],
+      "parent_category": "The Believer's Authority",
+      "count": 5
+    },
+    {
+      "id": "divine_judgment",
+      "display_name": "Divine Judgment",
+      "search_variations": [
+        "divine judgment"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 5
+    },
+    {
+      "id": "spiritual_bondage",
+      "display_name": "Spiritual Bondage",
+      "search_variations": [
+        "spiritual bondage"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 5
+    },
+    {
+      "id": "spiritual_expression",
+      "display_name": "Spiritual Expression",
+      "search_variations": [
+        "spiritual expression"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 5
+    },
+    {
+      "id": "intercession",
+      "display_name": "Intercession",
+      "search_variations": [
+        "intercession"
+      ],
+      "parent_category": "Prayer",
+      "count": 5
+    },
+    {
+      "id": "preaching_challenges",
+      "display_name": "Preaching Challenges",
+      "search_variations": [
+        "preaching challenges"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "spiritual_hindrance",
+      "display_name": "Spiritual Hindrance",
+      "search_variations": [
+        "spiritual hindrance"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 5
+    },
+    {
+      "id": "spiritual_nurturing",
+      "display_name": "Spiritual Nurturing",
+      "search_variations": [
+        "spiritual nurturing"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 5
+    },
+    {
+      "id": "travail_in_prayer",
+      "display_name": "Travail In Prayer",
+      "search_variations": [
+        "travail in prayer"
+      ],
+      "parent_category": "Prayer",
+      "count": 5
+    },
+    {
+      "id": "teaching_ministry",
+      "display_name": "Teaching Ministry",
+      "search_variations": [
+        "teaching ministry"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "sin_and_consequences",
+      "display_name": "Sin And Consequences",
+      "search_variations": [
+        "sin and consequences"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "religious_prejudice",
+      "display_name": "Religious Prejudice",
+      "search_variations": [
+        "religious prejudice"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 5
+    },
+    {
+      "id": "interpersonal_conflict_resolution",
+      "display_name": "Interpersonal Conflict Resolution",
+      "search_variations": [
+        "interpersonal conflict resolution"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 5
+    },
+    {
+      "id": "pastoral_struggles",
+      "display_name": "Pastoral Struggles",
+      "search_variations": [
+        "pastoral struggles"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "consequences_of_disobedience",
+      "display_name": "Consequences Of Disobedience",
+      "search_variations": [
+        "consequences of disobedience"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "creative_miracles",
+      "display_name": "Creative Miracles",
+      "search_variations": [
+        "creative miracles"
+      ],
+      "parent_category": "Healing",
+      "count": 5
+    },
+    {
+      "id": "joyful_expression",
+      "display_name": "Joyful Expression",
+      "search_variations": [
+        "joyful expression"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 5
+    },
+    {
+      "id": "end_of_life_decisions",
+      "display_name": "End Of Life Decisions",
+      "search_variations": [
+        "end of life decisions"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "spiritual_discernment_in_prayer",
+      "display_name": "Spiritual Discernment In Prayer",
+      "search_variations": [
+        "spiritual discernment in prayer"
+      ],
+      "parent_category": "Prayer",
+      "count": 5
+    },
+    {
+      "id": "spiritual_freedom",
+      "display_name": "Spiritual Freedom",
+      "search_variations": [
+        "spiritual freedom"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "church_leadership_challenges",
+      "display_name": "Church Leadership Challenges",
+      "search_variations": [
+        "church leadership challenges"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "anointing_power",
+      "display_name": "Anointing Power",
+      "search_variations": [
+        "anointing power"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 5
+    },
+    {
+      "id": "spiritual_utterances",
+      "display_name": "Spiritual Utterances",
+      "search_variations": [
+        "spiritual utterances"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 5
+    },
+    {
+      "id": "divine_discipline",
+      "display_name": "Divine Discipline",
+      "search_variations": [
+        "divine discipline"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "reconciliation",
+      "display_name": "Reconciliation",
+      "search_variations": [
+        "reconciliation"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 5
+    },
+    {
+      "id": "closing_remarks",
+      "display_name": "Closing Remarks",
+      "search_variations": [
+        "closing remarks"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "divine_health",
+      "display_name": "Divine Health",
+      "search_variations": [
+        "divine health"
+      ],
+      "parent_category": "Healing",
+      "count": 5
+    },
+    {
+      "id": "biblical_anthropology",
+      "display_name": "Biblical Anthropology",
+      "search_variations": [
+        "biblical anthropology"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "revival_outpouring",
+      "display_name": "Revival Outpouring",
+      "search_variations": [
+        "revival outpouring"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 5
+    },
+    {
+      "id": "understanding_righteousness",
+      "display_name": "Understanding Righteousness",
+      "search_variations": [
+        "understanding righteousness"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "knowing_gods_will",
+      "display_name": "Knowing Gods Will",
+      "search_variations": [
+        "knowing gods will"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 5
+    },
+    {
+      "id": "office_of_evangelist",
+      "display_name": "Office Of Evangelist",
+      "search_variations": [
+        "office of evangelist"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "resisting_temptation",
+      "display_name": "Resisting Temptation",
+      "search_variations": [
+        "resisting temptation"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 5
+    },
+    {
+      "id": "relationship_advice",
+      "display_name": "Relationship Advice",
+      "search_variations": [
+        "relationship advice"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 5
+    },
+    {
+      "id": "control_of_speech",
+      "display_name": "Control Of Speech",
+      "search_variations": [
+        "control of speech"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 5
+    },
+    {
+      "id": "working_of_miracles",
+      "display_name": "Working Of Miracles",
+      "search_variations": [
+        "working of miracles"
+      ],
+      "parent_category": "Healing",
+      "count": 5
+    },
+    {
+      "id": "preaching_vs_teaching",
+      "display_name": "Preaching Vs Teaching",
+      "search_variations": [
+        "preaching vs teaching"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "supernatural_visions",
+      "display_name": "Supernatural Visions",
+      "search_variations": [
+        "supernatural visions"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 5
+    },
+    {
+      "id": "conversion_experience",
+      "display_name": "Conversion Experience",
+      "search_variations": [
+        "conversion experience"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "preaching_quality",
+      "display_name": "Preaching Quality",
+      "search_variations": [
+        "preaching quality"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "free_will",
+      "display_name": "Free Will",
+      "search_variations": [
+        "free will"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 5
+    },
+    {
+      "id": "mental_breakdown",
+      "display_name": "Mental Breakdown",
+      "search_variations": [
+        "mental breakdown"
+      ],
+      "parent_category": "Healing",
+      "count": 5
+    },
+    {
+      "id": "speaking_faith",
+      "display_name": "Speaking Faith",
+      "search_variations": [
+        "speaking faith"
+      ],
+      "parent_category": "Faith",
+      "count": 5
+    },
+    {
+      "id": "revelation_knowledge",
+      "display_name": "Revelation Knowledge",
+      "search_variations": [
+        "revelation knowledge"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 5
+    },
+    {
+      "id": "honesty_and_integrity",
+      "display_name": "Honesty And Integrity",
+      "search_variations": [
+        "honesty and integrity"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 5
+    },
+    {
+      "id": "religious_persecution",
+      "display_name": "Religious Persecution",
+      "search_variations": [
+        "religious persecution"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "homiletics",
+      "display_name": "Homiletics",
+      "search_variations": [
+        "homiletics"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 5
+    },
+    {
+      "id": "sports_event",
+      "display_name": "Sports Event",
+      "search_variations": [
+        "sports event"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 5
+    },
+    {
+      "id": "understanding_gods_will",
+      "display_name": "Understanding Gods Will",
+      "search_variations": [
+        "understanding gods will"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 4
+    },
+    {
+      "id": "new_covenant",
+      "display_name": "New Covenant",
+      "search_variations": [
+        "new covenant"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 4
+    },
+    {
+      "id": "real_estate_acquisition",
+      "display_name": "Real Estate Acquisition",
+      "search_variations": [
+        "real estate acquisition"
+      ],
+      "parent_category": "Finances & Prosperity",
+      "count": 4
+    },
+    {
+      "id": "overcoming_self_pity",
+      "display_name": "Overcoming Self Pity",
+      "search_variations": [
+        "overcoming self pity"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 4
+    },
+    {
+      "id": "cost_of_discipleship",
+      "display_name": "Cost Of Discipleship",
+      "search_variations": [
+        "cost of discipleship"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 4
+    },
+    {
+      "id": "living_by_example",
+      "display_name": "Living By Example",
+      "search_variations": [
+        "living by example"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 4
+    },
+    {
+      "id": "domestic_abuse",
+      "display_name": "Domestic Abuse",
+      "search_variations": [
+        "domestic abuse"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 4
+    },
+    {
+      "id": "greek_word_studies",
+      "display_name": "Greek Word Studies",
+      "search_variations": [
+        "greek word studies"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 4
+    },
+    {
+      "id": "backsliding",
+      "display_name": "Backsliding",
+      "search_variations": [
+        "backsliding"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 4
+    },
+    {
+      "id": "interdenominational_relations",
+      "display_name": "Interdenominational Relations",
+      "search_variations": [
+        "interdenominational relations"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 4
+    },
+    {
+      "id": "acts_of_the_apostles",
+      "display_name": "Acts Of The Apostles",
+      "search_variations": [
+        "acts of the apostles"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 4
+    },
+    {
+      "id": "divine_illumination",
+      "display_name": "Divine Illumination",
+      "search_variations": [
+        "divine illumination"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 4
+    },
+    {
+      "id": "inner_knowing",
+      "display_name": "Inner Knowing",
+      "search_variations": [
+        "inner knowing"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 4
+    },
+    {
+      "id": "preaching_ministry",
+      "display_name": "Preaching Ministry",
+      "search_variations": [
+        "preaching ministry"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 4
+    },
+    {
+      "id": "spiritual_gifts_operation",
+      "display_name": "Spiritual Gifts Operation",
+      "search_variations": [
+        "spiritual gifts operation"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 4
+    },
+    {
+      "id": "historical_context",
+      "display_name": "Historical Context",
+      "search_variations": [
+        "historical context"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 4
+    },
+    {
+      "id": "discerning_prophecy",
+      "display_name": "Discerning Prophecy",
+      "search_variations": [
+        "discerning prophecy"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 4
+    },
+    {
+      "id": "discernment_in_relationships",
+      "display_name": "Discernment In Relationships",
+      "search_variations": [
+        "discernment in relationships"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 4
+    },
+    {
+      "id": "divine_strength",
+      "display_name": "Divine Strength",
+      "search_variations": [
+        "divine strength"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 4
+    },
+    {
+      "id": "reliance_on_god",
+      "display_name": "Reliance On God",
+      "search_variations": [
+        "reliance on god"
+      ],
+      "parent_category": "Faith",
+      "count": 4
+    },
+    {
+      "id": "praise_as_prayer",
+      "display_name": "Praise As Prayer",
+      "search_variations": [
+        "praise as prayer"
+      ],
+      "parent_category": "Prayer",
+      "count": 4
+    },
+    {
+      "id": "discerning_spiritual_gifts",
+      "display_name": "Discerning Spiritual Gifts",
+      "search_variations": [
+        "discerning spiritual gifts"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 4
+    },
+    {
+      "id": "prophecy_gift",
+      "display_name": "Prophecy Gift",
+      "search_variations": [
+        "prophecy gift"
+      ],
+      "parent_category": "Gifts of the Spirit",
+      "count": 4
+    },
+    {
+      "id": "angelic_visits",
+      "display_name": "Angelic Visits",
+      "search_variations": [
+        "angelic visits"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 4
+    },
+    {
+      "id": "supernatural_experiences",
+      "display_name": "Supernatural Experiences",
+      "search_variations": [
+        "supernatural experiences"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 4
+    },
+    {
+      "id": "bullying",
+      "display_name": "Bullying",
+      "search_variations": [
+        "bullying"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 4
+    },
+    {
+      "id": "dealing_with_adversity",
+      "display_name": "Dealing With Adversity",
+      "search_variations": [
+        "dealing with adversity"
+      ],
+      "parent_category": "Faith",
+      "count": 4
+    },
+    {
+      "id": "thought_life",
+      "display_name": "Thought Life",
+      "search_variations": [
+        "thought life"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 4
+    },
+    {
+      "id": "deception",
+      "display_name": "Deception",
+      "search_variations": [
+        "deception"
+      ],
+      "parent_category": "Demons & Deliverance",
+      "count": 4
+    },
+    {
+      "id": "animal_behavior",
+      "display_name": "Animal Behavior",
+      "search_variations": [
+        "animal behavior"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 4
+    },
+    {
+      "id": "spiritual_preparedness",
+      "display_name": "Spiritual Preparedness",
+      "search_variations": [
+        "spiritual preparedness"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 4
+    },
+    {
+      "id": "stepping_out_of_comfort_zone",
+      "display_name": "Stepping Out Of Comfort Zone",
+      "search_variations": [
+        "stepping out of comfort zone"
+      ],
+      "parent_category": "Faith",
+      "count": 4
+    },
+    {
+      "id": "praise_and_worship",
+      "display_name": "Praise And Worship",
+      "search_variations": [
+        "praise and worship"
+      ],
+      "parent_category": "The Holy Spirit",
+      "count": 4
+    },
+    {
+      "id": "evangelism_outreach",
+      "display_name": "Evangelism Outreach",
+      "search_variations": [
+        "evangelism outreach"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 4
+    },
+    {
+      "id": "church_growth",
+      "display_name": "Church Growth",
+      "search_variations": [
+        "church growth"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 4
+    },
+    {
+      "id": "spiritual_sight",
+      "display_name": "Spiritual Sight",
+      "search_variations": [
+        "spiritual sight"
+      ],
+      "parent_category": "Visions & The Supernatural",
+      "count": 4
+    },
+    {
+      "id": "resilience_in_adversity",
+      "display_name": "Resilience In Adversity",
+      "search_variations": [
+        "resilience in adversity"
+      ],
+      "parent_category": "Faith",
+      "count": 4
+    },
+    {
+      "id": "divine_power",
+      "display_name": "Divine Power",
+      "search_variations": [
+        "divine power"
+      ],
+      "parent_category": "The Believer's Authority",
+      "count": 4
+    },
+    {
+      "id": "gods_sovereignty",
+      "display_name": "Gods Sovereignty",
+      "search_variations": [
+        "gods sovereignty"
+      ],
+      "parent_category": "Identity in Christ",
+      "count": 4
+    },
+    {
+      "id": "parable_interpretation",
+      "display_name": "Parable Interpretation",
+      "search_variations": [
+        "parable interpretation"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 4
+    },
+    {
+      "id": "church_growth_strategies",
+      "display_name": "Church Growth Strategies",
+      "search_variations": [
+        "church growth strategies"
+      ],
+      "parent_category": "Ministry & Leadership",
+      "count": 4
+    },
+    {
+      "id": "media_consumption",
+      "display_name": "Media Consumption",
+      "search_variations": [
+        "media consumption"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 4
+    },
+    {
+      "id": "negative_thinking",
+      "display_name": "Negative Thinking",
+      "search_variations": [
+        "negative thinking"
+      ],
+      "parent_category": "The Love Walk",
+      "count": 4
+    },
+    {
+      "id": "intimacy_with_god",
+      "display_name": "Intimacy With God",
+      "search_variations": [
+        "intimacy with god"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "new_birth_experience",
+      "display_name": "New Birth Experience",
+      "search_variations": [
+        "new birth experience"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "creation_science",
+      "display_name": "Creation Science",
+      "search_variations": [
+        "creation science"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "ministerial_burnout",
+      "display_name": "Ministerial Burnout",
+      "search_variations": [
+        "ministerial burnout"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "overcoming_death",
+      "display_name": "Overcoming Death",
+      "search_variations": [
+        "overcoming death"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "economic_hardship",
+      "display_name": "Economic Hardship",
+      "search_variations": [
+        "economic hardship"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "confessing_victory",
+      "display_name": "Confessing Victory",
+      "search_variations": [
+        "confessing victory"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "speaking_in_tongues_interpretation",
+      "display_name": "Speaking In Tongues Interpretation",
+      "search_variations": [
+        "speaking in tongues interpretation"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "receiving_holy_spirit",
+      "display_name": "Receiving Holy Spirit",
+      "search_variations": [
+        "receiving holy spirit"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "grief_and_loss",
+      "display_name": "Grief And Loss",
+      "search_variations": [
+        "grief and loss"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "supernatural_communication",
+      "display_name": "Supernatural Communication",
+      "search_variations": [
+        "supernatural communication"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "yielding_to_the_spirit",
+      "display_name": "Yielding To The Spirit",
+      "search_variations": [
+        "yielding to the spirit"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "divine_appearances",
+      "display_name": "Divine Appearances",
+      "search_variations": [
+        "divine appearances"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "tangible_divine_power",
+      "display_name": "Tangible Divine Power",
+      "search_variations": [
+        "tangible divine power"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "prophetic_declaration",
+      "display_name": "Prophetic Declaration",
+      "search_variations": [
+        "prophetic declaration"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "divine_language",
+      "display_name": "Divine Language",
+      "search_variations": [
+        "divine language"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "reverence_for_god",
+      "display_name": "Reverence For God",
+      "search_variations": [
+        "reverence for god"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "spirit_led_preaching",
+      "display_name": "Spirit Led Preaching",
+      "search_variations": [
+        "spirit led preaching"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "dreams_and_visions",
+      "display_name": "Dreams And Visions",
+      "search_variations": [
+        "dreams and visions"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "discipleship_training",
+      "display_name": "Discipleship Training",
+      "search_variations": [
+        "discipleship training"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "miracles",
+      "display_name": "Miracles",
+      "search_variations": [
+        "miracles"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "apostolic_foundation",
+      "display_name": "Apostolic Foundation",
+      "search_variations": [
+        "apostolic foundation"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "spiritual_gifts_development",
+      "display_name": "Spiritual Gifts Development",
+      "search_variations": [
+        "spiritual gifts development"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "cultural_sensitivity",
+      "display_name": "Cultural Sensitivity",
+      "search_variations": [
+        "cultural sensitivity"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "timing_of_god",
+      "display_name": "Timing Of God",
+      "search_variations": [
+        "timing of god"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "shepherding_ministry",
+      "display_name": "Shepherding Ministry",
+      "search_variations": [
+        "shepherding ministry"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "pastoral_gifts",
+      "display_name": "Pastoral Gifts",
+      "search_variations": [
+        "pastoral gifts"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "divine_commissioning",
+      "display_name": "Divine Commissioning",
+      "search_variations": [
+        "divine commissioning"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "spiritual_resistance",
+      "display_name": "Spiritual Resistance",
+      "search_variations": [
+        "spiritual resistance"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "divine_compassion",
+      "display_name": "Divine Compassion",
+      "search_variations": [
+        "divine compassion"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "divine_transportation",
+      "display_name": "Divine Transportation",
+      "search_variations": [
+        "divine transportation"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "following_instructions",
+      "display_name": "Following Instructions",
+      "search_variations": [
+        "following instructions"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "divine_sovereignty_in_healing",
+      "display_name": "Divine Sovereignty In Healing",
+      "search_variations": [
+        "divine sovereignty in healing"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "body_of_christ_unity",
+      "display_name": "Body Of Christ Unity",
+      "search_variations": [
+        "body of christ unity"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "anthropology_biblical",
+      "display_name": "Anthropology Biblical",
+      "search_variations": [
+        "anthropology biblical"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "religious_tradition_hindrance",
+      "display_name": "Religious Tradition Hindrance",
+      "search_variations": [
+        "religious tradition hindrance"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "pastoral_experience",
+      "display_name": "Pastoral Experience",
+      "search_variations": [
+        "pastoral experience"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "sense_knowledge_faith",
+      "display_name": "Sense Knowledge Faith",
+      "search_variations": [
+        "sense knowledge faith"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "family_dynamics",
+      "display_name": "Family Dynamics",
+      "search_variations": [
+        "family dynamics"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "manifestations_of_gods_glory",
+      "display_name": "Manifestations Of Gods Glory",
+      "search_variations": [
+        "manifestations of gods glory"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "disobedience_and_sickness",
+      "display_name": "Disobedience And Sickness",
+      "search_variations": [
+        "disobedience and sickness"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "afterlife_realities",
+      "display_name": "Afterlife Realities",
+      "search_variations": [
+        "afterlife realities"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "disobedience_and_consequences",
+      "display_name": "Disobedience And Consequences",
+      "search_variations": [
+        "disobedience and consequences"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "sexual_purity",
+      "display_name": "Sexual Purity",
+      "search_variations": [
+        "sexual purity"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "homosexuality_and_christianity",
+      "display_name": "Homosexuality And Christianity",
+      "search_variations": [
+        "homosexuality and christianity"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "laying_on_of_hands_doctrine",
+      "display_name": "Laying On Of Hands Doctrine",
+      "search_variations": [
+        "laying on of hands doctrine"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "covenant_prayer",
+      "display_name": "Covenant Prayer",
+      "search_variations": [
+        "covenant prayer"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "revival_principles",
+      "display_name": "Revival Principles",
+      "search_variations": [
+        "revival principles"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "resurrection_of_jesus",
+      "display_name": "Resurrection Of Jesus",
+      "search_variations": [
+        "resurrection of jesus"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "perseverance_in_prayer",
+      "display_name": "Perseverance In Prayer",
+      "search_variations": [
+        "perseverance in prayer"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "ministry_of_helps",
+      "display_name": "Ministry Of Helps",
+      "search_variations": [
+        "ministry of helps"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "pride_and_stubbornness",
+      "display_name": "Pride And Stubbornness",
+      "search_variations": [
+        "pride and stubbornness"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "spiritual_renewal",
+      "display_name": "Spiritual Renewal",
+      "search_variations": [
+        "spiritual renewal"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "specificity_in_prayer",
+      "display_name": "Specificity In Prayer",
+      "search_variations": [
+        "specificity in prayer"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "spiritual_momentum",
+      "display_name": "Spiritual Momentum",
+      "search_variations": [
+        "spiritual momentum"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "supernatural_intervention",
+      "display_name": "Supernatural Intervention",
+      "search_variations": [
+        "supernatural intervention"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "revival_history",
+      "display_name": "Revival History",
+      "search_variations": [
+        "revival history"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "invitation_to_repentance",
+      "display_name": "Invitation To Repentance",
+      "search_variations": [
+        "invitation to repentance"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "faith_growth",
+      "display_name": "Faith Growth",
+      "search_variations": [
+        "faith growth"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "fellowshipping_with_god",
+      "display_name": "Fellowshipping With God",
+      "search_variations": [
+        "fellowshipping with god"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "intercession_for_nations",
+      "display_name": "Intercession For Nations",
+      "search_variations": [
+        "intercession for nations"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "spiritual_kingdoms",
+      "display_name": "Spiritual Kingdoms",
+      "search_variations": [
+        "spiritual kingdoms"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "manifestation_of_glory",
+      "display_name": "Manifestation Of Glory",
+      "search_variations": [
+        "manifestation of glory"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "praise_expressions",
+      "display_name": "Praise Expressions",
+      "search_variations": [
+        "praise expressions"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "consecration",
+      "display_name": "Consecration",
+      "search_variations": [
+        "consecration"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "pride_and_arrogance",
+      "display_name": "Pride And Arrogance",
+      "search_variations": [
+        "pride and arrogance"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "intercessory_prayer_burden",
+      "display_name": "Intercessory Prayer Burden",
+      "search_variations": [
+        "intercessory prayer burden"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "burden_for_souls",
+      "display_name": "Burden For Souls",
+      "search_variations": [
+        "burden for souls"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "divine_warning",
+      "display_name": "Divine Warning",
+      "search_variations": [
+        "divine warning"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "attention_seeking_behavior",
+      "display_name": "Attention Seeking Behavior",
+      "search_variations": [
+        "attention seeking behavior"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "humor_in_preaching",
+      "display_name": "Humor In Preaching",
+      "search_variations": [
+        "humor in preaching"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "hoarding",
+      "display_name": "Hoarding",
+      "search_variations": [
+        "hoarding"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "prayer_for_workers",
+      "display_name": "Prayer For Workers",
+      "search_variations": [
+        "prayer for workers"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "spiritual_joy",
+      "display_name": "Spiritual Joy",
+      "search_variations": [
+        "spiritual joy"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "will_to_live",
+      "display_name": "Will To Live",
+      "search_variations": [
+        "will to live"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "mental_illness_deliverance",
+      "display_name": "Mental Illness Deliverance",
+      "search_variations": [
+        "mental illness deliverance"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "childhood_illness",
+      "display_name": "Childhood Illness",
+      "search_variations": [
+        "childhood illness"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "offense_and_strife",
+      "display_name": "Offense And Strife",
+      "search_variations": [
+        "offense and strife"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "manifestation_of_god",
+      "display_name": "Manifestation Of God",
+      "search_variations": [
+        "manifestation of god"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "misinterpreted_spiritual_gifts",
+      "display_name": "Misinterpreted Spiritual Gifts",
+      "search_variations": [
+        "misinterpreted spiritual gifts"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "church_membership",
+      "display_name": "Church Membership",
+      "search_variations": [
+        "church membership"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "spiritual_manifestation",
+      "display_name": "Spiritual Manifestation",
+      "search_variations": [
+        "spiritual manifestation"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "overcoming_poverty",
+      "display_name": "Overcoming Poverty",
+      "search_variations": [
+        "overcoming poverty"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "conditional_healing",
+      "display_name": "Conditional Healing",
+      "search_variations": [
+        "conditional healing"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "progressive_revelation",
+      "display_name": "Progressive Revelation",
+      "search_variations": [
+        "progressive revelation"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "integrity_in_ministry",
+      "display_name": "Integrity In Ministry",
+      "search_variations": [
+        "integrity in ministry"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "confession_of_death",
+      "display_name": "Confession Of Death",
+      "search_variations": [
+        "confession of death"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "interpersonal_conflict",
+      "display_name": "Interpersonal Conflict",
+      "search_variations": [
+        "interpersonal conflict"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "calling_to_ministry",
+      "display_name": "Calling To Ministry",
+      "search_variations": [
+        "calling to ministry"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "addiction_overcoming",
+      "display_name": "Addiction Overcoming",
+      "search_variations": [
+        "addiction overcoming"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "law_of_contact_and_transmission",
+      "display_name": "Law Of Contact And Transmission",
+      "search_variations": [
+        "law of contact and transmission"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "praying_according_to_gods_will",
+      "display_name": "Praying According To Gods Will",
+      "search_variations": [
+        "praying according to gods will"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "supernatural_living",
+      "display_name": "Supernatural Living",
+      "search_variations": [
+        "supernatural living"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "ministerial_qualifications",
+      "display_name": "Ministerial Qualifications",
+      "search_variations": [
+        "ministerial qualifications"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "demonic_influence",
+      "display_name": "Demonic Influence",
+      "search_variations": [
+        "demonic influence"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "rejection_of_god",
+      "display_name": "Rejection Of God",
+      "search_variations": [
+        "rejection of god"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "mind_vs_spirit",
+      "display_name": "Mind Vs Spirit",
+      "search_variations": [
+        "mind vs spirit"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "missionary_support",
+      "display_name": "Missionary Support",
+      "search_variations": [
+        "missionary support"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "theological_disputes",
+      "display_name": "Theological Disputes",
+      "search_variations": [
+        "theological disputes"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "source_of_sickness",
+      "display_name": "Source Of Sickness",
+      "search_variations": [
+        "source of sickness"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "vision_casting",
+      "display_name": "Vision Casting",
+      "search_variations": [
+        "vision casting"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "ministry_development",
+      "display_name": "Ministry Development",
+      "search_variations": [
+        "ministry development"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "premature_birth",
+      "display_name": "Premature Birth",
+      "search_variations": [
+        "premature birth"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "forerunner_ministry",
+      "display_name": "Forerunner Ministry",
+      "search_variations": [
+        "forerunner ministry"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "faith_vs_feeling",
+      "display_name": "Faith Vs Feeling",
+      "search_variations": [
+        "faith vs feeling"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "nature_of_spirits",
+      "display_name": "Nature Of Spirits",
+      "search_variations": [
+        "nature of spirits"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "origins_of_evil",
+      "display_name": "Origins Of Evil",
+      "search_variations": [
+        "origins of evil"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "religious_tradition",
+      "display_name": "Religious Tradition",
+      "search_variations": [
+        "religious tradition"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "intuition",
+      "display_name": "Intuition",
+      "search_variations": [
+        "intuition"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "unconventional_healing_methods",
+      "display_name": "Unconventional Healing Methods",
+      "search_variations": [
+        "unconventional healing methods"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "inward_vs_outward_man",
+      "display_name": "Inward Vs Outward Man",
+      "search_variations": [
+        "inward vs outward man"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "holiness_movement",
+      "display_name": "Holiness Movement",
+      "search_variations": [
+        "holiness movement"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "willpower_vs_faith",
+      "display_name": "Willpower Vs Faith",
+      "search_variations": [
+        "willpower vs faith"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "parenting_responsibilities",
+      "display_name": "Parenting Responsibilities",
+      "search_variations": [
+        "parenting responsibilities"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "acting_on_gods_word",
+      "display_name": "Acting On Gods Word",
+      "search_variations": [
+        "acting on gods word"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "thought_life_control",
+      "display_name": "Thought Life Control",
+      "search_variations": [
+        "thought life control"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "greek_word_study",
+      "display_name": "Greek Word Study",
+      "search_variations": [
+        "greek word study"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "religious_indoctrination",
+      "display_name": "Religious Indoctrination",
+      "search_variations": [
+        "religious indoctrination"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "intercession_for_others",
+      "display_name": "Intercession For Others",
+      "search_variations": [
+        "intercession for others"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "spiritual_inheritance",
+      "display_name": "Spiritual Inheritance",
+      "search_variations": [
+        "spiritual inheritance"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "healing_revival_history",
+      "display_name": "Healing Revival History",
+      "search_variations": [
+        "healing revival history"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "negotiation_strategy",
+      "display_name": "Negotiation Strategy",
+      "search_variations": [
+        "negotiation strategy"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "parenting_faith",
+      "display_name": "Parenting Faith",
+      "search_variations": [
+        "parenting faith"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "missing_persons",
+      "display_name": "Missing Persons",
+      "search_variations": [
+        "missing persons"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "childhood_obedience",
+      "display_name": "Childhood Obedience",
+      "search_variations": [
+        "childhood obedience"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "order_in_worship",
+      "display_name": "Order In Worship",
+      "search_variations": [
+        "order in worship"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "obedience_to_instructions",
+      "display_name": "Obedience To Instructions",
+      "search_variations": [
+        "obedience to instructions"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "false_teachers",
+      "display_name": "False Teachers",
+      "search_variations": [
+        "false teachers"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "leadership_principles",
+      "display_name": "Leadership Principles",
+      "search_variations": [
+        "leadership principles"
+      ],
+      "parent_category": null,
+      "count": 4
+    },
+    {
+      "id": "near_death_experience_testimony",
+      "display_name": "Near Death Experience Testimony",
+      "search_variations": [
+        "near death experience testimony"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "financial_planning",
+      "display_name": "Financial Planning",
+      "search_variations": [
+        "financial planning"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "pentecost_experience",
+      "display_name": "Pentecost Experience",
+      "search_variations": [
+        "pentecost experience"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "personal_routines",
+      "display_name": "Personal Routines",
+      "search_variations": [
+        "personal routines"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "financial_hardship",
+      "display_name": "Financial Hardship",
+      "search_variations": [
+        "financial hardship"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "financial_wisdom",
+      "display_name": "Financial Wisdom",
+      "search_variations": [
+        "financial wisdom"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "deliverance_from_oppression",
+      "display_name": "Deliverance From Oppression",
+      "search_variations": [
+        "deliverance from oppression"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "pastoral_life",
+      "display_name": "Pastoral Life",
+      "search_variations": [
+        "pastoral life"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "obedience_to_the_word",
+      "display_name": "Obedience To The Word",
+      "search_variations": [
+        "obedience to the word"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "church_planting_challenges",
+      "display_name": "Church Planting Challenges",
+      "search_variations": [
+        "church planting challenges"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_resilience",
+      "display_name": "Spiritual Resilience",
+      "search_variations": [
+        "spiritual resilience"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "preaching_strategy",
+      "display_name": "Preaching Strategy",
+      "search_variations": [
+        "preaching strategy"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "pentecostal_movement_history",
+      "display_name": "Pentecostal Movement History",
+      "search_variations": [
+        "pentecostal movement history"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "conscience",
+      "display_name": "Conscience",
+      "search_variations": [
+        "conscience"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "receiving_the_holy_spirit",
+      "display_name": "Receiving The Holy Spirit",
+      "search_variations": [
+        "receiving the holy spirit"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "getting_lost_in_the_spirit",
+      "display_name": "Getting Lost In The Spirit",
+      "search_variations": [
+        "getting lost in the spirit"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "media_outreach",
+      "display_name": "Media Outreach",
+      "search_variations": [
+        "media outreach"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "seared_conscience",
+      "display_name": "Seared Conscience",
+      "search_variations": [
+        "seared conscience"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "following_gods_will",
+      "display_name": "Following Gods Will",
+      "search_variations": [
+        "following gods will"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "operating_in_the_spirit",
+      "display_name": "Operating In The Spirit",
+      "search_variations": [
+        "operating in the spirit"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "burden_of_prayer",
+      "display_name": "Burden Of Prayer",
+      "search_variations": [
+        "burden of prayer"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "balance_in_ministry",
+      "display_name": "Balance In Ministry",
+      "search_variations": [
+        "balance in ministry"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "demon_expulsion",
+      "display_name": "Demon Expulsion",
+      "search_variations": [
+        "demon expulsion"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "impartation_of_gifts",
+      "display_name": "Impartation Of Gifts",
+      "search_variations": [
+        "impartation of gifts"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "church_unity",
+      "display_name": "Church Unity",
+      "search_variations": [
+        "church unity"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "child_development",
+      "display_name": "Child Development",
+      "search_variations": [
+        "child development"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "reverence_in_worship",
+      "display_name": "Reverence In Worship",
+      "search_variations": [
+        "reverence in worship"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "praise_as_weapon",
+      "display_name": "Praise As Weapon",
+      "search_variations": [
+        "praise as weapon"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "prophetic_discernment",
+      "display_name": "Prophetic Discernment",
+      "search_variations": [
+        "prophetic discernment"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "types_of_visions",
+      "display_name": "Types Of Visions",
+      "search_variations": [
+        "types of visions"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "discernment_of_spirit",
+      "display_name": "Discernment Of Spirit",
+      "search_variations": [
+        "discernment of spirit"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "layman_ministry",
+      "display_name": "Layman Ministry",
+      "search_variations": [
+        "layman ministry"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "angelology",
+      "display_name": "Angelology",
+      "search_variations": [
+        "angelology"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "perseverance_in_trials",
+      "display_name": "Perseverance In Trials",
+      "search_variations": [
+        "perseverance in trials"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "works_of_the_flesh",
+      "display_name": "Works Of The Flesh",
+      "search_variations": [
+        "works of the flesh"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "supernatural_phenomena",
+      "display_name": "Supernatural Phenomena",
+      "search_variations": [
+        "supernatural phenomena"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "hypocrisy_in_church",
+      "display_name": "Hypocrisy In Church",
+      "search_variations": [
+        "hypocrisy in church"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "sense_knowledge_vs_faith",
+      "display_name": "Sense Knowledge Vs Faith",
+      "search_variations": [
+        "sense knowledge vs faith"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "stewardship_of_body",
+      "display_name": "Stewardship Of Body",
+      "search_variations": [
+        "stewardship of body"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "casting_burdens",
+      "display_name": "Casting Burdens",
+      "search_variations": [
+        "casting burdens"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_perception",
+      "display_name": "Spiritual Perception",
+      "search_variations": [
+        "spiritual perception"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "faith_and_action",
+      "display_name": "Faith And Action",
+      "search_variations": [
+        "faith and action"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "creation_account",
+      "display_name": "Creation Account",
+      "search_variations": [
+        "creation account"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "balance_in_doctrine",
+      "display_name": "Balance In Doctrine",
+      "search_variations": [
+        "balance in doctrine"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "discerning_gods_voice",
+      "display_name": "Discerning Gods Voice",
+      "search_variations": [
+        "discerning gods voice"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "following_gods_plan",
+      "display_name": "Following Gods Plan",
+      "search_variations": [
+        "following gods plan"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "discernment_of_gods_will",
+      "display_name": "Discernment Of Gods Will",
+      "search_variations": [
+        "discernment of gods will"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "satanic_deception",
+      "display_name": "Satanic Deception",
+      "search_variations": [
+        "satanic deception"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "adam_and_eve_fall",
+      "display_name": "Adam And Eve Fall",
+      "search_variations": [
+        "adam and eve fall"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "divine_attributes",
+      "display_name": "Divine Attributes",
+      "search_variations": [
+        "divine attributes"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "obedience_to_gods_commands",
+      "display_name": "Obedience To Gods Commands",
+      "search_variations": [
+        "obedience to gods commands"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "resurrection_life",
+      "display_name": "Resurrection Life",
+      "search_variations": [
+        "resurrection life"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "boldness_in_faith",
+      "display_name": "Boldness In Faith",
+      "search_variations": [
+        "boldness in faith"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "faith_in_action",
+      "display_name": "Faith In Action",
+      "search_variations": [
+        "faith in action"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "imitating_christ",
+      "display_name": "Imitating Christ",
+      "search_variations": [
+        "imitating christ"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "dealing_with_doubt",
+      "display_name": "Dealing With Doubt",
+      "search_variations": [
+        "dealing with doubt"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "discipleship_challenges",
+      "display_name": "Discipleship Challenges",
+      "search_variations": [
+        "discipleship challenges"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "mind_control",
+      "display_name": "Mind Control",
+      "search_variations": [
+        "mind control"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "decision_making",
+      "display_name": "Decision Making",
+      "search_variations": [
+        "decision making"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "manifestation_of_gods_presence",
+      "display_name": "Manifestation Of Gods Presence",
+      "search_variations": [
+        "manifestation of gods presence"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "breaking_yokes",
+      "display_name": "Breaking Yokes",
+      "search_variations": [
+        "breaking yokes"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_progress",
+      "display_name": "Spiritual Progress",
+      "search_variations": [
+        "spiritual progress"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "divine_nature",
+      "display_name": "Divine Nature",
+      "search_variations": [
+        "divine nature"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "confession_of_sin",
+      "display_name": "Confession Of Sin",
+      "search_variations": [
+        "confession of sin"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "prayer_for_nations",
+      "display_name": "Prayer For Nations",
+      "search_variations": [
+        "prayer for nations"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_realm_perception",
+      "display_name": "Spiritual Realm Perception",
+      "search_variations": [
+        "spiritual realm perception"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "nature_of_sin",
+      "display_name": "Nature Of Sin",
+      "search_variations": [
+        "nature of sin"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_leadership",
+      "display_name": "Spiritual Leadership",
+      "search_variations": [
+        "spiritual leadership"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "divine_assignment",
+      "display_name": "Divine Assignment",
+      "search_variations": [
+        "divine assignment"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "new_covenant_theology",
+      "display_name": "New Covenant Theology",
+      "search_variations": [
+        "new covenant theology"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "manifestations_of_holy_spirit",
+      "display_name": "Manifestations Of Holy Spirit",
+      "search_variations": [
+        "manifestations of holy spirit"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_encounter",
+      "display_name": "Spiritual Encounter",
+      "search_variations": [
+        "spiritual encounter"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "present_tense_faith",
+      "display_name": "Present Tense Faith",
+      "search_variations": [
+        "present tense faith"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "gods_will_and_healing",
+      "display_name": "Gods Will And Healing",
+      "search_variations": [
+        "gods will and healing"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_preparation",
+      "display_name": "Spiritual Preparation",
+      "search_variations": [
+        "spiritual preparation"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "singing_in_the_spirit",
+      "display_name": "Singing In The Spirit",
+      "search_variations": [
+        "singing in the spirit"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "church_building_campaign",
+      "display_name": "Church Building Campaign",
+      "search_variations": [
+        "church building campaign"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_battery_charging",
+      "display_name": "Spiritual Battery Charging",
+      "search_variations": [
+        "spiritual battery charging"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "overcoming_bullying",
+      "display_name": "Overcoming Bullying",
+      "search_variations": [
+        "overcoming bullying"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "surrender_to_god",
+      "display_name": "Surrender To God",
+      "search_variations": [
+        "surrender to god"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "mental_illness_spiritual_causes",
+      "display_name": "Mental Illness Spiritual Causes",
+      "search_variations": [
+        "mental illness spiritual causes"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "intercession_for_loved_ones",
+      "display_name": "Intercession For Loved Ones",
+      "search_variations": [
+        "intercession for loved ones"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "church_dynamics",
+      "display_name": "Church Dynamics",
+      "search_variations": [
+        "church dynamics"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "abusive_relationships",
+      "display_name": "Abusive Relationships",
+      "search_variations": [
+        "abusive relationships"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_mapping",
+      "display_name": "Spiritual Mapping",
+      "search_variations": [
+        "spiritual mapping"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "outreach_strategies",
+      "display_name": "Outreach Strategies",
+      "search_variations": [
+        "outreach strategies"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "pastoral_qualifications",
+      "display_name": "Pastoral Qualifications",
+      "search_variations": [
+        "pastoral qualifications"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "prosperity_mentality",
+      "display_name": "Prosperity Mentality",
+      "search_variations": [
+        "prosperity mentality"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "walking_with_god",
+      "display_name": "Walking With God",
+      "search_variations": [
+        "walking with god"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "family_of_god",
+      "display_name": "Family Of God",
+      "search_variations": [
+        "family of god"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "operating_in_spiritual_gifts",
+      "display_name": "Operating In Spiritual Gifts",
+      "search_variations": [
+        "operating in spiritual gifts"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "dealing_with_aggression",
+      "display_name": "Dealing With Aggression",
+      "search_variations": [
+        "dealing with aggression"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "false_teachings",
+      "display_name": "False Teachings",
+      "search_variations": [
+        "false teachings"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "pastoral_authority",
+      "display_name": "Pastoral Authority",
+      "search_variations": [
+        "pastoral authority"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_nourishment",
+      "display_name": "Spiritual Nourishment",
+      "search_variations": [
+        "spiritual nourishment"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "marital_roles",
+      "display_name": "Marital Roles",
+      "search_variations": [
+        "marital roles"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "shepherd_heart",
+      "display_name": "Shepherd Heart",
+      "search_variations": [
+        "shepherd heart"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "roles_of_women_in_church",
+      "display_name": "Roles Of Women In Church",
+      "search_variations": [
+        "roles of women in church"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "equality_in_christ",
+      "display_name": "Equality In Christ",
+      "search_variations": [
+        "equality in christ"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "visionary_experience",
+      "display_name": "Visionary Experience",
+      "search_variations": [
+        "visionary experience"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "manifestations_of_gods_presence",
+      "display_name": "Manifestations Of Gods Presence",
+      "search_variations": [
+        "manifestations of gods presence"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "divine_sovereignty",
+      "display_name": "Divine Sovereignty",
+      "search_variations": [
+        "divine sovereignty"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "faith_and_doubt",
+      "display_name": "Faith And Doubt",
+      "search_variations": [
+        "faith and doubt"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "human_spirit",
+      "display_name": "Human Spirit",
+      "search_variations": [
+        "human spirit"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "boldness_in_witnessing",
+      "display_name": "Boldness In Witnessing",
+      "search_variations": [
+        "boldness in witnessing"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "hindrances_to_faith",
+      "display_name": "Hindrances To Faith",
+      "search_variations": [
+        "hindrances to faith"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "discipline_of_appetite",
+      "display_name": "Discipline Of Appetite",
+      "search_variations": [
+        "discipline of appetite"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "teaching_style",
+      "display_name": "Teaching Style",
+      "search_variations": [
+        "teaching style"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "meditation_on_scripture",
+      "display_name": "Meditation On Scripture",
+      "search_variations": [
+        "meditation on scripture"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "believer_identity",
+      "display_name": "Believer Identity",
+      "search_variations": [
+        "believer identity"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "sermon_structure",
+      "display_name": "Sermon Structure",
+      "search_variations": [
+        "sermon structure"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "kenosis",
+      "display_name": "Kenosis",
+      "search_variations": [
+        "kenosis"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "power_of_confession",
+      "display_name": "Power Of Confession",
+      "search_variations": [
+        "power of confession"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "religious_judgment",
+      "display_name": "Religious Judgment",
+      "search_variations": [
+        "religious judgment"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spirit_being_identity",
+      "display_name": "Spirit Being Identity",
+      "search_variations": [
+        "spirit being identity"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "pastoral_burden",
+      "display_name": "Pastoral Burden",
+      "search_variations": [
+        "pastoral burden"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "deliverance_prayer",
+      "display_name": "Deliverance Prayer",
+      "search_variations": [
+        "deliverance prayer"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "fear_of_sickness",
+      "display_name": "Fear Of Sickness",
+      "search_variations": [
+        "fear of sickness"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "angelic_visitation",
+      "display_name": "Angelic Visitation",
+      "search_variations": [
+        "angelic visitation"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "divine_intervention_through_prayer",
+      "display_name": "Divine Intervention Through Prayer",
+      "search_variations": [
+        "divine intervention through prayer"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "self_deception",
+      "display_name": "Self Deception",
+      "search_variations": [
+        "self deception"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "angelic_intervention",
+      "display_name": "Angelic Intervention",
+      "search_variations": [
+        "angelic intervention"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "financial_giving",
+      "display_name": "Financial Giving",
+      "search_variations": [
+        "financial giving"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_conviction",
+      "display_name": "Spiritual Conviction",
+      "search_variations": [
+        "spiritual conviction"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spirit_led_ministry",
+      "display_name": "Spirit Led Ministry",
+      "search_variations": [
+        "spirit led ministry"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "time_distortion_in_prayer",
+      "display_name": "Time Distortion In Prayer",
+      "search_variations": [
+        "time distortion in prayer"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "perseverance_in_adversity",
+      "display_name": "Perseverance In Adversity",
+      "search_variations": [
+        "perseverance in adversity"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "pastoral_finances",
+      "display_name": "Pastoral Finances",
+      "search_variations": [
+        "pastoral finances"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "self_judgment",
+      "display_name": "Self Judgment",
+      "search_variations": [
+        "self judgment"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "deity_of_christ",
+      "display_name": "Deity Of Christ",
+      "search_variations": [
+        "deity of christ"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "gender_identity",
+      "display_name": "Gender Identity",
+      "search_variations": [
+        "gender identity"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "communion_with_god",
+      "display_name": "Communion With God",
+      "search_variations": [
+        "communion with god"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "apologetics",
+      "display_name": "Apologetics",
+      "search_variations": [
+        "apologetics"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "supernatural_realm",
+      "display_name": "Supernatural Realm",
+      "search_variations": [
+        "supernatural realm"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "speaking_into_existence",
+      "display_name": "Speaking Into Existence",
+      "search_variations": [
+        "speaking into existence"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "dancing_in_the_spirit",
+      "display_name": "Dancing In The Spirit",
+      "search_variations": [
+        "dancing in the spirit"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "political_prophecy",
+      "display_name": "Political Prophecy",
+      "search_variations": [
+        "political prophecy"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "divine_initiation",
+      "display_name": "Divine Initiation",
+      "search_variations": [
+        "divine initiation"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "expressive_worship",
+      "display_name": "Expressive Worship",
+      "search_variations": [
+        "expressive worship"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "dissemination_of_teaching",
+      "display_name": "Dissemination Of Teaching",
+      "search_variations": [
+        "dissemination of teaching"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "breaking_habits",
+      "display_name": "Breaking Habits",
+      "search_variations": [
+        "breaking habits"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "evangelism_challenges",
+      "display_name": "Evangelism Challenges",
+      "search_variations": [
+        "evangelism challenges"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_parenting",
+      "display_name": "Spiritual Parenting",
+      "search_variations": [
+        "spiritual parenting"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_groaning",
+      "display_name": "Spiritual Groaning",
+      "search_variations": [
+        "spiritual groaning"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_birth_pangs",
+      "display_name": "Spiritual Birth Pangs",
+      "search_variations": [
+        "spiritual birth pangs"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_anguish",
+      "display_name": "Spiritual Anguish",
+      "search_variations": [
+        "spiritual anguish"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "sin_and_its_consequences",
+      "display_name": "Sin And Its Consequences",
+      "search_variations": [
+        "sin and its consequences"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_receptivity",
+      "display_name": "Spiritual Receptivity",
+      "search_variations": [
+        "spiritual receptivity"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "teaching_methods",
+      "display_name": "Teaching Methods",
+      "search_variations": [
+        "teaching methods"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "soul_travail",
+      "display_name": "Soul Travail",
+      "search_variations": [
+        "soul travail"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "national_intercession",
+      "display_name": "National Intercession",
+      "search_variations": [
+        "national intercession"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "ecstatic_utterance",
+      "display_name": "Ecstatic Utterance",
+      "search_variations": [
+        "ecstatic utterance"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_pressure",
+      "display_name": "Spiritual Pressure",
+      "search_variations": [
+        "spiritual pressure"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "divine_utterance",
+      "display_name": "Divine Utterance",
+      "search_variations": [
+        "divine utterance"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "motives_in_ministry",
+      "display_name": "Motives In Ministry",
+      "search_variations": [
+        "motives in ministry"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "living_by_faith",
+      "display_name": "Living By Faith",
+      "search_variations": [
+        "living by faith"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "faith_promise",
+      "display_name": "Faith Promise",
+      "search_variations": [
+        "faith promise"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spirit_of_intercession",
+      "display_name": "Spirit Of Intercession",
+      "search_variations": [
+        "spirit of intercession"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "church_funding",
+      "display_name": "Church Funding",
+      "search_variations": [
+        "church funding"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "dream_interpretation",
+      "display_name": "Dream Interpretation",
+      "search_variations": [
+        "dream interpretation"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "retaining_healing",
+      "display_name": "Retaining Healing",
+      "search_variations": [
+        "retaining healing"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "religious_bondage",
+      "display_name": "Religious Bondage",
+      "search_variations": [
+        "religious bondage"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "prayer_in_tongues",
+      "display_name": "Prayer In Tongues",
+      "search_variations": [
+        "prayer in tongues"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "speaking_in_new_tongues",
+      "display_name": "Speaking In New Tongues",
+      "search_variations": [
+        "speaking in new tongues"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_prompting",
+      "display_name": "Spiritual Prompting",
+      "search_variations": [
+        "spiritual prompting"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_discernment_of_death",
+      "display_name": "Spiritual Discernment Of Death",
+      "search_variations": [
+        "spiritual discernment of death"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "expression_of_joy",
+      "display_name": "Expression Of Joy",
+      "search_variations": [
+        "expression of joy"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "anointing_with_oil",
+      "display_name": "Anointing With Oil",
+      "search_variations": [
+        "anointing with oil"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "obedience_to_gods_word",
+      "display_name": "Obedience To Gods Word",
+      "search_variations": [
+        "obedience to gods word"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "divine_intervention_in_crisis",
+      "display_name": "Divine Intervention In Crisis",
+      "search_variations": [
+        "divine intervention in crisis"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "manifest_presence",
+      "display_name": "Manifest Presence",
+      "search_variations": [
+        "manifest presence"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "new_creation_reality",
+      "display_name": "New Creation Reality",
+      "search_variations": [
+        "new creation reality"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "unity_in_prayer",
+      "display_name": "Unity In Prayer",
+      "search_variations": [
+        "unity in prayer"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "advaita_vedanta",
+      "display_name": "Advaita Vedanta",
+      "search_variations": [
+        "advaita vedanta"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "prayer_and_praise_balance",
+      "display_name": "Prayer And Praise Balance",
+      "search_variations": [
+        "prayer and praise balance"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "revelation_gifts",
+      "display_name": "Revelation Gifts",
+      "search_variations": [
+        "revelation gifts"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "comfort_in_grief",
+      "display_name": "Comfort In Grief",
+      "search_variations": [
+        "comfort in grief"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "divine_will_for_healing",
+      "display_name": "Divine Will For Healing",
+      "search_variations": [
+        "divine will for healing"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "community_support",
+      "display_name": "Community Support",
+      "search_variations": [
+        "community support"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "receiving_divine_healing",
+      "display_name": "Receiving Divine Healing",
+      "search_variations": [
+        "receiving divine healing"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "demonic_activity",
+      "display_name": "Demonic Activity",
+      "search_variations": [
+        "demonic activity"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "deliverance_from_demonic_influence",
+      "display_name": "Deliverance From Demonic Influence",
+      "search_variations": [
+        "deliverance from demonic influence"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "taking_opportunities",
+      "display_name": "Taking Opportunities",
+      "search_variations": [
+        "taking opportunities"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "divine_sovereignty_and_prayer",
+      "display_name": "Divine Sovereignty And Prayer",
+      "search_variations": [
+        "divine sovereignty and prayer"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_expressions",
+      "display_name": "Spiritual Expressions",
+      "search_variations": [
+        "spiritual expressions"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "time_management_in_ministry",
+      "display_name": "Time Management In Ministry",
+      "search_variations": [
+        "time management in ministry"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "intercession_for_family",
+      "display_name": "Intercession For Family",
+      "search_variations": [
+        "intercession for family"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "head_faith_vs_heart_faith",
+      "display_name": "Head Faith Vs Heart Faith",
+      "search_variations": [
+        "head faith vs heart faith"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "parenting_style",
+      "display_name": "Parenting Style",
+      "search_variations": [
+        "parenting style"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "criticism_of_others",
+      "display_name": "Criticism Of Others",
+      "search_variations": [
+        "criticism of others"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "infertility",
+      "display_name": "Infertility",
+      "search_variations": [
+        "infertility"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "deliverance_from_spiritual_oppression",
+      "display_name": "Deliverance From Spiritual Oppression",
+      "search_variations": [
+        "deliverance from spiritual oppression"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "cessationism",
+      "display_name": "Cessationism",
+      "search_variations": [
+        "cessationism"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "mental_illness_healing",
+      "display_name": "Mental Illness Healing",
+      "search_variations": [
+        "mental illness healing"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "hindrances_to_healing",
+      "display_name": "Hindrances To Healing",
+      "search_variations": [
+        "hindrances to healing"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "divine_presence",
+      "display_name": "Divine Presence",
+      "search_variations": [
+        "divine presence"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "controlling_emotions",
+      "display_name": "Controlling Emotions",
+      "search_variations": [
+        "controlling emotions"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "interpersonal_relationships",
+      "display_name": "Interpersonal Relationships",
+      "search_variations": [
+        "interpersonal relationships"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "divine_blessing",
+      "display_name": "Divine Blessing",
+      "search_variations": [
+        "divine blessing"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "dependence_on_god",
+      "display_name": "Dependence On God",
+      "search_variations": [
+        "dependence on god"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "witnessing",
+      "display_name": "Witnessing",
+      "search_variations": [
+        "witnessing"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "resurrection_from_death",
+      "display_name": "Resurrection From Death",
+      "search_variations": [
+        "resurrection from death"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "praying_in_other_tongues",
+      "display_name": "Praying In Other Tongues",
+      "search_variations": [
+        "praying in other tongues"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "supernatural_revelation",
+      "display_name": "Supernatural Revelation",
+      "search_variations": [
+        "supernatural revelation"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "boldness_in_prayer",
+      "display_name": "Boldness In Prayer",
+      "search_variations": [
+        "boldness in prayer"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "obedience_to_spirit",
+      "display_name": "Obedience To Spirit",
+      "search_variations": [
+        "obedience to spirit"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "book_distribution",
+      "display_name": "Book Distribution",
+      "search_variations": [
+        "book distribution"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_hunger",
+      "display_name": "Spiritual Hunger",
+      "search_variations": [
+        "spiritual hunger"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "resurrection",
+      "display_name": "Resurrection",
+      "search_variations": [
+        "resurrection"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "pastoral_stewardship",
+      "display_name": "Pastoral Stewardship",
+      "search_variations": [
+        "pastoral stewardship"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "business_success",
+      "display_name": "Business Success",
+      "search_variations": [
+        "business success"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "manifestation_of_power",
+      "display_name": "Manifestation Of Power",
+      "search_variations": [
+        "manifestation of power"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "understanding_scripture",
+      "display_name": "Understanding Scripture",
+      "search_variations": [
+        "understanding scripture"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spirit_soul_distinction",
+      "display_name": "Spirit Soul Distinction",
+      "search_variations": [
+        "spirit soul distinction"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "unequally_yoked",
+      "display_name": "Unequally Yoked",
+      "search_variations": [
+        "unequally yoked"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "christian_attitude",
+      "display_name": "Christian Attitude",
+      "search_variations": [
+        "christian attitude"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "satanic_oppression",
+      "display_name": "Satanic Oppression",
+      "search_variations": [
+        "satanic oppression"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "understanding_gods_nature",
+      "display_name": "Understanding Gods Nature",
+      "search_variations": [
+        "understanding gods nature"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "camp_meetings",
+      "display_name": "Camp Meetings",
+      "search_variations": [
+        "camp meetings"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "cooperation_with_god",
+      "display_name": "Cooperation With God",
+      "search_variations": [
+        "cooperation with god"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "inner_freedom",
+      "display_name": "Inner Freedom",
+      "search_variations": [
+        "inner freedom"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "divine_sovereignty_vs_human_free_will",
+      "display_name": "Divine Sovereignty Vs Human Free Will",
+      "search_variations": [
+        "divine sovereignty vs human free will"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "priesthood_of_believers",
+      "display_name": "Priesthood Of Believers",
+      "search_variations": [
+        "priesthood of believers"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "church_community_care",
+      "display_name": "Church Community Care",
+      "search_variations": [
+        "church community care"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "ministerial_gifts",
+      "display_name": "Ministerial Gifts",
+      "search_variations": [
+        "ministerial gifts"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "orderly_worship",
+      "display_name": "Orderly Worship",
+      "search_variations": [
+        "orderly worship"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "decision_making_process",
+      "display_name": "Decision Making Process",
+      "search_variations": [
+        "decision making process"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "deliverance_from_demonic_oppression",
+      "display_name": "Deliverance From Demonic Oppression",
+      "search_variations": [
+        "deliverance from demonic oppression"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "pastoral_selection",
+      "display_name": "Pastoral Selection",
+      "search_variations": [
+        "pastoral selection"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "releasing_faith",
+      "display_name": "Releasing Faith",
+      "search_variations": [
+        "releasing faith"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "self_condemnation",
+      "display_name": "Self Condemnation",
+      "search_variations": [
+        "self condemnation"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "overcoming_challenges",
+      "display_name": "Overcoming Challenges",
+      "search_variations": [
+        "overcoming challenges"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "names_of_god",
+      "display_name": "Names Of God",
+      "search_variations": [
+        "names of god"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "sin_and_sickness_connection",
+      "display_name": "Sin And Sickness Connection",
+      "search_variations": [
+        "sin and sickness connection"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "supernatural_discernment",
+      "display_name": "Supernatural Discernment",
+      "search_variations": [
+        "supernatural discernment"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_attack",
+      "display_name": "Spiritual Attack",
+      "search_variations": [
+        "spiritual attack"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "receiving_divine_instruction",
+      "display_name": "Receiving Divine Instruction",
+      "search_variations": [
+        "receiving divine instruction"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "bible_study_methods",
+      "display_name": "Bible Study Methods",
+      "search_variations": [
+        "bible study methods"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "camp_meeting_tradition",
+      "display_name": "Camp Meeting Tradition",
+      "search_variations": [
+        "camp meeting tradition"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "inner_voice_guidance",
+      "display_name": "Inner Voice Guidance",
+      "search_variations": [
+        "inner voice guidance"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "discernment_in_worship",
+      "display_name": "Discernment In Worship",
+      "search_variations": [
+        "discernment in worship"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "diversities_of_operations",
+      "display_name": "Diversities Of Operations",
+      "search_variations": [
+        "diversities of operations"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spirit_of_prophecy",
+      "display_name": "Spirit Of Prophecy",
+      "search_variations": [
+        "spirit of prophecy"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "preaching_and_teaching",
+      "display_name": "Preaching And Teaching",
+      "search_variations": [
+        "preaching and teaching"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "assurance_of_salvation",
+      "display_name": "Assurance Of Salvation",
+      "search_variations": [
+        "assurance of salvation"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "gods_will",
+      "display_name": "Gods Will",
+      "search_variations": [
+        "gods will"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "reigning_in_life",
+      "display_name": "Reigning In Life",
+      "search_variations": [
+        "reigning in life"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "seeing_in_spirit",
+      "display_name": "Seeing In Spirit",
+      "search_variations": [
+        "seeing in spirit"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_eyesight",
+      "display_name": "Spiritual Eyesight",
+      "search_variations": [
+        "spiritual eyesight"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "pastoral_burnout",
+      "display_name": "Pastoral Burnout",
+      "search_variations": [
+        "pastoral burnout"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "frugality",
+      "display_name": "Frugality",
+      "search_variations": [
+        "frugality"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "speaking_things_into_existence",
+      "display_name": "Speaking Things Into Existence",
+      "search_variations": [
+        "speaking things into existence"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "mental_illness_spiritual_cause",
+      "display_name": "Mental Illness Spiritual Cause",
+      "search_variations": [
+        "mental illness spiritual cause"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spirit_world_realities",
+      "display_name": "Spirit World Realities",
+      "search_variations": [
+        "spirit world realities"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "unpardonable_sin",
+      "display_name": "Unpardonable Sin",
+      "search_variations": [
+        "unpardonable sin"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "support_of_ministry",
+      "display_name": "Support Of Ministry",
+      "search_variations": [
+        "support of ministry"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "altar_calls",
+      "display_name": "Altar Calls",
+      "search_variations": [
+        "altar calls"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_sins",
+      "display_name": "Spiritual Sins",
+      "search_variations": [
+        "spiritual sins"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "necromancy",
+      "display_name": "Necromancy",
+      "search_variations": [
+        "necromancy"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "motives_for_healing",
+      "display_name": "Motives For Healing",
+      "search_variations": [
+        "motives for healing"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "mercy_of_god",
+      "display_name": "Mercy Of God",
+      "search_variations": [
+        "mercy of god"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "gift_of_faith",
+      "display_name": "Gift Of Faith",
+      "search_variations": [
+        "gift of faith"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "pastoral_dissatisfaction",
+      "display_name": "Pastoral Dissatisfaction",
+      "search_variations": [
+        "pastoral dissatisfaction"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "anointing_through_music",
+      "display_name": "Anointing Through Music",
+      "search_variations": [
+        "anointing through music"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_gifts_in_church",
+      "display_name": "Spiritual Gifts In Church",
+      "search_variations": [
+        "spiritual gifts in church"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "false_doctrine",
+      "display_name": "False Doctrine",
+      "search_variations": [
+        "false doctrine"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_diet",
+      "display_name": "Spiritual Diet",
+      "search_variations": [
+        "spiritual diet"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "readiness_for_healing",
+      "display_name": "Readiness For Healing",
+      "search_variations": [
+        "readiness for healing"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "medical_intervention_vs_divine_healing",
+      "display_name": "Medical Intervention Vs Divine Healing",
+      "search_variations": [
+        "medical intervention vs divine healing"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "finding_gods_calling",
+      "display_name": "Finding Gods Calling",
+      "search_variations": [
+        "finding gods calling"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "prodigal_son_parable",
+      "display_name": "Prodigal Son Parable",
+      "search_variations": [
+        "prodigal son parable"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "shepherding_the_flock",
+      "display_name": "Shepherding The Flock",
+      "search_variations": [
+        "shepherding the flock"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "unbelief_hindering_ministry",
+      "display_name": "Unbelief Hindering Ministry",
+      "search_variations": [
+        "unbelief hindering ministry"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "persecution_of_christians",
+      "display_name": "Persecution Of Christians",
+      "search_variations": [
+        "persecution of christians"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "backsliding_and_restoration",
+      "display_name": "Backsliding And Restoration",
+      "search_variations": [
+        "backsliding and restoration"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "sermonizing_ability",
+      "display_name": "Sermonizing Ability",
+      "search_variations": [
+        "sermonizing ability"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "repentance_and_confession",
+      "display_name": "Repentance And Confession",
+      "search_variations": [
+        "repentance and confession"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "inward_voice",
+      "display_name": "Inward Voice",
+      "search_variations": [
+        "inward voice"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "church_outreach",
+      "display_name": "Church Outreach",
+      "search_variations": [
+        "church outreach"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "gods_perspective",
+      "display_name": "Gods Perspective",
+      "search_variations": [
+        "gods perspective"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "religious_hypocrisy",
+      "display_name": "Religious Hypocrisy",
+      "search_variations": [
+        "religious hypocrisy"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "divine_impressions",
+      "display_name": "Divine Impressions",
+      "search_variations": [
+        "divine impressions"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "repentance",
+      "display_name": "Repentance",
+      "search_variations": [
+        "repentance"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "praise_cure",
+      "display_name": "Praise Cure",
+      "search_variations": [
+        "praise cure"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "mindset_renewal",
+      "display_name": "Mindset Renewal",
+      "search_variations": [
+        "mindset renewal"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "confession_and_declaration",
+      "display_name": "Confession And Declaration",
+      "search_variations": [
+        "confession and declaration"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "devil_deception",
+      "display_name": "Devil Deception",
+      "search_variations": [
+        "devil deception"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "church_etiquette",
+      "display_name": "Church Etiquette",
+      "search_variations": [
+        "church etiquette"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "prophetic_visions",
+      "display_name": "Prophetic Visions",
+      "search_variations": [
+        "prophetic visions"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "intercessory_prayer_guidance",
+      "display_name": "Intercessory Prayer Guidance",
+      "search_variations": [
+        "intercessory prayer guidance"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "prayer_language",
+      "display_name": "Prayer Language",
+      "search_variations": [
+        "prayer language"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "prayer_persistence",
+      "display_name": "Prayer Persistence",
+      "search_variations": [
+        "prayer persistence"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "hypocrisy_in_prayer",
+      "display_name": "Hypocrisy In Prayer",
+      "search_variations": [
+        "hypocrisy in prayer"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "manifestation_of_spirit",
+      "display_name": "Manifestation Of Spirit",
+      "search_variations": [
+        "manifestation of spirit"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "full_gospel_churches",
+      "display_name": "Full Gospel Churches",
+      "search_variations": [
+        "full gospel churches"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "believing_gods_word",
+      "display_name": "Believing Gods Word",
+      "search_variations": [
+        "believing gods word"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "spiritual_refreshing",
+      "display_name": "Spiritual Refreshing",
+      "search_variations": [
+        "spiritual refreshing"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "dealing_with_death",
+      "display_name": "Dealing With Death",
+      "search_variations": [
+        "dealing with death"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "atonement",
+      "display_name": "Atonement",
+      "search_variations": [
+        "atonement"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "anointing_for_ministry",
+      "display_name": "Anointing For Ministry",
+      "search_variations": [
+        "anointing for ministry"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "missions",
+      "display_name": "Missions",
+      "search_variations": [
+        "missions"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "parental_influence",
+      "display_name": "Parental Influence",
+      "search_variations": [
+        "parental influence"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "ministerial_sacrifice",
+      "display_name": "Ministerial Sacrifice",
+      "search_variations": [
+        "ministerial sacrifice"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "ministerial_succession",
+      "display_name": "Ministerial Succession",
+      "search_variations": [
+        "ministerial succession"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "human_spirit_nature",
+      "display_name": "Human Spirit Nature",
+      "search_variations": [
+        "human spirit nature"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "evangelist_support",
+      "display_name": "Evangelist Support",
+      "search_variations": [
+        "evangelist support"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "simplicity_in_preaching",
+      "display_name": "Simplicity In Preaching",
+      "search_variations": [
+        "simplicity in preaching"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "anointed_preaching",
+      "display_name": "Anointed Preaching",
+      "search_variations": [
+        "anointed preaching"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "bible_translation_issues",
+      "display_name": "Bible Translation Issues",
+      "search_variations": [
+        "bible translation issues"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "fear_of_death",
+      "display_name": "Fear Of Death",
+      "search_variations": [
+        "fear of death"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "faith_vs_doubt",
+      "display_name": "Faith Vs Doubt",
+      "search_variations": [
+        "faith vs doubt"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "parable_of_the_prodigal_son",
+      "display_name": "Parable Of The Prodigal Son",
+      "search_variations": [
+        "parable of the prodigal son"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "universalism",
+      "display_name": "Universalism",
+      "search_variations": [
+        "universalism"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "resourcefulness",
+      "display_name": "Resourcefulness",
+      "search_variations": [
+        "resourcefulness"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "cultural_sensitivity_in_ministry",
+      "display_name": "Cultural Sensitivity In Ministry",
+      "search_variations": [
+        "cultural sensitivity in ministry"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "calling_and_purpose",
+      "display_name": "Calling And Purpose",
+      "search_variations": [
+        "calling and purpose"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "overcoming_negative_thoughts",
+      "display_name": "Overcoming Negative Thoughts",
+      "search_variations": [
+        "overcoming negative thoughts"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "communication_skills",
+      "display_name": "Communication Skills",
+      "search_variations": [
+        "communication skills"
+      ],
+      "parent_category": null,
+      "count": 3
+    },
+    {
+      "id": "responsibility_and_accountability",
+      "display_name": "Responsibility And Accountability",
+      "search_variations": [
+        "responsibility and accountability"
+      ],
+      "parent_category": null,
+      "count": 3
+    }
+  ],
+  "stats": {
+    "total_suggestions": 866,
+    "merged_clusters": 37,
+    "original_topics": 949
+  }
+}

@@ -1,5 +1,7 @@
-import { useState, useRef, useCallback } from 'react'
+import { useState, useRef, useCallback, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import type { KeyboardEvent } from 'react'
+import { filterSuggestions, type TopicSuggestion } from '../data/searchSuggestions'
 import './SearchInput.css'
 
 interface SearchFilter {
@@ -15,11 +17,71 @@ interface SearchInputProps {
   filter?: SearchFilter | null
   onFilterClear?: () => void
   hideInlineFilter?: boolean
+  onTopicSelect?: (topic: TopicSuggestion) => void
 }
 
-export default function SearchInput({ onSearch, onTopicOnlySearch, loading, filter, onFilterClear, hideInlineFilter }: SearchInputProps) {
+export default function SearchInput({ onSearch, onTopicOnlySearch, loading, filter, onFilterClear, hideInlineFilter, onTopicSelect }: SearchInputProps) {
   const [query, setQuery] = useState('')
+  const [suggestions, setSuggestions] = useState<TopicSuggestion[]>([])
+  const [showSuggestions, setShowSuggestions] = useState(false)
+  const [highlightedIndex, setHighlightedIndex] = useState(-1)
+  const [dropdownPos, setDropdownPos] = useState({ bottom: 0, left: 0, width: 0 })
   const inputRef = useRef<HTMLInputElement>(null)
+  const wrapperRef = useRef<HTMLDivElement>(null)
+  const suggestionsRef = useRef<HTMLDivElement>(null)
+
+  // Filter suggestions as user types
+  useEffect(() => {
+    if (query.length >= 2) {
+      const filtered = filterSuggestions(query, 6)
+      setSuggestions(filtered)
+      setShowSuggestions(filtered.length > 0)
+      setHighlightedIndex(-1)
+    } else {
+      setSuggestions([])
+      setShowSuggestions(false)
+    }
+  }, [query])
+
+  // Update dropdown position when showing
+  useEffect(() => {
+    if (showSuggestions && wrapperRef.current) {
+      const rect = wrapperRef.current.getBoundingClientRect()
+      setDropdownPos({
+        bottom: window.innerHeight - rect.top + 8,
+        left: rect.left,
+        width: rect.width,
+      })
+    }
+  }, [showSuggestions, suggestions])
+
+  // Close suggestions when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        suggestionsRef.current &&
+        !suggestionsRef.current.contains(e.target as Node) &&
+        inputRef.current &&
+        !inputRef.current.contains(e.target as Node)
+      ) {
+        setShowSuggestions(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
+  const handleSuggestionSelect = useCallback((suggestion: TopicSuggestion) => {
+    setShowSuggestions(false)
+    setQuery('')
+    if (onTopicSelect) {
+      onTopicSelect(suggestion)
+    } else {
+      // Default: search for the topic
+      onSearch(suggestion.displayName)
+    }
+    inputRef.current?.blur()
+  }, [onTopicSelect, onSearch])
 
   const handleSearch = useCallback(() => {
     if (loading) return
@@ -37,15 +99,39 @@ export default function SearchInput({ onSearch, onTopicOnlySearch, loading, filt
   }, [query, loading, onSearch, onTopicOnlySearch, filter])
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (showSuggestions && suggestions.length > 0) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault()
+        setHighlightedIndex(prev =>
+          prev < suggestions.length - 1 ? prev + 1 : 0
+        )
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault()
+        setHighlightedIndex(prev =>
+          prev > 0 ? prev - 1 : suggestions.length - 1
+        )
+      } else if (e.key === 'Enter' && highlightedIndex >= 0) {
+        e.preventDefault()
+        handleSuggestionSelect(suggestions[highlightedIndex])
+        return
+      } else if (e.key === 'Escape') {
+        e.preventDefault()
+        setShowSuggestions(false)
+        return
+      }
+    }
+
     if (e.key === 'Enter') {
       e.preventDefault()
+      setShowSuggestions(false)
       handleSearch()
     }
   }
 
   return (
     <div className="search-form">
-      <div className="search-container">
+      <div className="search-input-wrapper" ref={wrapperRef}>
+        <div className="search-container">
         {filter && !hideInlineFilter && (
           <span className="inline-filter-chip">
             {filter.label}
@@ -90,7 +176,41 @@ export default function SearchInput({ onSearch, onTopicOnlySearch, loading, filt
             </svg>
           )}
         </button>
+        </div>
+
       </div>
+
+      {/* Type-ahead suggestions dropdown - rendered as portal to escape overflow */}
+      {showSuggestions && suggestions.length > 0 && createPortal(
+        <div
+          className="suggestions-dropdown"
+          ref={suggestionsRef}
+          data-portal="true"
+          style={{
+            position: 'fixed',
+            bottom: `${dropdownPos.bottom}px`,
+            left: `${dropdownPos.left}px`,
+            width: `${dropdownPos.width}px`,
+            zIndex: 9999,
+          }}
+        >
+          {suggestions.map((suggestion, index) => (
+            <button
+              key={suggestion.id}
+              className={`suggestion-item ${index === highlightedIndex ? 'highlighted' : ''} ${suggestion.type === 'condition' ? 'condition-item' : ''}`}
+              onClick={() => handleSuggestionSelect(suggestion)}
+              onMouseEnter={() => setHighlightedIndex(index)}
+            >
+              <span className="suggestion-name">
+                {suggestion.icon && <span className="suggestion-icon">{suggestion.icon}</span>}
+                {suggestion.displayName}
+              </span>
+              <span className="suggestion-category">{suggestion.category}</span>
+            </button>
+          ))}
+        </div>,
+        document.body
+      )}
     </div>
   )
 }

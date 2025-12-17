@@ -196,3 +196,81 @@
 .filter-chip-icon {
   font-size: 0.9rem;
 }
+
+/* Search input wrapper for positioning dropdown */
+.search-input-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+
+.search-form {
+  overflow: visible;
+}
+
+/* Type-ahead suggestions drop-UP (above the search bar) */
+.suggestions-dropdown {
+  /* Position is set via inline styles for fixed positioning */
+  background: var(--surface-secondary);
+  border-radius: 16px;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  z-index: 9999;
+  animation: dropupFadeIn 0.15s ease;
+}
+
+@keyframes dropupFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.suggestion-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  text-align: left;
+}
+
+.suggestion-item:not(:last-child) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.suggestion-item:hover,
+.suggestion-item.highlighted {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.suggestion-name {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-white);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.suggestion-icon {
+  font-size: 1.1rem;
+}
+
+.suggestion-category {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-gray);
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 100px;
+}

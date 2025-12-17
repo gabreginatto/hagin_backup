@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, useMemo } from 'react'
 import './App.css'
 import SearchInput from './components/SearchInput'
 import ResultList from './components/ResultList'
@@ -16,6 +16,7 @@ import { AuthProvider, useAuth } from './contexts/AuthContext'
 import { searchApi, getAudioUrl } from './api'
 import type { SearchResult } from './api'
 import { parseShareUrl, clearShareParams } from './utils/share'
+import { getRandomSuggestions, filterSuggestions, type TopicSuggestion } from './data/searchSuggestions'
 
 interface ConversationTurn {
   id: string
@@ -49,6 +50,9 @@ function AppContent() {
   const [searchFilter, setSearchFilter] = useState<{ type: string; value: string; label: string } | null>(null)
   const [chatHidden, setChatHidden] = useState(false)
   const [pendingAutoSearch, setPendingAutoSearch] = useState<string | null>(null)
+
+  // Random topic suggestions from taxonomy (memoized to persist across renders)
+  const randomSuggestions = useMemo(() => getRandomSuggestions(6), [])
 
   // Handle shared links on app load
   useEffect(() => {
@@ -371,12 +375,16 @@ function AppContent() {
                       <button key={index} className="hint" onClick={() => handleSearch(query)}>"{query}"</button>
                     ))
                   ) : (
-                    // Show default hints for new users
-                    <>
-                      <button className="hint" onClick={() => handleSearch("What is faith?")}>What is faith?</button>
-                      <button className="hint" onClick={() => handleSearch("How to receive healing")}>How to receive healing</button>
-                      <button className="hint" onClick={() => handleSearch("Authority of the believer")}>Authority of the believer</button>
-                    </>
+                    // Show curated topic suggestions from taxonomy
+                    randomSuggestions.map((suggestion) => (
+                      <button
+                        key={suggestion.id}
+                        className="hint"
+                        onClick={() => handleSearch(suggestion.displayName)}
+                      >
+                        {suggestion.displayName}
+                      </button>
+                    ))
                   )}
                 </div>
               </div>
