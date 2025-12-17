@@ -590,6 +590,7 @@ function AppContent() {
                   onFilterClear={handleFilterClear}
                   hideInlineFilter={true}
                   onTopicSelect={handleTopicSelect}
+                  autoFocus={true}
                 />
               </div>
             </div>

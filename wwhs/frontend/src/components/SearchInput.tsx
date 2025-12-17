@@ -18,9 +18,10 @@ interface SearchInputProps {
   onFilterClear?: () => void
   hideInlineFilter?: boolean
   onTopicSelect?: (topic: TopicSuggestion) => void
+  autoFocus?: boolean
 }
 
-export default function SearchInput({ onSearch, onTopicOnlySearch, loading, filter, onFilterClear, hideInlineFilter, onTopicSelect }: SearchInputProps) {
+export default function SearchInput({ onSearch, onTopicOnlySearch, loading, filter, onFilterClear, hideInlineFilter, onTopicSelect, autoFocus }: SearchInputProps) {
   const [query, setQuery] = useState('')
   const [suggestions, setSuggestions] = useState<TopicSuggestion[]>([])
   const [showSuggestions, setShowSuggestions] = useState(false)
@@ -77,6 +78,17 @@ export default function SearchInput({ onSearch, onTopicOnlySearch, loading, filt
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
+
+  // Auto-focus input when autoFocus prop is true (e.g., coming from home page)
+  useEffect(() => {
+    if (autoFocus && inputRef.current) {
+      // Small delay to ensure view transition is complete
+      const timer = setTimeout(() => {
+        inputRef.current?.focus()
+      }, 100)
+      return () => clearTimeout(timer)
+    }
+  }, [autoFocus])
 
   const handleSuggestionSelect = useCallback((suggestion: TopicSuggestion) => {
     setShowSuggestions(false)
