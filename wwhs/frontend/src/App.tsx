@@ -168,10 +168,19 @@ function AppContent() {
           // Use requestAnimationFrame + setTimeout to ensure DOM has updated
           requestAnimationFrame(() => {
             setTimeout(() => {
-              const turns = document.querySelectorAll('.conversation-turn')
-              const lastTurn = turns[turns.length - 1] as HTMLElement
-              if (lastTurn) {
-                lastTurn.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              const scrollContainer = document.querySelector('.app-main')
+              // Find the last user bubble directly for more precise scrolling
+              const userBubbles = document.querySelectorAll('.user-bubble')
+              const lastUserBubble = userBubbles[userBubbles.length - 1] as HTMLElement
+              if (scrollContainer && lastUserBubble) {
+                // Scroll so the user bubble appears just below the header
+                // Header + filter row is approximately 120px
+                const headerHeight = 120
+                const scrollPosition = lastUserBubble.offsetTop - headerHeight
+                scrollContainer.scrollTo({
+                  top: scrollPosition,
+                  behavior: 'smooth'
+                })
               }
             }, 100)
           })
