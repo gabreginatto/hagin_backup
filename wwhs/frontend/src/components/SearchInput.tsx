@@ -30,8 +30,15 @@ export default function SearchInput({ onSearch, onTopicOnlySearch, loading, filt
   const wrapperRef = useRef<HTMLDivElement>(null)
   const suggestionsRef = useRef<HTMLDivElement>(null)
 
-  // Filter suggestions as user types
+  // Filter suggestions as user types (disabled when a filter is already active)
   useEffect(() => {
+    // Don't show type-ahead suggestions when a filter is active
+    if (filter != null) {
+      setSuggestions([])
+      setShowSuggestions(false)
+      return
+    }
+
     if (query.length >= 2) {
       const filtered = filterSuggestions(query, 6)
       setSuggestions(filtered)
@@ -41,7 +48,7 @@ export default function SearchInput({ onSearch, onTopicOnlySearch, loading, filt
       setSuggestions([])
       setShowSuggestions(false)
     }
-  }, [query])
+  }, [query, filter])
 
   // Update dropdown position when showing
   useEffect(() => {
@@ -181,7 +188,8 @@ export default function SearchInput({ onSearch, onTopicOnlySearch, loading, filt
       </div>
 
       {/* Type-ahead suggestions dropdown - rendered as portal to escape overflow */}
-      {showSuggestions && suggestions.length > 0 && createPortal(
+      {/* Never show suggestions when a filter is active */}
+      {showSuggestions && suggestions.length > 0 && !filter && createPortal(
         <div
           className="suggestions-dropdown"
           ref={suggestionsRef}

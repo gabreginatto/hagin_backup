@@ -78,12 +78,6 @@ function AppContent() {
     }
   }, [play])
 
-  // Scroll to top when new search results arrive
-  useEffect(() => {
-    if (conversation.length > 0) {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    }
-  }, [conversation.length])
 
   // Handle auto-search when selecting a filter from drawers
   useEffect(() => {
@@ -134,6 +128,9 @@ function AppContent() {
 
     if (!actualQuery.trim()) return
 
+    // Track if this is a follow-up BEFORE the API call
+    const isFollowUp = conversation.length > 0
+
     setLoading(true)
     setError(null)
 
@@ -144,8 +141,9 @@ function AppContent() {
 
     try {
       const response = await searchApi(actualQuery, queryHistory, deepDive)
+      const newTurnId = `turn-${Date.now()}`
       const newTurn: ConversationTurn = {
-        id: `turn-${Date.now()}`,
+        id: newTurnId,
         query: topicOnly ? '' : query, // Empty query for topic-only
         answer: response.answer || null,
         suggestions: response.suggestions || [],
@@ -158,18 +156,33 @@ function AppContent() {
         topicLabel: topicLabel,
       }
       setConversation(prev => [...prev, newTurn])
-      setExpandedResults(newTurn.id)
+      setExpandedResults(newTurnId)
 
-      // Auto-hide chat for topic-only searches
+      // Auto-hide chat for topic-only searches, auto-show for regular queries
       if (topicOnly) {
         setChatHidden(true)
+      } else {
+        setChatHidden(false)
+        // Scroll to the new response for follow-up searches
+        if (isFollowUp) {
+          // Use requestAnimationFrame + setTimeout to ensure DOM has updated
+          requestAnimationFrame(() => {
+            setTimeout(() => {
+              const turns = document.querySelectorAll('.conversation-turn')
+              const lastTurn = turns[turns.length - 1] as HTMLElement
+              if (lastTurn) {
+                lastTurn.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }
+            }, 100)
+          })
+        }
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Search failed')
     } finally {
       setLoading(false)
     }
-  }, [queryHistory, saveQuery, searchFilter])
+  }, [queryHistory, saveQuery, searchFilter, conversation.length])
 
   const handleSuggestionClick = useCallback(async (suggestion: string, isExpand: boolean, originalQuery: string, turnId?: string) => {
     if (isExpand && turnId) {
@@ -520,6 +533,7 @@ function AppContent() {
                   )}
                 </div>
               ))}
+
 
               {/* Loading state */}
               {loading && (
