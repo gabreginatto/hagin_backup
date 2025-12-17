@@ -262,6 +262,18 @@ function AppContent() {
     setSearchFilter(null)
   }, [])
 
+  // Handle type-ahead topic/condition selection - sets filter and triggers search
+  const handleTopicSelect = useCallback((topic: TopicSuggestion) => {
+    const filter = {
+      type: topic.type || 'topic',
+      value: topic.id,
+      label: topic.displayName
+    }
+    setSearchFilter(filter)
+    // Trigger topic-only search
+    setPendingAutoSearch(topic.displayName)
+  }, [])
+
   return (
     <div className={`app ${viewMode === 'home' ? 'home-view' : ''}`}>
       {viewMode !== 'home' && (
@@ -577,6 +589,7 @@ function AppContent() {
                   filter={searchFilter}
                   onFilterClear={handleFilterClear}
                   hideInlineFilter={true}
+                  onTopicSelect={handleTopicSelect}
                 />
               </div>
             </div>
