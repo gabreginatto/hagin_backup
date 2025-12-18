@@ -196,6 +196,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 18px;
+  flex-shrink: 0;
 }
 
 /* Delete background (for swipe) - Hidden */
