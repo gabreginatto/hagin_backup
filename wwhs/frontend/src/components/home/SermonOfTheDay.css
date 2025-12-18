@@ -384,3 +384,62 @@
 .sermon-of-day .sermon-nav-next {
   right: 4px;
 }
+
+/* Loading skeleton styles */
+.sermon-of-day .sermon-card-loading {
+  opacity: 0.8;
+}
+
+.sermon-of-day .sermon-badge-dot-pulse {
+  animation: pulse-dot-loading 1s ease-in-out infinite;
+}
+
+@keyframes pulse-dot-loading {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sermon-of-day .sermon-title-skeleton {
+  height: 28px;
+  width: 80%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.1) 25%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.1) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.sermon-of-day .sermon-description-skeleton {
+  height: 16px;
+  width: 60%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.1) 25%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.1) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  animation-delay: 0.2s;
+  border-radius: 6px;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

@@ -134,3 +134,73 @@ export async function transcriptApi(filename: string): Promise<TranscriptRespons
 
   return response.json()
 }
+
+/**
+ * Search by topic for hero card recommendations
+ * Returns search results filtered by topic
+ */
+export async function searchByTopic(
+  topic: string,
+  limit: number = 3,
+  excludeFiles: string[] = []
+): Promise<SearchResult[]> {
+  const response = await fetch(`${API_BASE}/api/search`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      query: topic, // Use topic as query for semantic relevance
+      top_k: limit + excludeFiles.length + 10, // Request extra to filter
+      topic: topic, // Filter by topic
+    }),
+  })
+
+  if (!response.ok) {
+    throw new Error('Failed to search by topic')
+  }
+
+  const data: SearchResponse = await response.json()
+
+  // Combine top_result and similar_results
+  const allResults: SearchResult[] = []
+  if (data.top_result) {
+    allResults.push(data.top_result)
+  }
+  allResults.push(...data.similar_results)
+
+  // Filter out excluded files and dedupe by file
+  const excludeSet = new Set(excludeFiles)
+  const seenFiles = new Set<string>()
+  const filtered: SearchResult[] = []
+
+  for (const result of allResults) {
+    if (excludeSet.has(result.file)) continue
+    if (seenFiles.has(result.file)) continue
+    seenFiles.add(result.file)
+    filtered.push(result)
+    if (filtered.length >= limit) break
+  }
+
+  return filtered
+}
+
+/**
+ * Generate a catchy title from a summary using Gemini
+ */
+export async function generateTitle(summary: string): Promise<string> {
+  const response = await fetch(`${API_BASE}/api/generate-title`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ summary }),
+  })
+
+  if (!response.ok) {
+    throw new Error('Failed to generate title')
+  }
+
+  const data = await response.json()
+  return data.title
+}

@@ -7,9 +7,10 @@ import './SermonOfTheDay.css'
 
 interface SermonOfTheDayProps {
   sermons: FeaturedSermon[]
+  isLoadingRecommendations?: boolean
 }
 
-export function SermonOfTheDay({ sermons }: SermonOfTheDayProps) {
+export function SermonOfTheDay({ sermons, isLoadingRecommendations = false }: SermonOfTheDayProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isLoading, setIsLoading] = useState(false)
   const { play, currentPlayingId, isCurrentlyPlaying } = useAudio()
@@ -54,7 +55,34 @@ export function SermonOfTheDay({ sermons }: SermonOfTheDayProps) {
     setCurrentIndex(prev => (prev + 1) % sermons.length)
   }
 
+  // Check if this is a personalized recommendation (has recommendationReason)
+  const isPersonalized = currentSermon && 'recommendationReason' in currentSermon
+
   if (!currentSermon) return null
+
+  // Show loading skeleton while fetching recommendations
+  if (isLoadingRecommendations) {
+    return (
+      <section className="sermon-of-day">
+        <div className="sermon-card sermon-card-loading">
+          <div className="sermon-card-bg" />
+          <div className="sermon-card-texture" />
+          <div className="sermon-card-content">
+            <div className="sermon-card-header">
+              <span className="sermon-badge">
+                <span className="sermon-badge-dot sermon-badge-dot-pulse" />
+                Loading recommendations...
+              </span>
+            </div>
+            <div className="sermon-card-body">
+              <div className="sermon-title-skeleton" />
+              <div className="sermon-description-skeleton" />
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   return (
     <section className="sermon-of-day">
@@ -70,7 +98,7 @@ export function SermonOfTheDay({ sermons }: SermonOfTheDayProps) {
           <div className="sermon-card-header">
             <span className="sermon-badge">
               <span className="sermon-badge-dot" />
-              Sermon of the Day
+              {isPersonalized ? 'For You' : 'Sermon of the Day'}
             </span>
           </div>
 

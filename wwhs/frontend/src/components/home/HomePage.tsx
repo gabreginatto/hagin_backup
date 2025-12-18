@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useAuth } from '../../contexts/AuthContext'
 import { usePlaybackHistory } from '../../hooks/usePlaybackHistory'
 import { useFavorites } from '../../hooks/useFavorites'
+import { useRecommendations } from '../../hooks/useRecommendations'
 import { mockFeaturedSermons, mockFilterCategories } from '../../data/mockData'
 import { SermonOfTheDay } from './SermonOfTheDay'
 import { QuickFilterButtons } from './QuickFilterButtons'
@@ -32,12 +33,16 @@ export function HomePage({ setViewMode, onSearchWithFilter, onOpenChatHistory, o
   const { user } = useAuth()
   const { getInProgress } = usePlaybackHistory()
   const { favorites } = useFavorites()
+  const { recommendations, isLoading: isLoadingRecommendations } = useRecommendations()
   const [showTestimoniesDrawer, setShowTestimoniesDrawer] = useState(false)
   const [showTopicsDrawer, setShowTopicsDrawer] = useState(false)
   const [showScriptureDrawer, setShowScriptureDrawer] = useState(false)
 
   // Get real playback history, limited to 3 items for home page
   const inProgressItems = getInProgress().slice(0, 3)
+
+  // Use personalized recommendations if available, fallback to mock data
+  const heroSermons = recommendations.length > 0 ? recommendations : mockFeaturedSermons
 
   const handleFilterSelect = (categoryId: string) => {
     if (categoryId === 'stories') {
@@ -156,7 +161,7 @@ export function HomePage({ setViewMode, onSearchWithFilter, onOpenChatHistory, o
 
       {/* Main Content */}
       <main className="home-content">
-        <SermonOfTheDay sermons={mockFeaturedSermons} />
+        <SermonOfTheDay sermons={heroSermons} isLoadingRecommendations={isLoadingRecommendations} />
 
         <QuickFilterButtons
           categories={mockFilterCategories}

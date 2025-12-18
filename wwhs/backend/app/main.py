@@ -97,6 +97,9 @@ class SermonSummaryRequest(BaseModel):
 class TranscriptRequest(BaseModel):
     filename: str  # The audio file to get transcript for
 
+class GenerateTitleRequest(BaseModel):
+    summary: str  # The summary text to generate a title from
+
 # --- ROUTES ---
 
 @app.on_event("startup")
@@ -486,4 +489,52 @@ async def get_transcript(request: TranscriptRequest):
         raise
     except Exception as e:
         print(f"Transcript error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/generate-title")
+async def generate_title(request: GenerateTitleRequest):
+    """
+    Generate a catchy, engaging title from a sermon excerpt summary.
+    Used for hero card recommendations.
+    """
+    try:
+        model = genai.GenerativeModel('gemini-2.5-flash-lite')
+
+        prompt = f"""Generate a short, catchy title (3-5 words max, under 35 characters) for this sermon excerpt.
+
+Summary: "{request.summary}"
+
+Requirements:
+- MUST be under 35 characters total
+- 3-5 words maximum
+- Engaging and intriguing
+- Capture the main insight
+- No quotes or punctuation
+
+Good examples (notice how short):
+- "Faith That Moves Mountains"
+- "Your Healing Belongs to You"
+- "The Power of Speaking Faith"
+- "Walking in Divine Health"
+
+Output only the title, nothing else."""
+
+        response = model.generate_content(prompt)
+        title = response.text.strip().strip('"').strip("'")
+
+        # Strictly enforce max length for card display
+        if len(title) > 40:
+            # Try to cut at last space before limit
+            cut_title = title[:37]
+            last_space = cut_title.rfind(' ')
+            if last_space > 20:
+                title = cut_title[:last_space] + "..."
+            else:
+                title = cut_title + "..."
+
+        return {"title": title}
+
+    except Exception as e:
+        print(f"Generate title error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
