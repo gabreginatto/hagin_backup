@@ -167,12 +167,24 @@ Output only the new query string, nothing else."""
         suggestions = []
         if results:
             try:
-                # Configure for JSON output
-                generation_config = genai.GenerationConfig(
-                    response_mime_type="application/json",
-                    temperature=0.7,
-                )
-                model = genai.GenerativeModel('gemini-2.5-flash-lite', generation_config=generation_config)
+                # Use different models for standard vs deep dive
+                if request.deep_dive:
+                    # Deep Dive: Use Gemini 2.5 Flash with dynamic thinking for better reasoning
+                    generation_config = genai.GenerationConfig(
+                        response_mime_type="application/json",
+                        temperature=0.7,
+                    )
+                    model = genai.GenerativeModel(
+                        'gemini-2.5-flash',
+                        generation_config=generation_config
+                    )
+                else:
+                    # Standard: Use Gemini 2.5 Flash Lite for speed and cost efficiency
+                    generation_config = genai.GenerationConfig(
+                        response_mime_type="application/json",
+                        temperature=0.7,
+                    )
+                    model = genai.GenerativeModel('gemini-2.5-flash-lite', generation_config=generation_config)
 
                 # Build context - use more results for deep dive
                 context_limit = 20 if request.deep_dive else 5
