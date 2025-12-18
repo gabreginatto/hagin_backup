@@ -26,6 +26,7 @@ export interface PlaybackHistoryItem {
   duration: number
   lastPlayedAt: number
   isCompleted: boolean
+  _firestoreId?: string  // Internal: safe Firestore document ID (no slashes)
 }
 
 export interface StoredPlaybackHistory {

@@ -74,6 +74,11 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   const lastProgressSaveRef = useRef<number>(0)
   const metadataRef = useRef<TrackMetadata | null>(null)
 
+  // Use refs to access current state in callbacks without adding to dependencies
+  // This prevents callbacks from being recreated on every state change
+  const stateRef = useRef(state)
+  stateRef.current = state
+
   // Save progress periodically during playback
   useEffect(() => {
     if (!state.isPlaying || !state.currentId || !state.currentTrackFile) return
@@ -92,9 +97,10 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   }, [state.isPlaying, state.currentId, state.currentTrackFile, state.currentTime, state.duration, updateProgress])
 
   const stop = useCallback(() => {
-    // Save progress before stopping
-    if (state.currentId && state.duration > 0) {
-      updateProgress(state.currentId, state.currentTime, state.duration)
+    // Save progress before stopping - use ref to get current state
+    const currentState = stateRef.current
+    if (currentState.currentId && currentState.duration > 0) {
+      updateProgress(currentState.currentId, currentState.currentTime, currentState.duration)
     }
 
     if (audioRef.current) {
@@ -116,19 +122,20 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       currentTrackStartTime: 0,
       currentTrackMetadata: null
     })
-  }, [state.currentId, state.currentTime, state.duration, updateProgress])
+  }, [updateProgress])
 
   const pause = useCallback(() => {
-    // Save progress when pausing
-    if (state.currentId && state.duration > 0) {
-      updateProgress(state.currentId, state.currentTime, state.duration)
+    // Save progress when pausing - use ref to get current state
+    const currentState = stateRef.current
+    if (currentState.currentId && currentState.duration > 0) {
+      updateProgress(currentState.currentId, currentState.currentTime, currentState.duration)
     }
 
     if (audioRef.current) {
       audioRef.current.pause()
     }
     setState(prev => ({ ...prev, isPlaying: false }))
-  }, [state.currentId, state.currentTime, state.duration, updateProgress])
+  }, [updateProgress])
 
   const resume = useCallback(async () => {
     if (audioRef.current) {
@@ -178,8 +185,11 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const play = useCallback(async (id: string, url: string, startSeconds?: number, trackFile?: string, metadata?: TrackMetadata) => {
+    // Use ref to get current state without adding to dependencies
+    const currentState = stateRef.current
+
     // If same audio is already loaded, just resume from correct position
-    if (state.currentId === id && audioRef.current) {
+    if (currentState.currentId === id && audioRef.current) {
       if (startTimeRef.current > 0 &&
           Math.abs(audioRef.current.currentTime - startTimeRef.current) > 2) {
         needsInitialSeekRef.current = true
@@ -192,8 +202,8 @@ export function AudioProvider({ children }: { children: ReactNode }) {
 
     // Stop any currently playing audio (and save its progress)
     if (audioRef.current) {
-      if (state.currentId && state.duration > 0) {
-        updateProgress(state.currentId, state.currentTime, state.duration)
+      if (currentState.currentId && currentState.duration > 0) {
+        updateProgress(currentState.currentId, currentState.currentTime, currentState.duration)
       }
       audioRef.current.pause()
       audioRef.current.src = ''
@@ -204,7 +214,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     audioRef.current = audio
 
     // Apply current playback rate
-    audio.playbackRate = state.playbackRate
+    audio.playbackRate = currentState.playbackRate
 
     // Store metadata for history tracking
     const trackMetadata = metadata || {
@@ -288,7 +298,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       console.log('Autoplay blocked, user interaction required')
       setState(prev => ({ ...prev, isPlaying: false }))
     }
-  }, [state.currentId, state.playbackRate, state.currentTime, state.duration, addOrUpdate, updateProgress])
+  }, [addOrUpdate, updateProgress])
 
   const isPlaying = useCallback((id: string) => {
     return state.isPlaying && state.currentId === id

@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, useRef } from 'react'
 import { collection, onSnapshot, setDoc, deleteDoc, doc, query, orderBy, limit } from 'firebase/firestore'
 import { db, firebaseEnabled } from '../config/firebase'
 import { useAuth } from '../contexts/AuthContext'
@@ -8,6 +8,11 @@ const STORAGE_KEY = 'wwhs-playback-history'
 const MAX_HISTORY_ITEMS = 50
 const COMPLETION_THRESHOLD = 0.9 // 90% played = completed
 const HISTORY_CHANGED_EVENT = 'wwhs-playback-history-changed'
+
+// Generate safe Firestore document ID (no slashes - external IDs may contain file paths)
+function generateFirestoreId(): string {
+  return `ph_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+}
 
 const DEFAULT_HISTORY: StoredPlaybackHistory = {
   version: 1,
@@ -55,18 +60,26 @@ export function usePlaybackHistory(): UsePlaybackHistoryReturn {
   const { user } = useAuth()
   const [history, setHistory] = useState<PlaybackHistoryItem[]>([])
 
+  // Use ref to access history in callbacks without adding to dependencies
+  // This prevents callbacks from being recreated on every history change
+  const historyRef = useRef<PlaybackHistoryItem[]>([])
+  useEffect(() => {
+    historyRef.current = history
+  }, [history])
+
   // Load history based on auth state
   useEffect(() => {
     if (firebaseEnabled && db && user) {
       // Firestore realtime listener for logged-in users
-      const historyRef = collection(db, 'users', user.uid, 'playbackHistory')
-      const q = query(historyRef, orderBy('lastPlayedAt', 'desc'), limit(MAX_HISTORY_ITEMS))
+      const historyCollectionRef = collection(db, 'users', user.uid, 'playbackHistory')
+      const q = query(historyCollectionRef, orderBy('lastPlayedAt', 'desc'), limit(MAX_HISTORY_ITEMS))
 
       const unsubscribe = onSnapshot(q, (snapshot) => {
-        const items = snapshot.docs.map(doc => {
-          const data = doc.data()
+        const firestoreItems = snapshot.docs.map(docSnap => {
+          const data = docSnap.data()
           return {
-            id: doc.id,
+            id: data.id || docSnap.id,  // Use original ID from data, fallback to doc ID
+            _firestoreId: docSnap.id,   // Keep track of Firestore doc ID for updates/deletes
             file: data.file || '',
             title: data.title || '',
             series: data.series,
@@ -76,7 +89,32 @@ export function usePlaybackHistory(): UsePlaybackHistoryReturn {
             isCompleted: data.isCompleted || false,
           } as PlaybackHistoryItem
         })
-        setHistory(items)
+
+        // Check for localStorage items that need to be migrated to Firestore
+        const localItems = loadFromStorage().items
+        const firestoreIds = new Set(firestoreItems.map(item => item.id))
+        const itemsToMigrate = localItems.filter(item => !firestoreIds.has(item.id))
+
+        if (itemsToMigrate.length > 0) {
+          // Merge: show all items immediately (Firestore + localStorage items not yet in Firestore)
+          const merged = [...firestoreItems, ...itemsToMigrate]
+            .sort((a, b) => b.lastPlayedAt - a.lastPlayedAt)
+            .slice(0, MAX_HISTORY_ITEMS)
+          setHistory(merged)
+
+          // Migrate localStorage items to Firestore in the background
+          // This will trigger another snapshot with the migrated items
+          itemsToMigrate.forEach(item => {
+            const firestoreId = generateFirestoreId()
+            setDoc(doc(db, 'users', user.uid, 'playbackHistory', firestoreId), {
+              ...item,
+              _firestoreId: firestoreId
+            }).catch(err => console.error('Failed to migrate item to Firestore:', err))
+          })
+        } else {
+          // No migration needed, just use Firestore items
+          setHistory(firestoreItems)
+        }
       }, (error) => {
         console.error('Firestore playback history error:', error)
         // Fallback to localStorage on error
@@ -101,16 +139,21 @@ export function usePlaybackHistory(): UsePlaybackHistoryReturn {
     const now = Date.now()
     const isCompleted = item.duration > 0 && item.currentTime / item.duration >= COMPLETION_THRESHOLD
 
+    // Check if item already exists (to reuse its _firestoreId) - use ref to avoid dependency
+    const existingItem = historyRef.current.find(h => h.id === item.id)
+    const firestoreId = existingItem?._firestoreId || generateFirestoreId()
+
     const newItem: PlaybackHistoryItem = {
       ...item,
       lastPlayedAt: now,
       isCompleted,
+      _firestoreId: firestoreId,
     }
 
     if (firebaseEnabled && db && user) {
-      // Firestore - use item.id as document ID
+      // Firestore - use safe generated ID (not item.id which may contain slashes)
       try {
-        await setDoc(doc(db, 'users', user.uid, 'playbackHistory', item.id), newItem)
+        await setDoc(doc(db, 'users', user.uid, 'playbackHistory', firestoreId), newItem)
       } catch (error) {
         console.error('Failed to save to Firestore:', error)
         // Fall through to localStorage
@@ -161,9 +204,9 @@ export function usePlaybackHistory(): UsePlaybackHistoryReturn {
         lastPlayedAt: now,
       }
 
-      // Save to Firestore if enabled
-      if (firebaseEnabled && db && user) {
-        setDoc(doc(db, 'users', user.uid, 'playbackHistory', id), updatedItem).catch(error => {
+      // Save to Firestore if enabled (use _firestoreId, not external id)
+      if (firebaseEnabled && db && user && existing._firestoreId) {
+        setDoc(doc(db, 'users', user.uid, 'playbackHistory', existing._firestoreId), updatedItem).catch(error => {
           console.error('Failed to update progress in Firestore:', error)
         })
       }
@@ -177,9 +220,12 @@ export function usePlaybackHistory(): UsePlaybackHistoryReturn {
   }, [user])
 
   const remove = useCallback(async (id: string) => {
-    if (firebaseEnabled && db && user) {
+    // Find item to get its _firestoreId - use ref to avoid dependency
+    const itemToRemove = historyRef.current.find(h => h.id === id)
+
+    if (firebaseEnabled && db && user && itemToRemove?._firestoreId) {
       try {
-        await deleteDoc(doc(db, 'users', user.uid, 'playbackHistory', id))
+        await deleteDoc(doc(db, 'users', user.uid, 'playbackHistory', itemToRemove._firestoreId))
       } catch (error) {
         console.error('Failed to delete from Firestore:', error)
       }
@@ -207,12 +253,14 @@ export function usePlaybackHistory(): UsePlaybackHistoryReturn {
 
   const clearAll = useCallback(async () => {
     if (firebaseEnabled && db && user) {
-      // Delete all items from Firestore
-      for (const item of history) {
-        try {
-          await deleteDoc(doc(db, 'users', user.uid, 'playbackHistory', item.id))
-        } catch (error) {
-          console.error('Failed to delete item from Firestore:', error)
+      // Delete all items from Firestore (use _firestoreId) - use ref to avoid dependency
+      for (const item of historyRef.current) {
+        if (item._firestoreId) {
+          try {
+            await deleteDoc(doc(db, 'users', user.uid, 'playbackHistory', item._firestoreId))
+          } catch (error) {
+            console.error('Failed to delete item from Firestore:', error)
+          }
         }
       }
     }
@@ -220,7 +268,7 @@ export function usePlaybackHistory(): UsePlaybackHistoryReturn {
     setHistory([])
     saveToStorage([])
     window.dispatchEvent(new Event(HISTORY_CHANGED_EVENT))
-  }, [user, history])
+  }, [user])
 
   return {
     history,
