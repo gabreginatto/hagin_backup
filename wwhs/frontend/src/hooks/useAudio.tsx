@@ -1,4 +1,10 @@
-import { createContext, useContext, useState, useCallback, useRef, type ReactNode } from 'react'
+import { createContext, useContext, useState, useCallback, useRef, useEffect, type ReactNode } from 'react'
+import { usePlaybackHistory } from './usePlaybackHistory'
+
+interface TrackMetadata {
+  title: string
+  series?: string
+}
 
 interface AudioState {
   isPlaying: boolean
@@ -9,12 +15,13 @@ interface AudioState {
   duration: number
   currentTrackFile: string | null
   currentTrackStartTime: number
+  currentTrackMetadata: TrackMetadata | null
 }
 
 interface AudioContextValue {
   currentPlayingId: string | null
   isPlaying: (id: string) => boolean
-  play: (id: string, url: string, startSeconds?: number, trackFile?: string) => Promise<void>
+  play: (id: string, url: string, startSeconds?: number, trackFile?: string, metadata?: TrackMetadata) => Promise<void>
   pause: () => void
   resume: () => void
   stop: () => void
@@ -31,10 +38,25 @@ interface AudioContextValue {
 }
 
 const SPEED_OPTIONS = [1, 1.25, 1.5, 2]
+const PROGRESS_SAVE_INTERVAL = 10000 // Save progress every 10 seconds
 
 const AudioContext = createContext<AudioContextValue | null>(null)
 
+// Helper to extract title from filename
+function extractTitleFromFilename(filename: string): string {
+  // Remove path and extension
+  const name = filename.split('/').pop()?.replace(/\.(mp3|wav|m4a|ogg)$/i, '') || filename
+  // Try to extract meaningful title (after " - " pattern often used)
+  const parts = name.split(' - ')
+  if (parts.length > 1) {
+    return parts.slice(1).join(' - ').trim()
+  }
+  return name
+}
+
 export function AudioProvider({ children }: { children: ReactNode }) {
+  const { addOrUpdate, updateProgress } = usePlaybackHistory()
+
   const [state, setState] = useState<AudioState>({
     isPlaying: false,
     currentId: null,
@@ -43,13 +65,38 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     currentTime: 0,
     duration: 0,
     currentTrackFile: null,
-    currentTrackStartTime: 0
+    currentTrackStartTime: 0,
+    currentTrackMetadata: null
   })
   const audioRef = useRef<HTMLAudioElement | null>(null)
-  const startTimeRef = useRef<number>(0) // Ref to avoid stale closure in resume
-  const needsInitialSeekRef = useRef<boolean>(false) // Flag for one-shot seek on first play
+  const startTimeRef = useRef<number>(0)
+  const needsInitialSeekRef = useRef<boolean>(false)
+  const lastProgressSaveRef = useRef<number>(0)
+  const metadataRef = useRef<TrackMetadata | null>(null)
+
+  // Save progress periodically during playback
+  useEffect(() => {
+    if (!state.isPlaying || !state.currentId || !state.currentTrackFile) return
+
+    const interval = setInterval(() => {
+      const now = Date.now()
+      if (now - lastProgressSaveRef.current >= PROGRESS_SAVE_INTERVAL) {
+        lastProgressSaveRef.current = now
+        if (state.currentId && state.duration > 0) {
+          updateProgress(state.currentId, state.currentTime, state.duration)
+        }
+      }
+    }, 5000) // Check every 5 seconds
+
+    return () => clearInterval(interval)
+  }, [state.isPlaying, state.currentId, state.currentTrackFile, state.currentTime, state.duration, updateProgress])
 
   const stop = useCallback(() => {
+    // Save progress before stopping
+    if (state.currentId && state.duration > 0) {
+      updateProgress(state.currentId, state.currentTime, state.duration)
+    }
+
     if (audioRef.current) {
       audioRef.current.pause()
       audioRef.current.src = ''
@@ -57,6 +104,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     }
     startTimeRef.current = 0
     needsInitialSeekRef.current = false
+    metadataRef.current = null
     setState({
       isPlaying: false,
       currentId: null,
@@ -65,21 +113,25 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       currentTime: 0,
       duration: 0,
       currentTrackFile: null,
-      currentTrackStartTime: 0
+      currentTrackStartTime: 0,
+      currentTrackMetadata: null
     })
-  }, [])
+  }, [state.currentId, state.currentTime, state.duration, updateProgress])
 
   const pause = useCallback(() => {
+    // Save progress when pausing
+    if (state.currentId && state.duration > 0) {
+      updateProgress(state.currentId, state.currentTime, state.duration)
+    }
+
     if (audioRef.current) {
       audioRef.current.pause()
     }
     setState(prev => ({ ...prev, isPlaying: false }))
-  }, [])
+  }, [state.currentId, state.currentTime, state.duration, updateProgress])
 
   const resume = useCallback(async () => {
     if (audioRef.current) {
-      // Re-enable watchdog if we have a start position and we're far from it
-      // This handles the case where browser reset currentTime while paused
       if (startTimeRef.current > 0 &&
           Math.abs(audioRef.current.currentTime - startTimeRef.current) > 2) {
         needsInitialSeekRef.current = true
@@ -125,10 +177,9 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
-  const play = useCallback(async (id: string, url: string, startSeconds?: number, trackFile?: string) => {
+  const play = useCallback(async (id: string, url: string, startSeconds?: number, trackFile?: string, metadata?: TrackMetadata) => {
     // If same audio is already loaded, just resume from correct position
     if (state.currentId === id && audioRef.current) {
-      // Re-enable watchdog if we have a start position and we're far from it
       if (startTimeRef.current > 0 &&
           Math.abs(audioRef.current.currentTime - startTimeRef.current) > 2) {
         needsInitialSeekRef.current = true
@@ -139,8 +190,11 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       return
     }
 
-    // Stop any currently playing audio
+    // Stop any currently playing audio (and save its progress)
     if (audioRef.current) {
+      if (state.currentId && state.duration > 0) {
+        updateProgress(state.currentId, state.currentTime, state.duration)
+      }
       audioRef.current.pause()
       audioRef.current.src = ''
     }
@@ -152,8 +206,18 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     // Apply current playback rate
     audio.playbackRate = state.playbackRate
 
+    // Store metadata for history tracking
+    const trackMetadata = metadata || {
+      title: trackFile ? extractTitleFromFilename(trackFile) : 'Unknown Track'
+    }
+    metadataRef.current = trackMetadata
+
     // Set up event listeners
     audio.onended = () => {
+      // Save final progress when track ends
+      if (id) {
+        updateProgress(id, audio.duration, audio.duration)
+      }
       setState(prev => ({ ...prev, isPlaying: false }))
     }
     audio.onpause = () => {
@@ -163,62 +227,68 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       setState(prev => ({ ...prev, isPlaying: true }))
     }
     audio.ontimeupdate = () => {
-      // WATCHDOG: Keep forcing seek until it sticks (handles mobile browser resets)
+      // WATCHDOG: Keep forcing seek until it sticks
       if (needsInitialSeekRef.current) {
         const targetTime = startTimeRef.current
         if (targetTime > 0) {
-          // If we're far from target, force seek
           if (Math.abs(audio.currentTime - targetTime) > 2) {
             audio.currentTime = targetTime
-          }
-          // Only clear flag when we're actually AT the target position
-          // This proves the seek actually worked
-          else if (audio.currentTime >= targetTime - 1) {
+          } else if (audio.currentTime >= targetTime - 1) {
             needsInitialSeekRef.current = false
           }
         }
       }
-      // Always update UI state
       setState(prev => ({ ...prev, currentTime: audio.currentTime }))
     }
     audio.onloadedmetadata = () => {
-      setState(prev => ({ ...prev, duration: audio.duration }))
+      const duration = audio.duration
+      setState(prev => ({ ...prev, duration }))
+
+      // Add to playback history when metadata loads (we now know duration)
+      if (trackFile) {
+        addOrUpdate({
+          id,
+          file: trackFile,
+          title: trackMetadata.title,
+          series: trackMetadata.series,
+          currentTime: startSeconds || 0,
+          duration
+        })
+      }
     }
-    // First attempt at seeking when playback starts (belt-and-suspenders with ontimeupdate)
-    // Don't clear the flag here - let ontimeupdate verify the seek actually worked
     audio.onplaying = () => {
       if (needsInitialSeekRef.current) {
         const targetTime = startTimeRef.current
         if (targetTime > 0 && Math.abs(audio.currentTime - targetTime) > 2) {
           audio.currentTime = targetTime
         }
-        // Flag will be cleared by ontimeupdate when seek is verified
       }
     }
 
-    // Update state and ref
+    // Update state and refs
     startTimeRef.current = startSeconds || 0
-    // Set flag to seek on first play if we have a start position
     needsInitialSeekRef.current = (startSeconds !== undefined && startSeconds > 0)
+    lastProgressSaveRef.current = Date.now()
+
     setState(prev => ({
       ...prev,
       currentId: id,
       audio,
       currentTime: startSeconds || 0,
       currentTrackFile: trackFile || null,
-      currentTrackStartTime: startSeconds || 0
+      currentTrackStartTime: startSeconds || 0,
+      currentTrackMetadata: trackMetadata
     }))
 
-    // Try to play - may fail on mobile without user interaction
+    // Try to play
     try {
       await audio.play()
       setState(prev => ({ ...prev, isPlaying: true }))
     } catch (err) {
-      // Autoplay blocked (common on mobile) - user will need to tap play
       console.log('Autoplay blocked, user interaction required')
       setState(prev => ({ ...prev, isPlaying: false }))
     }
-  }, [state.currentId, state.playbackRate])
+  }, [state.currentId, state.playbackRate, state.currentTime, state.duration, addOrUpdate, updateProgress])
 
   const isPlaying = useCallback((id: string) => {
     return state.isPlaying && state.currentId === id

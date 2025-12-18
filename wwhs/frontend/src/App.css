@@ -751,6 +751,38 @@
       rgba(24, 24, 28, 0.99) 100%);
 }
 
+/* History Container */
+.history-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  position: relative;
+  padding-bottom: 90px;
+}
+
+.history-player-dock {
+  position: fixed;
+  bottom: calc(var(--safe-area-bottom) + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 440px;
+  z-index: 50;
+}
+
+/* Floating player style override for history view */
+.history-player-dock .docked-player {
+  border-radius: 16px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(165deg,
+      rgba(38, 38, 42, 0.98) 0%,
+      rgba(24, 24, 28, 0.99) 100%);
+}
+
 /* Favorites Container */
 .favorites-container {
   display: flex;
@@ -797,6 +829,11 @@
 .app.library-view .app-main {
   padding-top: 70px;
   /* Match favorites exactly */
+}
+
+.app.history-view .app-main {
+  padding-top: 0;
+  /* History has its own header */
 }
 
 .home-container {

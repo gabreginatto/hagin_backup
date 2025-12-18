@@ -6,6 +6,7 @@ import { SuggestionChips } from './components/SuggestionChips'
 import { AnswerText } from './components/AnswerText'
 import { FavoritesSection } from './components/FavoritesSection'
 import { LibrarySection } from './components/LibrarySection'
+import { PlaybackHistoryDrawer } from './components/PlaybackHistoryDrawer'
 import { GlobalAudioPlayer } from './components/GlobalAudioPlayer'
 import { UserProfile } from './components/UserProfile'
 import { HomePage } from './components/home/HomePage'
@@ -50,6 +51,7 @@ function AppContent() {
   const { user } = useAuth()
   const { play } = useAudio()
   const [showChatHistory, setShowChatHistory] = useState(false)
+  const [showHistoryDrawer, setShowHistoryDrawer] = useState(false)
   const [forcePlayerExpanded, setForcePlayerExpanded] = useState(false)
   const [searchFilter, setSearchFilter] = useState<{ type: string; value: string; label: string } | null>(null)
   const [chatHidden, setChatHidden] = useState(false)
@@ -424,6 +426,7 @@ function AppContent() {
               setViewMode={setViewMode}
               onSearchWithFilter={handleSearchWithFilter}
               onOpenChatHistory={() => setShowChatHistory(true)}
+              onSeeAllHistory={() => setShowHistoryDrawer(true)}
             />
             <div className="home-player-dock">
               <GlobalAudioPlayer forceExpanded={forcePlayerExpanded} onExpandedChange={handlePlayerExpandedChange} />
@@ -660,6 +663,12 @@ function AppContent() {
         onSelectChat={handleLoadChat}
         onDeleteChat={deleteChat}
         onNewChat={handleNewChatFromDrawer}
+      />
+
+      {/* Playback History Drawer */}
+      <PlaybackHistoryDrawer
+        isOpen={showHistoryDrawer}
+        onClose={() => setShowHistoryDrawer(false)}
       />
     </div >
   )

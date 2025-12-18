@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useAuth } from '../../contexts/AuthContext'
 import { usePlaybackHistory } from '../../hooks/usePlaybackHistory'
 import { useFavorites } from '../../hooks/useFavorites'
-import { mockFeaturedSermons, mockFilterCategories, mockPlaybackHistory } from '../../data/mockData'
+import { mockFeaturedSermons, mockFilterCategories } from '../../data/mockData'
 import { SermonOfTheDay } from './SermonOfTheDay'
 import { QuickFilterButtons } from './QuickFilterButtons'
 import { JumpBackIn } from './JumpBackIn'
@@ -13,7 +13,7 @@ import { ScriptureDrawer } from './ScriptureDrawer'
 import type { TestimonyCondition, TopicCategory } from '../../types/home'
 import './HomePage.css'
 
-type ViewMode = 'home' | 'search' | 'favorites' | 'profile' | 'library'
+type ViewMode = 'home' | 'search' | 'favorites' | 'profile' | 'library' | 'history'
 
 interface SearchFilter {
   type: string
@@ -25,9 +25,10 @@ interface HomePageProps {
   setViewMode: (mode: ViewMode) => void
   onSearchWithFilter?: (filter: SearchFilter) => void
   onOpenChatHistory?: () => void
+  onSeeAllHistory?: () => void
 }
 
-export function HomePage({ setViewMode, onSearchWithFilter, onOpenChatHistory }: HomePageProps) {
+export function HomePage({ setViewMode, onSearchWithFilter, onOpenChatHistory, onSeeAllHistory }: HomePageProps) {
   const { user } = useAuth()
   const { getInProgress } = usePlaybackHistory()
   const { favorites } = useFavorites()
@@ -35,9 +36,8 @@ export function HomePage({ setViewMode, onSearchWithFilter, onOpenChatHistory }:
   const [showTopicsDrawer, setShowTopicsDrawer] = useState(false)
   const [showScriptureDrawer, setShowScriptureDrawer] = useState(false)
 
-  const realHistory = getInProgress()
-  // Always show mock data for demo (real history would override when user actually plays)
-  const inProgressItems = mockPlaybackHistory
+  // Get real playback history, limited to 3 items for home page
+  const inProgressItems = getInProgress().slice(0, 3)
 
   const handleFilterSelect = (categoryId: string) => {
     if (categoryId === 'stories') {
@@ -97,8 +97,12 @@ export function HomePage({ setViewMode, onSearchWithFilter, onOpenChatHistory }:
     }
   }
 
-  const handleSeeAll = () => {
-    setViewMode('library')
+  const handleSeeAllHistory = () => {
+    if (onSeeAllHistory) {
+      onSeeAllHistory()
+    } else {
+      setViewMode('history')
+    }
   }
 
   const handleSearchTap = () => {
@@ -161,7 +165,7 @@ export function HomePage({ setViewMode, onSearchWithFilter, onOpenChatHistory }:
 
         <JumpBackIn
           items={inProgressItems}
-          onSeeAll={handleSeeAll}
+          onSeeAll={handleSeeAllHistory}
         />
       </main>
 
