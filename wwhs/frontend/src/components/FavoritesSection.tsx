@@ -195,52 +195,55 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
 
   return (
     <div className="favorites-section">
-      {/* Search Bar */}
-      <div className="favorites-search">
-        <SearchIcon />
-        <input
-          type="text"
-          className="favorites-search-input"
-          placeholder="Search saved excerpts..."
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-        />
-        {searchQuery && (
-          <button className="search-clear" onClick={() => setSearchQuery('')}>
-            <CloseIcon />
-          </button>
-        )}
-      </div>
+      {/* Sticky Header - Search + Filters */}
+      <div className="favorites-sticky-header">
+        {/* Search Bar */}
+        <div className="favorites-search">
+          <SearchIcon />
+          <input
+            type="text"
+            className="favorites-search-input"
+            placeholder="Search saved excerpts..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+          {searchQuery && (
+            <button className="search-clear" onClick={() => setSearchQuery('')}>
+              <CloseIcon />
+            </button>
+          )}
+        </div>
 
-      {/* Filter Pills */}
-      <div className="favorites-filters">
-        <button
-          className={`filter-pill ${filter === 'all' ? 'active' : ''}`}
-          onClick={() => setFilter('all')}
-        >
-          All
-        </button>
-        <button
-          className={`filter-pill ${filter === 'audio' ? 'active' : ''}`}
-          onClick={() => setFilter('audio')}
-        >
-          <span className="filter-dot teal" />
-          Audio {audioCount > 0 && <span className="filter-count">({audioCount})</span>}
-        </button>
-        <button
-          className={`filter-pill ${filter === 'deepdive' ? 'active' : ''}`}
-          onClick={() => setFilter('deepdive')}
-        >
-          <span className="filter-dot purple" />
-          Deep Dive {deepDiveCount > 0 && <span className="filter-count">({deepDiveCount})</span>}
-        </button>
-        <button
-          className={`filter-pill ${filter === 'sermon' ? 'active' : ''}`}
-          onClick={() => setFilter('sermon')}
-        >
-          <span className="filter-dot emerald" />
-          Sermons {sermonCount > 0 && <span className="filter-count">({sermonCount})</span>}
-        </button>
+        {/* Filter Pills */}
+        <div className="favorites-filters">
+          <button
+            className={`filter-pill ${filter === 'all' ? 'active' : ''}`}
+            onClick={() => setFilter('all')}
+          >
+            All
+          </button>
+          <button
+            className={`filter-pill ${filter === 'audio' ? 'active' : ''}`}
+            onClick={() => setFilter('audio')}
+          >
+            <span className="filter-dot teal" />
+            Audio {audioCount > 0 && <span className="filter-count">({audioCount})</span>}
+          </button>
+          <button
+            className={`filter-pill ${filter === 'deepdive' ? 'active' : ''}`}
+            onClick={() => setFilter('deepdive')}
+          >
+            <span className="filter-dot purple" />
+            Deep Dive {deepDiveCount > 0 && <span className="filter-count">({deepDiveCount})</span>}
+          </button>
+          <button
+            className={`filter-pill ${filter === 'sermon' ? 'active' : ''}`}
+            onClick={() => setFilter('sermon')}
+          >
+            <span className="filter-dot emerald" />
+            Sermons {sermonCount > 0 && <span className="filter-count">({sermonCount})</span>}
+          </button>
+        </div>
       </div>
 
       {/* Section Header */}

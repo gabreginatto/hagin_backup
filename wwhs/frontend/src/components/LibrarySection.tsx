@@ -352,24 +352,27 @@ export function LibrarySection() {
   // List View - Shows all series
   return (
     <div className="library-section">
-      {/* Search Bar */}
-      <div className="library-search">
-        <SearchIcon />
-        <input
-          type="text"
-          className="library-search-input"
-          placeholder="Search series or teachings..."
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-        />
-        {searchQuery && (
-          <button
-            className="library-search-clear"
-            onClick={() => setSearchQuery('')}
-          >
-            <CloseIcon />
-          </button>
-        )}
+      {/* Sticky Header - Search */}
+      <div className="library-sticky-header">
+        {/* Search Bar */}
+        <div className="library-search">
+          <SearchIcon />
+          <input
+            type="text"
+            className="library-search-input"
+            placeholder="Search series or teachings..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+          {searchQuery && (
+            <button
+              className="library-search-clear"
+              onClick={() => setSearchQuery('')}
+            >
+              <CloseIcon />
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Header */}
