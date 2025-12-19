@@ -28,6 +28,7 @@ DEEP_DIVE_TASK = """
 3. **Evidence:** Include key quotes from the provided excerpts to back up your main points.
 4. **Citations - BE SELECTIVE:** Only cite the 3-5 MOST relevant sources in your entire answer. Place ONE citation number at the end of each key point - do NOT stack multiple citations together like [1][2][3]. The user should see no more than 5-8 citation buttons total. Less is more.
 5. **Connect the Dots:** Use transition phrases like "It's also important to notice..." or "A key example he gives is..."
+6. **Topic Lock:** Stay strictly on the specific topic in the user's question. Only use excerpts that explicitly mention or directly address that topic (or clear synonyms). If an excerpt is general but you want to include it, you MUST tie it to a direct quote that names the topic. If the provided sources don't adequately address the specific topic, acknowledge this and suggest the user try a more specific query.
 """
 
 # 4. JSON FORMAT INSTRUCTIONS
