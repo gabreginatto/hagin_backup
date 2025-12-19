@@ -676,13 +676,46 @@
   border-left: 3px solid var(--accent);
 }
 
+.deep-dive-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
 .deep-dive-label {
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  margin-bottom: 8px;
+}
+
+.deep-dive-favorite-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 8px;
+  padding: 6px 8px;
+  cursor: pointer;
+  color: var(--text-gray);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deep-dive-favorite-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text-white);
+}
+
+.deep-dive-favorite-btn.active {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.deep-dive-favorite-btn.active:hover {
+  background: rgba(239, 68, 68, 0.25);
 }
 
 .deep-dive-answer p {

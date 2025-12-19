@@ -571,7 +571,35 @@ function AppContent() {
                   )}
                   {!chatHidden && turn.deepDiveAnswer && (
                     <div className="deep-dive-answer">
-                      <div className="deep-dive-label">Expanded Answer</div>
+                      <div className="deep-dive-header">
+                        <div className="deep-dive-label">Expanded Answer</div>
+                        <button
+                          className={`deep-dive-favorite-btn ${isAnswerSaved(turn.query) ? 'active' : ''}`}
+                          onClick={() => {
+                            if (isAnswerSaved(turn.query)) {
+                              const favId = getAnswerFavoriteId(turn.query)
+                              if (favId) removeFavorite(favId)
+                            } else {
+                              addFavorite({
+                                type: 'answer',
+                                text: turn.deepDiveAnswer || '',
+                                file: turn.results[0]?.file || '',
+                                start_time: '00:00',
+                                start_seconds: 0,
+                                series: 'Deep Dive',
+                                query: turn.query,
+                                title: turn.query,
+                                relatedResults: turn.results.slice(0, 5)
+                              })
+                            }
+                          }}
+                          aria-label={isAnswerSaved(turn.query) ? 'Remove from favorites' : 'Save to favorites'}
+                        >
+                          <svg viewBox="0 0 24 24" width="18" height="18" fill={isAnswerSaved(turn.query) ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                          </svg>
+                        </button>
+                      </div>
                       <AnswerText
                         text={turn.deepDiveAnswer}
                         results={turn.results}

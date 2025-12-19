@@ -7,6 +7,7 @@ import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useFavorites } from './useFavorites'
 import { usePlaybackHistory } from './usePlaybackHistory'
 import { useChatHistory } from './useChatHistory'
+import { useAuth } from '../contexts/AuthContext'
 import { searchByTopic, generateTitle, type SearchResult } from '../api'
 import {
   extractUserInterests,
@@ -22,6 +23,14 @@ const CACHE_DURATION = 24 * 60 * 60 * 1000
 // Number of recommendations to fetch
 const RECOMMENDATION_COUNT = 3
 
+// LocalStorage key prefix for recommendations cache (user-scoped)
+const RECOMMENDATIONS_CACHE_KEY_PREFIX = 'wwhs-recommendations-cache'
+
+// Get user-scoped cache key
+function getCacheKey(userId: string | null): string {
+  return userId ? `${RECOMMENDATIONS_CACHE_KEY_PREFIX}-${userId}` : `${RECOMMENDATIONS_CACHE_KEY_PREFIX}-guest`
+}
+
 export interface RecommendedSermon extends FeaturedSermon {
   recommendationReason?: string
 }
@@ -30,6 +39,26 @@ interface RecommendationsCache {
   recommendations: RecommendedSermon[]
   timestamp: number
   interestHash: string
+}
+
+// Load cache from localStorage (user-scoped)
+function loadCacheFromStorage(userId: string | null): RecommendationsCache | null {
+  try {
+    const stored = localStorage.getItem(getCacheKey(userId))
+    if (!stored) return null
+    return JSON.parse(stored) as RecommendationsCache
+  } catch {
+    return null
+  }
+}
+
+// Save cache to localStorage (user-scoped)
+function saveCacheToStorage(cache: RecommendationsCache, userId: string | null): void {
+  try {
+    localStorage.setItem(getCacheKey(userId), JSON.stringify(cache))
+  } catch (e) {
+    console.warn('Failed to save recommendations cache', e)
+  }
 }
 
 export interface UseRecommendationsReturn {
@@ -96,10 +125,15 @@ function computeInterestHash(
 }
 
 export function useRecommendations(): UseRecommendationsReturn {
+  const { user } = useAuth()
   const { favorites } = useFavorites()
   const { history: playbackHistory } = usePlaybackHistory()
   const { chats: chatHistory } = useChatHistory()
 
+  // Get user ID for cache scoping
+  const userId = user?.uid || null
+
+  // Initialize cache from localStorage using lazy initialization (user-scoped)
   const [recommendations, setRecommendations] = useState<RecommendedSermon[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<Error | null>(null)
@@ -110,18 +144,59 @@ export function useRecommendations(): UseRecommendationsReturn {
   // Track if we've fetched at least once
   const hasFetchedRef = useRef(false)
 
+  // Track current user ID to detect changes
+  const userIdRef = useRef<string | null>(userId)
+
   // Store data refs to avoid dependency issues
   const dataRef = useRef({ favorites, playbackHistory, chatHistory })
   dataRef.current = { favorites, playbackHistory, chatHistory }
 
+  // Load user-specific cache when user changes
+  useEffect(() => {
+    // If user changed, reload cache from localStorage
+    if (userIdRef.current !== userId) {
+      userIdRef.current = userId
+      hasFetchedRef.current = false
+      const stored = loadCacheFromStorage(userId)
+      cacheRef.current = stored
+      if (stored) {
+        setRecommendations(stored.recommendations)
+        // Only skip loading if cache is not expired
+        const isExpired = Date.now() - stored.timestamp > CACHE_DURATION
+        setIsLoading(isExpired)
+      } else {
+        setRecommendations([])
+        setIsLoading(true)
+      }
+    } else if (!cacheRef.current) {
+      // First mount - load cache for current user
+      const stored = loadCacheFromStorage(userId)
+      cacheRef.current = stored
+      if (stored) {
+        setRecommendations(stored.recommendations)
+        // Check expiration before marking as fetched
+        const isExpired = Date.now() - stored.timestamp > CACHE_DURATION
+        if (!isExpired) {
+          hasFetchedRef.current = true
+          setIsLoading(false)
+        } else {
+          // Cache expired, show stale data but trigger refetch
+          setIsLoading(true)
+        }
+      }
+    }
+  }, [userId])
+
   // Compute interest hash for cache validation
+  // Only include favorites and chats (not playback history) to avoid constant refreshes
+  // Playback history changes too frequently during normal use
   const interestHash = useMemo(() => {
     return computeInterestHash(
       favorites.length,
-      playbackHistory.length,
+      0, // Don't include playbackHistory.length - it changes too often
       chatHistory.length
     )
-  }, [favorites.length, playbackHistory.length, chatHistory.length])
+  }, [favorites.length, chatHistory.length])
 
   // Fetch recommendations - stable function that reads from refs
   const fetchRecommendations = useCallback(async (forceRefresh = false) => {
@@ -205,12 +280,14 @@ export function useRecommendations(): UseRecommendationsReturn {
         recommendations.push(sermon)
       }
 
-      // Update cache
-      cacheRef.current = {
+      // Update cache (both in memory and localStorage, user-scoped)
+      const newCache: RecommendationsCache = {
         recommendations,
         timestamp: Date.now(),
         interestHash,
       }
+      cacheRef.current = newCache
+      saveCacheToStorage(newCache, userIdRef.current)
 
       setRecommendations(recommendations)
       hasFetchedRef.current = true
@@ -222,19 +299,28 @@ export function useRecommendations(): UseRecommendationsReturn {
     }
   }, [interestHash])
 
-  // Fetch on mount
+  // Fetch on mount only - recommendations refresh based on 24-hour cache, not on every user action
   useEffect(() => {
+    // Check if we have a valid (non-expired) cache
+    const cache = cacheRef.current
+    if (cache) {
+      const isExpired = Date.now() - cache.timestamp > CACHE_DURATION
+      if (!isExpired) {
+        // Cache is still valid, mark as fetched and don't refetch
+        hasFetchedRef.current = true
+        setIsLoading(false)
+        return
+      }
+    }
+
+    // No cache or cache expired, fetch new recommendations
     if (!hasFetchedRef.current) {
       fetchRecommendations()
     }
   }, [fetchRecommendations])
 
-  // Re-fetch when interest hash changes (user data changed)
-  useEffect(() => {
-    if (hasFetchedRef.current) {
-      fetchRecommendations()
-    }
-  }, [interestHash, fetchRecommendations])
+  // Note: Removed the effect that re-fetched on interestHash changes
+  // Recommendations should only refresh after 24 hours, not on every favorite/chat/play action
 
   // Manual refresh function (bypasses cache)
   const refresh = useCallback(() => {
