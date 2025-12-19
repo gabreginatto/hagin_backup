@@ -15,13 +15,25 @@ interface SeriesData {
   name: string
   audioCount: number
   files: AudioFile[]
+  year?: string
+  topics?: string[]
+  guest?: string
+}
+
+interface LibraryFilters {
+  years: string[]
+  topics: string[]
+  guests: string[]
 }
 
 interface LibraryData {
   series: SeriesData[]
   totalSeries: number
   totalFiles: number
+  filters?: LibraryFilters
 }
+
+type FilterType = 'year' | 'topic' | 'guest' | null
 
 interface SummaryCache {
   [key: string]: SermonSummaryResponse
@@ -62,10 +74,23 @@ export function LibrarySection() {
   const { play } = useAudio()
   const { addFavorite, removeFavorite, isSermonFavorite } = useFavorites()
 
-  // Filter series and files based on search query
+  // Filter state
+  const [openDropdown, setOpenDropdown] = useState<FilterType>(null)
+  const [yearFilter, setYearFilter] = useState<string | null>(null)
+  const [topicFilter, setTopicFilter] = useState<string | null>(null)
+  const [guestFilter, setGuestFilter] = useState<string | null>(null)
+
+  // Filter series based on search query and dropdown filters
   const filteredLibrary = library ? {
     ...library,
     series: library.series
+      .filter(series => {
+        // Apply dropdown filters first
+        if (yearFilter && series.year !== yearFilter) return false
+        if (topicFilter && (!series.topics || !series.topics.includes(topicFilter))) return false
+        if (guestFilter && series.guest !== guestFilter) return false
+        return true
+      })
       .map(series => {
         const query = searchQuery.toLowerCase().trim()
         if (!query) return series
@@ -85,6 +110,15 @@ export function LibrarySection() {
       })
       .filter((s): s is SeriesData => s !== null)
   } : null
+
+  const hasActiveFilter = yearFilter || topicFilter || guestFilter
+
+  const clearAllFilters = () => {
+    setYearFilter(null)
+    setTopicFilter(null)
+    setGuestFilter(null)
+    setOpenDropdown(null)
+  }
 
   // Load library.json on mount
   useEffect(() => {
@@ -352,7 +386,7 @@ export function LibrarySection() {
   // List View - Shows all series
   return (
     <div className="library-section">
-      {/* Sticky Header - Search */}
+      {/* Sticky Header - Search + Filters */}
       <div className="library-sticky-header">
         {/* Search Bar */}
         <div className="library-search">
@@ -373,13 +407,133 @@ export function LibrarySection() {
             </button>
           )}
         </div>
+
+        {/* Filter Dropdowns */}
+        <div className="library-filters">
+          {/* By Year */}
+          <div className="filter-dropdown-wrapper">
+            <button
+              className={`filter-dropdown-btn year-filter ${yearFilter ? 'active' : ''} ${openDropdown === 'year' ? 'open' : ''}`}
+              onClick={() => setOpenDropdown(openDropdown === 'year' ? null : 'year')}
+            >
+              <CalendarIcon />
+              {yearFilter || 'By Year'}
+              <ChevronDownIcon />
+            </button>
+            {openDropdown === 'year' && library?.filters?.years && (
+              <div className="filter-dropdown-menu">
+                {library.filters.years.map(year => (
+                  <button
+                    key={year}
+                    className={`filter-dropdown-item ${yearFilter === year ? 'selected' : ''}`}
+                    onClick={() => {
+                      setYearFilter(yearFilter === year ? null : year)
+                      setOpenDropdown(null)
+                    }}
+                  >
+                    {year}
+                  </button>
+                ))}
+                {library.filters.years.length > 6 && (
+                  <div className="dropdown-scroll-hint">↓ scroll for more</div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* By Topic */}
+          <div className="filter-dropdown-wrapper">
+            <button
+              className={`filter-dropdown-btn topic-filter ${topicFilter ? 'active' : ''} ${openDropdown === 'topic' ? 'open' : ''}`}
+              onClick={() => setOpenDropdown(openDropdown === 'topic' ? null : 'topic')}
+            >
+              <TagIcon />
+              {topicFilter || 'By Topic'}
+              <ChevronDownIcon />
+            </button>
+            {openDropdown === 'topic' && library?.filters?.topics && (
+              <div className="filter-dropdown-menu">
+                {library.filters.topics.map(topic => (
+                  <button
+                    key={topic}
+                    className={`filter-dropdown-item ${topicFilter === topic ? 'selected' : ''}`}
+                    onClick={() => {
+                      setTopicFilter(topicFilter === topic ? null : topic)
+                      setOpenDropdown(null)
+                    }}
+                  >
+                    {topic}
+                  </button>
+                ))}
+                {library.filters.topics.length > 6 && (
+                  <div className="dropdown-scroll-hint">↓ scroll for more</div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* By Guest */}
+          <div className="filter-dropdown-wrapper">
+            <button
+              className={`filter-dropdown-btn guest-filter ${guestFilter ? 'active' : ''} ${openDropdown === 'guest' ? 'open' : ''}`}
+              onClick={() => setOpenDropdown(openDropdown === 'guest' ? null : 'guest')}
+            >
+              <UserIcon />
+              {guestFilter ? guestFilter.split(' ')[0] : 'By Guest'}
+              <ChevronDownIcon />
+            </button>
+            {openDropdown === 'guest' && library?.filters?.guests && (
+              <div className="filter-dropdown-menu">
+                {library.filters.guests.map(guest => (
+                  <button
+                    key={guest}
+                    className={`filter-dropdown-item ${guestFilter === guest ? 'selected' : ''}`}
+                    onClick={() => {
+                      setGuestFilter(guestFilter === guest ? null : guest)
+                      setOpenDropdown(null)
+                    }}
+                  >
+                    {guest}
+                  </button>
+                ))}
+                {library.filters.guests.length > 6 && (
+                  <div className="dropdown-scroll-hint">↓ scroll for more</div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Active Filter Chips */}
+        {hasActiveFilter && (
+          <div className="library-active-filters">
+            {yearFilter && (
+              <button className="active-filter-chip" onClick={() => setYearFilter(null)}>
+                {yearFilter} <CloseIcon />
+              </button>
+            )}
+            {topicFilter && (
+              <button className="active-filter-chip" onClick={() => setTopicFilter(null)}>
+                {topicFilter} <CloseIcon />
+              </button>
+            )}
+            {guestFilter && (
+              <button className="active-filter-chip" onClick={() => setGuestFilter(null)}>
+                {guestFilter} <CloseIcon />
+              </button>
+            )}
+            <button className="clear-all-filters" onClick={clearAllFilters}>
+              Clear all
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Header */}
       <div className="library-header">
-        <h2>All Series</h2>
+        <h2>{hasActiveFilter ? 'Filtered Results' : 'All Series'}</h2>
         <span className="library-stats">
-          {library.totalSeries} Series • {library.totalFiles} Teachings
+          {filteredLibrary?.series.length || 0} Series
         </span>
       </div>
 
@@ -500,6 +654,43 @@ function ShareIcon() {
       <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
       <polyline points="16 6 12 2 8 6" />
       <line x1="12" y1="2" x2="12" y2="15" />
+    </svg>
+  )
+}
+
+function CalendarIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2">
+      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+      <line x1="16" y1="2" x2="16" y2="6" />
+      <line x1="8" y1="2" x2="8" y2="6" />
+      <line x1="3" y1="10" x2="21" y2="10" />
+    </svg>
+  )
+}
+
+function TagIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+      <line x1="7" y1="7" x2="7.01" y2="7" />
+    </svg>
+  )
+}
+
+function UserIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+      <circle cx="12" cy="7" r="4" />
+    </svg>
+  )
+}
+
+function ChevronDownIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2">
+      <polyline points="6 9 12 15 18 9" />
     </svg>
   )
 }

@@ -42,6 +42,240 @@
   margin-right: -1rem;
   padding-left: 1rem;
   padding-right: 1rem;
+  overflow: visible; /* Allow dropdowns to extend beyond */
+}
+
+/* ==========================================================================
+   FILTER DROPDOWNS - By Year, Topic, Guest
+   ========================================================================== */
+
+.library-filters {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  /* No overflow clipping - dropdowns need to be visible */
+}
+
+.filter-dropdown-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.filter-dropdown-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: #18181b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  color: var(--lib-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.filter-dropdown-btn:hover {
+  background: #1f1f23;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.filter-dropdown-btn:active {
+  transform: scale(0.97);
+}
+
+.filter-dropdown-btn.active {
+  background: var(--lib-text-primary);
+  color: #000000;
+  border-color: var(--lib-text-primary);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+}
+
+.filter-dropdown-btn.open {
+  background: #1f1f23;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.filter-dropdown-btn svg:last-child {
+  transition: transform 0.2s ease;
+}
+
+.filter-dropdown-btn.open svg:last-child {
+  transform: rotate(180deg);
+}
+
+/* Icon colors for each filter type */
+.filter-dropdown-btn.year-filter svg:first-child {
+  color: #10b981; /* emerald green */
+}
+
+.filter-dropdown-btn.topic-filter svg:first-child {
+  color: #a855f7; /* purple */
+}
+
+.filter-dropdown-btn.guest-filter svg:first-child {
+  color: #0ea5e9; /* electric blue */
+}
+
+/* Keep icon colors when active (inverted for contrast) */
+.filter-dropdown-btn.active.year-filter svg:first-child {
+  color: #059669;
+}
+
+.filter-dropdown-btn.active.topic-filter svg:first-child {
+  color: #7c3aed;
+}
+
+.filter-dropdown-btn.active.guest-filter svg:first-child {
+  color: #0284c7;
+}
+
+.filter-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 140px;
+  max-height: 240px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #1a1a1f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  animation: dropdownIn 0.15s ease-out;
+  /* Always show scrollbar on mobile to hint there's more */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* More visible scrollbar */
+.filter-dropdown-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.filter-dropdown-menu::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+
+.filter-dropdown-menu::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.filter-dropdown-menu::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Scroll hint - sticky at bottom */
+.dropdown-scroll-hint {
+  position: sticky;
+  bottom: 0;
+  padding: 8px 14px;
+  background: linear-gradient(to top, #1a1a1f 80%, transparent 100%);
+  color: var(--lib-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+  pointer-events: none;
+}
+
+.filter-dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  color: var(--lib-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--lib-text-primary);
+}
+
+.filter-dropdown-item.selected {
+  background: var(--lib-accent-dim);
+  color: var(--lib-accent);
+}
+
+.filter-dropdown-item:first-child {
+  border-radius: 11px 11px 0 0;
+}
+
+.filter-dropdown-item:last-child {
+  border-radius: 0 0 11px 11px;
+}
+
+.filter-dropdown-item:only-child {
+  border-radius: 11px;
+}
+
+/* Active Filter Chips */
+.library-active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+.active-filter-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--lib-accent-dim);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 8px;
+  color: var(--lib-accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.active-filter-chip:hover {
+  background: rgba(16, 185, 129, 0.2);
+}
+
+.active-filter-chip svg {
+  width: 12px;
+  height: 12px;
+}
+
+.clear-all-filters {
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  color: var(--lib-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.clear-all-filters:hover {
+  color: var(--lib-text-primary);
 }
 
 /* ==========================================================================
