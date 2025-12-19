@@ -24,6 +24,7 @@ import { getRandomSuggestions, filterSuggestions, type TopicSuggestion } from '.
 interface ConversationTurn {
   id: string
   query: string
+  actualQuery: string // The full query sent to API (includes filter context)
   answer: string | null
   suggestions: string[]
   results: SearchResult[]
@@ -97,6 +98,7 @@ function AppContent() {
           const newTurn: ConversationTurn = {
             id: `turn-${Date.now()}`,
             query: '',
+            actualQuery: actualQuery, // Full query for Deep Dive
             answer: response.answer || null,
             suggestions: response.suggestions || [],
             results: response.top_result
@@ -158,6 +160,7 @@ function AppContent() {
       const newTurn: ConversationTurn = {
         id: newTurnId,
         query: topicOnly ? '' : query, // Empty query for topic-only
+        actualQuery: actualQuery, // Full query with filter context for Deep Dive
         answer: response.answer || null,
         suggestions: response.suggestions || [],
         results: response.top_result
@@ -209,32 +212,36 @@ function AppContent() {
   const handleSuggestionClick = useCallback(async (suggestion: string, isExpand: boolean, originalQuery: string, turnId?: string) => {
     if (isExpand && turnId) {
       // Expand on this topic - update current turn with deep dive answer (before cards)
+      // Find the turn to get the actualQuery (includes filter context)
+      const turn = conversation.find(t => t.id === turnId)
+      const queryForDeepDive = turn?.actualQuery || originalQuery
+
       // Set loading state for the turn
-      setConversation(prev => prev.map(turn =>
-        turn.id === turnId ? { ...turn, deepDiveLoading: true } : turn
+      setConversation(prev => prev.map(t =>
+        t.id === turnId ? { ...t, deepDiveLoading: true } : t
       ))
 
       try {
-        const response = await searchApi(originalQuery, queryHistory, true)
+        const response = await searchApi(queryForDeepDive, queryHistory, true)
         // Update the turn with deep dive answer
-        setConversation(prev => prev.map(turn =>
-          turn.id === turnId ? {
-            ...turn,
+        setConversation(prev => prev.map(t =>
+          t.id === turnId ? {
+            ...t,
             deepDiveLoading: false,
             deepDiveAnswer: response.answer || null
-          } : turn
+          } : t
         ))
       } catch (err) {
         console.error('Deep dive failed:', err)
-        setConversation(prev => prev.map(turn =>
-          turn.id === turnId ? { ...turn, deepDiveLoading: false } : turn
+        setConversation(prev => prev.map(t =>
+          t.id === turnId ? { ...t, deepDiveLoading: false } : t
         ))
       }
     } else {
       // Send suggestion as NEW query with deep_dive=false
       handleSearch(suggestion, false)
     }
-  }, [handleSearch, queryHistory])
+  }, [handleSearch, queryHistory, conversation])
 
   // Handle citation clicks - play audio from source
   const handleSourceClick = useCallback(async (result: SearchResult) => {
