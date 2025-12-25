@@ -6,6 +6,12 @@ interface TrackMetadata {
   series?: string
 }
 
+// PlaybackIntent determines how playback behaves:
+// - 'share': Hard-lock to timestamp, never update history (preserve user's resume position)
+// - 'resume': Single seek to saved position, update history normally
+// - 'normal': Standard playback, update history normally
+type PlaybackIntent = 'share' | 'resume' | 'normal'
+
 interface AudioState {
   isPlaying: boolean
   currentId: string | null
@@ -21,7 +27,7 @@ interface AudioState {
 interface AudioContextValue {
   currentPlayingId: string | null
   isPlaying: (id: string) => boolean
-  play: (id: string, url: string, startSeconds?: number, trackFile?: string, metadata?: TrackMetadata) => Promise<void>
+  play: (id: string, url: string, startSeconds?: number, trackFile?: string, metadata?: TrackMetadata, intent?: PlaybackIntent) => Promise<void>
   pause: () => void
   resume: () => void
   stop: () => void
@@ -73,22 +79,28 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   const needsInitialSeekRef = useRef<boolean>(false)
   const lastProgressSaveRef = useRef<number>(0)
   const metadataRef = useRef<TrackMetadata | null>(null)
+  const playbackIntentRef = useRef<PlaybackIntent>('normal')
+  const historyKeyRef = useRef<string | null>(null)
 
   // Use refs to access current state in callbacks without adding to dependencies
   // This prevents callbacks from being recreated on every state change
   const stateRef = useRef(state)
   stateRef.current = state
 
-  // Save progress periodically during playback
+  // Save progress periodically during playback (skip for 'share' intent)
   useEffect(() => {
     if (!state.isPlaying || !state.currentId || !state.currentTrackFile) return
+    // Never save progress for share intent - preserve user's previous resume position
+    if (playbackIntentRef.current === 'share') return
 
     const interval = setInterval(() => {
       const now = Date.now()
       if (now - lastProgressSaveRef.current >= PROGRESS_SAVE_INTERVAL) {
         lastProgressSaveRef.current = now
-        if (state.currentId && state.duration > 0) {
-          updateProgress(state.currentId, state.currentTime, state.duration)
+        // Use historyKey for progress updates (file-based, not UI-specific id)
+        const key = historyKeyRef.current || state.currentId
+        if (key && state.duration > 0) {
+          updateProgress(key, state.currentTime, state.duration)
         }
       }
     }, 5000) // Check every 5 seconds
@@ -97,10 +109,13 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   }, [state.isPlaying, state.currentId, state.currentTrackFile, state.currentTime, state.duration, updateProgress])
 
   const stop = useCallback(() => {
-    // Save progress before stopping - use ref to get current state
+    // Save progress before stopping (skip for share intent)
     const currentState = stateRef.current
-    if (currentState.currentId && currentState.duration > 0) {
-      updateProgress(currentState.currentId, currentState.currentTime, currentState.duration)
+    if (playbackIntentRef.current !== 'share') {
+      const key = historyKeyRef.current || currentState.currentId
+      if (key && currentState.duration > 0) {
+        updateProgress(key, currentState.currentTime, currentState.duration)
+      }
     }
 
     if (audioRef.current) {
@@ -111,6 +126,8 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     startTimeRef.current = 0
     needsInitialSeekRef.current = false
     metadataRef.current = null
+    playbackIntentRef.current = 'normal'
+    historyKeyRef.current = null
     setState({
       isPlaying: false,
       currentId: null,
@@ -125,10 +142,13 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   }, [updateProgress])
 
   const pause = useCallback(() => {
-    // Save progress when pausing - use ref to get current state
+    // Save progress when pausing (skip for share intent)
     const currentState = stateRef.current
-    if (currentState.currentId && currentState.duration > 0) {
-      updateProgress(currentState.currentId, currentState.currentTime, currentState.duration)
+    if (playbackIntentRef.current !== 'share') {
+      const key = historyKeyRef.current || currentState.currentId
+      if (key && currentState.duration > 0) {
+        updateProgress(key, currentState.currentTime, currentState.duration)
+      }
     }
 
     if (audioRef.current) {
@@ -139,7 +159,8 @@ export function AudioProvider({ children }: { children: ReactNode }) {
 
   const resume = useCallback(async () => {
     if (audioRef.current) {
-      if (startTimeRef.current > 0 &&
+      // Only enforce forced seek for share intent
+      if (playbackIntentRef.current === 'share' && startTimeRef.current > 0 &&
           Math.abs(audioRef.current.currentTime - startTimeRef.current) > 2) {
         needsInitialSeekRef.current = true
         audioRef.current.currentTime = startTimeRef.current
@@ -184,13 +205,14 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
-  const play = useCallback(async (id: string, url: string, startSeconds?: number, trackFile?: string, metadata?: TrackMetadata) => {
+  const play = useCallback(async (id: string, url: string, startSeconds?: number, trackFile?: string, metadata?: TrackMetadata, intent: PlaybackIntent = 'normal') => {
     // Use ref to get current state without adding to dependencies
     const currentState = stateRef.current
 
     // If same audio is already loaded, just resume from correct position
     if (currentState.currentId === id && audioRef.current) {
-      if (startTimeRef.current > 0 &&
+      // Only use forced seek for share intent
+      if (intent === 'share' && startTimeRef.current > 0 &&
           Math.abs(audioRef.current.currentTime - startTimeRef.current) > 2) {
         needsInitialSeekRef.current = true
         audioRef.current.currentTime = startTimeRef.current
@@ -200,14 +222,22 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       return
     }
 
-    // Stop any currently playing audio (and save its progress)
+    // Stop any currently playing audio (and save its progress if not share)
     if (audioRef.current) {
-      if (currentState.currentId && currentState.duration > 0) {
-        updateProgress(currentState.currentId, currentState.currentTime, currentState.duration)
+      if (playbackIntentRef.current !== 'share') {
+        const prevKey = historyKeyRef.current || currentState.currentId
+        if (prevKey && currentState.duration > 0) {
+          updateProgress(prevKey, currentState.currentTime, currentState.duration)
+        }
       }
       audioRef.current.pause()
       audioRef.current.src = ''
     }
+
+    // Store intent and history key for this playback session
+    playbackIntentRef.current = intent
+    // Use file path as stable history key (same file = same resume position)
+    historyKeyRef.current = trackFile || id
 
     // Create new audio element
     const audio = new Audio(url)
@@ -224,9 +254,12 @@ export function AudioProvider({ children }: { children: ReactNode }) {
 
     // Set up event listeners
     audio.onended = () => {
-      // Save final progress when track ends
-      if (id) {
-        updateProgress(id, audio.duration, audio.duration)
+      // Save final progress when track ends (skip for share intent)
+      if (intent !== 'share') {
+        const key = trackFile || id
+        if (key) {
+          updateProgress(key, audio.duration, audio.duration)
+        }
       }
       setState(prev => ({ ...prev, isPlaying: false }))
     }
@@ -254,10 +287,15 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       const duration = audio.duration
       setState(prev => ({ ...prev, duration }))
 
-      // Add to playback history when metadata loads (we now know duration)
-      if (trackFile) {
+      // For resume/normal: do a single seek to start position (no watchdog)
+      if (intent !== 'share' && startSeconds && startSeconds > 0) {
+        audio.currentTime = startSeconds
+      }
+
+      // Add to playback history when metadata loads (skip for share - preserve user's position)
+      if (intent !== 'share' && trackFile) {
         addOrUpdate({
-          id,
+          id: trackFile, // Use file path as stable history key
           file: trackFile,
           title: trackMetadata.title,
           series: trackMetadata.series,
@@ -277,7 +315,8 @@ export function AudioProvider({ children }: { children: ReactNode }) {
 
     // Update state and refs
     startTimeRef.current = startSeconds || 0
-    needsInitialSeekRef.current = (startSeconds !== undefined && startSeconds > 0)
+    // Only arm watchdog for share intent (hard-lock to timestamp)
+    needsInitialSeekRef.current = (intent === 'share' && startSeconds !== undefined && startSeconds > 0)
     lastProgressSaveRef.current = Date.now()
 
     setState(prev => ({

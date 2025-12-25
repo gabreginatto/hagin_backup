@@ -20,7 +20,7 @@ export function JumpBackIn({ items, onSeeAll }: JumpBackInProps) {
     setLoadingId(item.id)
     try {
       const url = await getAudioUrl(item.file)
-      await play(`history-${item.id}`, url, item.currentTime, item.file)
+      await play(`history-${item.id}`, url, item.currentTime, item.file, undefined, 'resume')
     } catch (err) {
       console.error('Failed to play from history:', err)
     } finally {

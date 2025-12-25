@@ -72,7 +72,7 @@ function AppContent() {
           const audioId = shareData.type === 'sermon'
             ? `library-${shareData.file}`
             : `shared-${shareData.file}-${shareData.startSeconds || 0}`
-          await play(audioId, url, shareData.startSeconds || 0, shareData.file)
+          await play(audioId, url, shareData.startSeconds || 0, shareData.file, undefined, 'share')
           // Force expand the player
           setForcePlayerExpanded(true)
           // Clear the URL params
@@ -249,7 +249,7 @@ function AppContent() {
       // Use same ID format as ResultList so card shows "playing" state
       const audioId = `result-${result.file}-${result.start_seconds}`
       const url = await getAudioUrl(result.file)
-      await play(audioId, url, result.start_seconds, result.file)
+      await play(audioId, url, result.start_seconds, result.file, undefined, 'normal')
     } catch (err) {
       console.error('Failed to play source:', err)
     }

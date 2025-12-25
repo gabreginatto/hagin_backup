@@ -50,7 +50,7 @@ export function PlaybackHistoryDrawer({ isOpen, onClose }: PlaybackHistoryDrawer
       await play(`history-${item.id}`, url, item.currentTime, item.file, {
         title: item.title,
         series: item.series
-      })
+      }, 'resume')
       onClose() // Close drawer after starting playback
     } catch (err) {
       console.error('Failed to play from history:', err)
