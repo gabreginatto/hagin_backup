@@ -130,7 +130,7 @@ function AppContent() {
     }
   }, [conversation, viewMode, updateCurrentChat])
 
-  const queryHistory = conversation.map(turn => turn.query)
+  const queryHistory = conversation.map(turn => turn.actualQuery || turn.query)
 
   const handleSearch = useCallback(async (query: string, deepDive: boolean = false, topicOnly: boolean = false, topicLabel?: string) => {
     // For topic-only search, use the topic as the query
