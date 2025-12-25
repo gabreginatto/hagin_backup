@@ -475,6 +475,27 @@
   transform: scale(1.1);
 }
 
+/* Downloaded indicator icon */
+.favorite-downloaded {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 185, 129, 0.15);
+  border: none;
+  border-radius: 50%;
+  color: #10b981;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.favorite-downloaded:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  transform: scale(1.1);
+}
+
 /* Share Toast */
 .share-toast {
   position: fixed;

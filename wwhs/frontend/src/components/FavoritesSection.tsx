@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import type { FavoriteItem } from '../utils/favorites'
 import { useAudio } from '../hooks/useAudio'
+import { useOfflineStorage } from '../hooks/useOfflineStorage'
 import { getAudioUrl, summarizeApi, sermonSummaryApi, type SearchResult } from '../api'
 import { shareContent, type ShareData } from '../utils/share'
 import { AnswerText } from './AnswerText'
@@ -92,6 +93,7 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
   const [searchQuery, setSearchQuery] = useState('')
   const [filter, setFilter] = useState<FilterType>('all')
   const [shareToast, setShareToast] = useState<string | null>(null)
+  const { isDownloaded, removeDownload, getOfflineUrl } = useOfflineStorage()
 
   // Filter favorites based on search and type
   const filteredFavorites = favorites.filter(item => {
@@ -292,6 +294,13 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
                 onExpand={() => setExpandedId(expandedId === item.id ? null : item.id)}
                 onRemove={() => onRemove(item.id)}
                 onShare={() => handleShare(item)}
+                isDownloaded={isDownloaded(item.file)}
+                onRemoveDownload={async () => {
+                  if (window.confirm('Remove this sermon from offline storage?')) {
+                    await removeDownload(item.file)
+                  }
+                }}
+                getOfflineUrl={getOfflineUrl}
               />
             ) : (
               <AudioCard
@@ -303,6 +312,13 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
                 onExpand={() => handleExpand(item)}
                 onRemove={() => onRemove(item.id)}
                 onShare={() => handleShare(item)}
+                isDownloaded={isDownloaded(item.file)}
+                onRemoveDownload={async () => {
+                  if (window.confirm('Remove this sermon from offline storage?')) {
+                    await removeDownload(item.file)
+                  }
+                }}
+                getOfflineUrl={getOfflineUrl}
               />
             )
           ))}
@@ -327,6 +343,9 @@ interface AudioCardProps {
   onExpand: () => void
   onRemove: () => void
   onShare: () => void
+  isDownloaded: boolean
+  onRemoveDownload: () => void
+  getOfflineUrl: (file: string) => Promise<string | null>
 }
 
 function AudioCard({
@@ -336,7 +355,10 @@ function AudioCard({
   summary,
   onExpand,
   onRemove,
-  onShare
+  onShare,
+  isDownloaded,
+  onRemoveDownload,
+  getOfflineUrl
 }: AudioCardProps) {
   const [isPlayLoading, setIsPlayLoading] = useState(false)
   const { isPlaying, play, pause } = useAudio()
@@ -352,7 +374,9 @@ function AudioCard({
     }
     setIsPlayLoading(true)
     try {
-      const url = await getAudioUrl(item.file)
+      // Check offline cache first, then fall back to network
+      const offlineUrl = await getOfflineUrl(item.file)
+      const url = offlineUrl || await getAudioUrl(item.file)
       await play(audioId, url, item.start_seconds, item.file)
     } catch (err) {
       console.error('Failed to play favorite:', err)
@@ -382,6 +406,15 @@ function AudioCard({
             )}
           </div>
           <div className="card-actions">
+            {isDownloaded && (
+              <button
+                className="favorite-downloaded"
+                onClick={(e) => { e.stopPropagation(); onRemoveDownload(); }}
+                aria-label="Available offline - tap to remove"
+              >
+                <DownloadedIcon />
+              </button>
+            )}
             <button
               className="favorite-share"
               onClick={(e) => { e.stopPropagation(); onShare(); }}
@@ -556,9 +589,12 @@ interface SermonCardProps {
   onExpand: () => void
   onRemove: () => void
   onShare: () => void
+  isDownloaded: boolean
+  onRemoveDownload: () => void
+  getOfflineUrl: (file: string) => Promise<string | null>
 }
 
-function SermonCard({ item, isExpanded, onExpand, onRemove, onShare }: SermonCardProps) {
+function SermonCard({ item, isExpanded, onExpand, onRemove, onShare, isDownloaded, onRemoveDownload, getOfflineUrl }: SermonCardProps) {
   const [isPlayLoading, setIsPlayLoading] = useState(false)
   const [isLoadingSummary, setIsLoadingSummary] = useState(false)
   const [summary, setSummary] = useState<{ text: string; topic: string } | null>(
@@ -595,7 +631,9 @@ function SermonCard({ item, isExpanded, onExpand, onRemove, onShare }: SermonCar
     }
     setIsPlayLoading(true)
     try {
-      const url = await getAudioUrl(item.file)
+      // Check offline cache first, then fall back to network
+      const offlineUrl = await getOfflineUrl(item.file)
+      const url = offlineUrl || await getAudioUrl(item.file)
       await play(audioId, url, 0, item.file)
     } catch (err) {
       console.error('Failed to play sermon:', err)
@@ -625,6 +663,15 @@ function SermonCard({ item, isExpanded, onExpand, onRemove, onShare }: SermonCar
             )}
           </div>
           <div className="card-actions">
+            {isDownloaded && (
+              <button
+                className="favorite-downloaded"
+                onClick={(e) => { e.stopPropagation(); onRemoveDownload(); }}
+                aria-label="Available offline - tap to remove"
+              >
+                <DownloadedIcon />
+              </button>
+            )}
             <button
               className="favorite-share"
               onClick={(e) => { e.stopPropagation(); onShare(); }}
@@ -815,6 +862,16 @@ function ShareIcon() {
       <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
       <polyline points="16 6 12 2 8 6" />
       <line x1="12" y1="2" x2="12" y2="15" />
+    </svg>
+  )
+}
+
+function DownloadedIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="currentColor" strokeWidth="1.5">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="7 10 12 15 17 10" fill="none" />
+      <line x1="12" y1="15" x2="12" y2="3" />
     </svg>
   )
 }

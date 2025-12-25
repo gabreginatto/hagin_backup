@@ -1037,6 +1037,51 @@
   transform: scale(0.95);
 }
 
+/* Download Button */
+.expanded-download-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  cursor: pointer;
+  color: var(--mp-text-secondary);
+  transition: all 0.15s ease;
+}
+
+.expanded-download-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--mp-accent);
+}
+
+.expanded-download-btn:active {
+  transform: scale(0.95);
+}
+
+.expanded-download-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.expanded-download-btn.downloaded {
+  color: var(--mp-accent);
+  background: var(--mp-accent-dim);
+}
+
+.expanded-download-btn.downloaded:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.download-progress-text {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mp-accent);
+}
+
 /* ==========================================================================
    EXPANDED PLAYER - MOBILE OPTIMIZATIONS
    ========================================================================== */

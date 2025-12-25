@@ -2,7 +2,8 @@ import { useState, useRef, useCallback, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { useAudio } from '../hooks/useAudio'
 import { useFavorites } from '../hooks/useFavorites'
-import { transcriptApi, type TranscriptSegment } from '../api'
+import { useOfflineStorage } from '../hooks/useOfflineStorage'
+import { transcriptApi, type TranscriptSegment, getAudioUrl } from '../api'
 import { shareContent, type ShareData } from '../utils/share'
 import './GlobalAudioPlayer.css'
 
@@ -42,12 +43,14 @@ export function GlobalAudioPlayer({ theme = 'blue', forceExpanded, onExpandedCha
   } = useAudio()
 
   const { addFavorite, removeFavorite, isFavorite, isSermonFavorite } = useFavorites()
+  const { downloadSermon, isDownloaded, removeDownload, downloadProgress, isDownloading } = useOfflineStorage()
 
   const [isExpanded, setIsExpanded] = useState(false)
   const [transcript, setTranscript] = useState<TranscriptSegment[]>([])
   const [loadingTranscript, setLoadingTranscript] = useState(false)
   const [currentSegmentIndex, setCurrentSegmentIndex] = useState(0)
   const [shareToast, setShareToast] = useState<string | null>(null)
+  const [downloadToast, setDownloadToast] = useState<string | null>(null)
 
   const progressRef = useRef<HTMLDivElement>(null)
   const transcriptRef = useRef<HTMLDivElement>(null)
@@ -269,6 +272,57 @@ export function GlobalAudioPlayer({ theme = 'blue', forceExpanded, onExpandedCha
     }
   }
 
+  // Check if current sermon is downloaded
+  const isCurrentDownloaded = currentTrackFile ? isDownloaded(currentTrackFile) : false
+
+  // Handle download for offline
+  const handleDownload = async () => {
+    if (!currentTrackFile) return
+
+    if (isCurrentDownloaded) {
+      // Already downloaded - confirm and remove
+      if (window.confirm('Remove this sermon from offline storage?')) {
+        const success = await removeDownload(currentTrackFile)
+        if (success) {
+          setDownloadToast('Removed from offline')
+          setTimeout(() => setDownloadToast(null), 2000)
+        }
+      }
+    } else {
+      // Download the sermon
+      setDownloadToast('Downloading...')
+      try {
+        const url = await getAudioUrl(currentTrackFile)
+        const success = await downloadSermon(currentTrackFile, url, {
+          title: displayName,
+          series: displayName
+        })
+        if (success) {
+          // Auto-add to favorites as sermon
+          if (!isSermonFavorite(currentTrackFile)) {
+            addFavorite({
+              type: 'sermon',
+              text: displayName,
+              file: currentTrackFile,
+              start_time: '00:00',
+              start_seconds: 0,
+              series: displayName
+            })
+          }
+          setDownloadToast('Downloaded for offline!')
+          setTimeout(() => setDownloadToast(null), 2000)
+        } else {
+          setDownloadToast('Download failed')
+          setTimeout(() => setDownloadToast(null), 2000)
+        }
+      } catch (err) {
+        console.error('Download error:', err)
+        setDownloadToast('Download failed')
+        setTimeout(() => setDownloadToast(null), 2000)
+      }
+    }
+  }
+
   // Expanded Full-Screen Player (rendered via portal to escape parent constraints)
   if (isExpanded) {
     return createPortal(
@@ -397,12 +451,29 @@ export function GlobalAudioPlayer({ theme = 'blue', forceExpanded, onExpandedCha
               <SpeedIcon />
               <span>{playbackRate}x</span>
             </button>
+            <button
+              className={`expanded-download-btn ${isCurrentDownloaded ? 'downloaded' : ''}`}
+              onClick={handleDownload}
+              disabled={isDownloading}
+              aria-label={isCurrentDownloaded ? 'Remove offline download' : 'Download for offline'}
+            >
+              {isDownloading ? (
+                <span className="download-progress-text">{downloadProgress ?? 0}%</span>
+              ) : (
+                <DownloadIcon filled={isCurrentDownloaded} />
+              )}
+            </button>
           </div>
         </div>
 
         {/* Share Toast */}
         {shareToast && (
           <div className="share-toast">{shareToast}</div>
+        )}
+
+        {/* Download Toast */}
+        {downloadToast && (
+          <div className="share-toast">{downloadToast}</div>
         )}
       </div>,
       document.body
@@ -633,6 +704,16 @@ function ShareIcon() {
       <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
       <polyline points="16 6 12 2 8 6" />
       <line x1="12" y1="2" x2="12" y2="15" />
+    </svg>
+  )
+}
+
+function DownloadIcon({ filled }: { filled: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="7 10 12 15 17 10" />
+      <line x1="12" y1="15" x2="12" y2="3" />
     </svg>
   )
 }
