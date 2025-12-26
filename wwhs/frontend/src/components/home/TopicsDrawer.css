@@ -89,6 +89,13 @@
   color: var(--text-white);
 }
 
+/* Topic right side with count and arrow */
+.topic-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 /* Sermon count badge */
 .topic-count {
   padding: 6px 12px;
@@ -99,6 +106,148 @@
   font-weight: 600;
   color: var(--text-gray);
   white-space: nowrap;
+}
+
+/* Arrow icon on parent cards */
+.topic-arrow {
+  color: var(--text-gray);
+  opacity: 0.5;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.topic-card:hover .topic-arrow {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+/* Back button */
+.topics-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: rgba(10, 132, 255, 0.15);
+  border: none;
+  border-radius: 20px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.topics-back-btn:hover {
+  background: rgba(10, 132, 255, 0.25);
+}
+
+.topics-back-btn:active {
+  transform: scale(0.98);
+}
+
+/* Subtopic header */
+.subtopic-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.subtopic-header-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.subtopic-header-text {
+  flex: 1;
+}
+
+.subtopic-header-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-white);
+}
+
+.subtopic-header-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-gray);
+}
+
+/* Subtopic item */
+.subtopic-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.subtopic-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.subtopic-item:active {
+  transform: scale(0.98);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.subtopic-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-white);
+}
+
+.subtopic-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subtopic-count {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-gray);
+}
+
+.subtopic-arrow {
+  color: var(--text-gray);
+  opacity: 0.5;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.subtopic-item:hover .subtopic-arrow {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+/* Slide animation for drill-down */
+.topics-content-slide {
+  animation: topicsSlideInRight 0.2s ease-out;
+}
+
+@keyframes topicsSlideInRight {
+  from {
+    transform: translateX(30%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 
 /* Animations */

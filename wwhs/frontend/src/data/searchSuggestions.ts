@@ -117,3 +117,32 @@ export function filterSuggestions(query: string, limit: number = 8): TopicSugges
 export function getTopSuggestions(count: number = 10): TopicSuggestion[] {
   return topicSuggestions.slice(0, count)
 }
+
+// Map drawer labels to JSON parent_category values (for conditions)
+const conditionLabelToCategory: Record<string, string> = {
+  'Physical Healing': 'General Sickness & Pain',
+  'Life & Death Miracles': 'Life & Death Miracles',
+  'Disabilities & Paralysis': 'Disabilities & Paralysis',
+  'Blindness & Deafness': 'Blindness & Deafness',
+  'Cancer & Terminal Illness': 'Cancer & Terminal Illness',
+  'Financial Breakthrough': 'Financial Breakthrough',
+  'Deliverance & Addiction': 'Deliverance & Addiction',
+  'Mental & Emotional Health': 'Mental & Emotional Health',
+  'Family & Marriage': 'Family & Marriage',
+  'Heart & Blood Conditions': 'Heart & Blood Conditions',
+}
+
+// Get conditions by parent category label (for TestimoniesDrawer drill-down)
+export function getConditionsByParent(parentLabel: string): TopicSuggestion[] {
+  const category = conditionLabelToCategory[parentLabel] || parentLabel
+  return conditionSuggestions
+    .filter(s => s.category === category)
+    .sort((a, b) => b.count - a.count)
+}
+
+// Get topics by parent category (for TopicsDrawer drill-down)
+export function getTopicsByParent(parentLabel: string): TopicSuggestion[] {
+  return topicSuggestions
+    .filter(s => s.category === parentLabel)
+    .sort((a, b) => b.count - a.count)
+}
