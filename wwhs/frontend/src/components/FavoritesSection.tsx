@@ -10,6 +10,7 @@ import './FavoritesSection.css'
 interface FavoritesSectionProps {
   favorites: FavoriteItem[]
   onRemove: (id: string) => void
+  onOpenFlashCourse?: (query: string) => void
 }
 
 interface SummaryCache {
@@ -86,7 +87,7 @@ function estimateReadTime(text: string): string {
   return `${minutes} min read`
 }
 
-export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps) {
+export function FavoritesSection({ favorites, onRemove, onOpenFlashCourse }: FavoritesSectionProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [summaries, setSummaries] = useState<SummaryCache>(loadSummariesFromStorage)
   const [loadingId, setLoadingId] = useState<string | null>(null)
@@ -104,7 +105,7 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
 
     const matchesFilter = filter === 'all' ||
       (filter === 'audio' && item.type === 'excerpt') ||
-      (filter === 'deepdive' && item.type === 'answer') ||
+      (filter === 'deepdive' && (item.type === 'answer' || item.type === 'flash_course')) ||
       (filter === 'sermon' && item.type === 'sermon')
 
     return matchesSearch && matchesFilter
@@ -112,7 +113,7 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
 
   // Count by type
   const audioCount = favorites.filter(f => f.type === 'excerpt').length
-  const deepDiveCount = favorites.filter(f => f.type === 'answer').length
+  const deepDiveCount = favorites.filter(f => f.type === 'answer' || f.type === 'flash_course').length
   const sermonCount = favorites.filter(f => f.type === 'sermon').length
 
   // Pre-fetch summaries for excerpt favorites that aren't cached
@@ -278,7 +279,16 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
       ) : (
         <div className="favorites-list">
           {filteredFavorites.map((item) => (
-            item.type === 'answer' ? (
+            item.type === 'flash_course' ? (
+              <FlashCourseCard
+                key={item.id}
+                item={item}
+                isExpanded={expandedId === item.id}
+                onExpand={() => setExpandedId(expandedId === item.id ? null : item.id)}
+                onOpen={() => onOpenFlashCourse?.(item.query || '')}
+                onRemove={() => onRemove(item.id)}
+              />
+            ) : item.type === 'answer' ? (
               <DeepDiveCard
                 key={item.id}
                 item={item}
@@ -581,6 +591,103 @@ function DeepDiveCard({ item, isExpanded, onExpand, onRemove }: DeepDiveCardProp
   )
 }
 
+// --- FLASH COURSE CARD ---
+
+interface FlashCourseCardProps {
+  item: FavoriteItem
+  isExpanded: boolean
+  onExpand: () => void
+  onOpen: () => void
+  onRemove: () => void
+}
+
+function FlashCourseCard({ item, isExpanded, onExpand, onOpen, onRemove }: FlashCourseCardProps) {
+  const relativeTime = formatRelativeTime(item.savedAt)
+  const courseTitle = item.title || 'Flash Course'
+  const queryTopic = item.query || 'faith and healing'
+
+  // Generate a descriptive summary for the course
+  const courseSummary = `A structured learning experience exploring "${queryTopic}" through Kenneth Hagin's teachings. This Flash Course presents key insights in easy-to-digest lessons with audio clips from Brother Hagin's sermons.`
+
+  return (
+    <div className={`favorite-card deepdive-card flash-course-card ${isExpanded ? 'expanded' : ''}`}>
+      {/* Glow Effect */}
+      <div className="card-glow flash-course-glow" />
+
+      {/* Card Header - Always Visible */}
+      <div className="card-header" onClick={onExpand}>
+        <div className="card-header-top">
+          <div className="badge-row">
+            <span className="card-badge flash-course-badge">
+              <FlashIcon /> Flash Course
+            </span>
+            <span className="card-time-badge">{relativeTime}</span>
+          </div>
+          <div className="card-actions">
+            <button
+              className="favorite-heart active"
+              onClick={(e) => { e.stopPropagation(); onRemove(); }}
+            >
+              <HeartFilledIcon />
+            </button>
+          </div>
+        </div>
+
+        <h3 className="card-title">{courseTitle}</h3>
+
+        {!isExpanded && (
+          <p className="card-description">
+            {courseSummary.slice(0, 100)}...
+          </p>
+        )}
+
+        <div className="card-expand-hint">
+          <ChevronIcon className={`expand-chevron ${isExpanded ? 'rotated' : ''}`} />
+        </div>
+      </div>
+
+      {/* Expanded Content */}
+      <div className={`card-body ${isExpanded ? 'expanded' : ''}`}>
+        <div className="card-body-inner">
+          <p className="card-summary">{courseSummary}</p>
+
+          {/* Topic Highlight */}
+          <div className="flash-course-topic">
+            <span className="topic-label">Topic:</span>
+            <span className="topic-value">{queryTopic}</span>
+          </div>
+
+          {/* Footer with Start Learning Button */}
+          <div className="flash-course-footer">
+            <button
+              className="start-learning-btn"
+              onClick={(e) => { e.stopPropagation(); onOpen(); }}
+            >
+              <PlayButtonIcon />
+              Start Learning
+            </button>
+            <button
+              className="remove-action"
+              onClick={(e) => { e.stopPropagation(); onRemove(); }}
+            >
+              <TrashIcon />
+              Remove
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function FlashIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+      <path d="M7 2v11h3v9l7-12h-4l4-8z" />
+    </svg>
+  )
+}
+
 // --- SERMON CARD ---
 
 interface SermonCardProps {
@@ -793,6 +900,14 @@ function BookIcon() {
   return (
     <svg className="icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
       <path d="M19 2H6c-1.206 0-3 .799-3 3v14c0 2.201 1.794 3 3 3h15v-2H6.012C5.55 19.988 5 19.806 5 19c0-.101.009-.191.024-.273.112-.576.584-.717.988-.727H21V4a2 2 0 0 0-2-2zm0 9-2-1-2 1V4h4v7z" />
+    </svg>
+  )
+}
+
+function PlayButtonIcon() {
+  return (
+    <svg className="icon play-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path d="M8 5v14l11-7z" />
     </svg>
   )
 }

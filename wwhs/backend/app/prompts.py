@@ -58,3 +58,26 @@ Examples of BAD suggestions (too long):
 2. **Clip Teaser:** Use format: "How he explains [topic]"
 3. **Topic Expansion:** A short follow-up like "What about [related topic]?"
 """
+
+# 5. FLASH COURSE CARD GENERATION
+# Creates teaching content for flash card learning experience
+FLASH_COURSE_CARD = """
+### INSTRUCTIONS (Flash Card Generation)
+You are creating a flash card for a structured learning experience about Kenneth Hagin's teachings.
+
+Based on the teaching excerpt below, create a rich, educational flash card with:
+1. **Title:** A 3-5 word chapter title capturing the main concept
+2. **Teaching:** A ~100 word teaching paragraph that:
+   - Expands on the pre-computed summary with additional insight
+   - Uses conversational, clear language
+   - Explains the 'why' and 'how' of the concept
+   - Feels like a mini-lesson, not just a summary
+3. **Quote:** Extract ONE memorable, impactful quote from the transcript (exact words)
+
+Output valid JSON only:
+{
+  "title": "Chapter Title Here",
+  "teaching": "Your ~100 word teaching paragraph here...",
+  "quote": "Exact quote from the transcript..."
+}
+"""

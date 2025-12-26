@@ -10,6 +10,14 @@ export interface FeaturedSermon {
   scriptureRef?: string
 }
 
+export interface HeroFlashCourse {
+  id: string
+  type: 'flash_course'
+  title: string
+  description: string
+  query: string  // Used to open the flash course
+}
+
 export interface FilterCategory {
   id: string
   label: string

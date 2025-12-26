@@ -53,6 +53,8 @@ export function useFavorites() {
     let id: string
     if (item.type === 'answer') {
       id = `answer_${Date.now()}`
+    } else if (item.type === 'flash_course') {
+      id = `flash_course_${Date.now()}`
     } else if (item.type === 'sermon') {
       id = `sermon_${item.file}`
     } else {

@@ -11,6 +11,7 @@ import { GlobalAudioPlayer } from './components/GlobalAudioPlayer'
 import { UserProfile } from './components/UserProfile'
 import { HomePage } from './components/home/HomePage'
 import { ChatHistoryDrawer } from './components/ChatHistoryDrawer'
+import FlashCourse from './components/FlashCourse'
 import { useFavorites } from './hooks/useFavorites'
 import { useRecentQueries } from './hooks/useRecentQueries'
 import { useChatHistory } from './hooks/useChatHistory'
@@ -57,6 +58,7 @@ function AppContent() {
   const [searchFilter, setSearchFilter] = useState<{ type: string; value: string; label: string } | null>(null)
   const [chatHidden, setChatHidden] = useState(false)
   const [pendingAutoSearch, setPendingAutoSearch] = useState<string | null>(null)
+  const [flashCourseQuery, setFlashCourseQuery] = useState<{ query: string; history: string[] } | null>(null)
 
   // Random topic suggestions from taxonomy (memoized to persist across renders)
   const randomSuggestions = useMemo(() => getRandomSuggestions(6), [])
@@ -308,6 +310,14 @@ function AppContent() {
     setViewMode('search')
   }, [startNewChat])
 
+  // Handle starting a Flash Course
+  const handleStartFlashCourse = useCallback((query: string) => {
+    setFlashCourseQuery({
+      query,
+      history: queryHistory
+    })
+  }, [queryHistory])
+
   // Handle type-ahead topic/condition selection - sets filter and triggers search
   const handleTopicSelect = useCallback((topic: TopicSuggestion) => {
     startNewChat() // Create a new chat for each topic selection
@@ -434,6 +444,9 @@ function AppContent() {
               onSearchWithFilter={handleSearchWithFilter}
               onOpenChatHistory={() => setShowChatHistory(true)}
               onSeeAllHistory={() => setShowHistoryDrawer(true)}
+              onOpenFlashCourse={(courseQuery) => {
+                setFlashCourseQuery({ query: courseQuery, history: [] })
+              }}
             />
             <div className="home-player-dock">
               <GlobalAudioPlayer forceExpanded={forcePlayerExpanded} onExpandedChange={handlePlayerExpandedChange} />
@@ -453,6 +466,9 @@ function AppContent() {
             <FavoritesSection
               favorites={favorites}
               onRemove={removeFavorite}
+              onOpenFlashCourse={(courseQuery) => {
+                setFlashCourseQuery({ query: courseQuery, history: [] })
+              }}
             />
             <div className="favorites-player-dock">
               <GlobalAudioPlayer forceExpanded={forcePlayerExpanded} onExpandedChange={handlePlayerExpandedChange} />
@@ -563,6 +579,8 @@ function AppContent() {
                     <SuggestionChips
                       suggestions={turn.suggestions}
                       onSuggestionClick={(s, isExpand) => handleSuggestionClick(s, isExpand, turn.query, turn.id)}
+                      showFlashCourse={turn.isDeepDive || turn.suggestions.some(s => s.startsWith('✨'))}
+                      onFlashCourse={() => handleStartFlashCourse(turn.actualQuery || turn.query)}
                     />
                   )}
 
@@ -705,6 +723,27 @@ function AppContent() {
         isOpen={showHistoryDrawer}
         onClose={() => setShowHistoryDrawer(false)}
       />
+
+      {/* Flash Course Overlay */}
+      {flashCourseQuery && (
+        <FlashCourse
+          query={flashCourseQuery.query}
+          queryHistory={flashCourseQuery.history}
+          onClose={() => setFlashCourseQuery(null)}
+          onSaveCourse={(courseTitle, courseQuery) => {
+            addFavorite({
+              type: 'flash_course',
+              text: `Flash Course: ${courseTitle}`,
+              title: courseTitle,
+              query: courseQuery,
+              file: 'flash_course',
+              start_time: '00:00',
+              start_seconds: 0,
+              series: 'Flash Course'
+            })
+          }}
+        />
+      )}
     </div >
   )
 }

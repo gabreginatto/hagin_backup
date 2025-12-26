@@ -204,3 +204,44 @@ export async function generateTitle(summary: string): Promise<string> {
   const data = await response.json()
   return data.title
 }
+
+// Flash Course types and API
+export interface FlashCard {
+  title: string              // Chapter title (e.g., "The Role of Faith")
+  teaching: string           // ~100 word expanded teaching
+  quote: string              // Key quote from the clip
+  scripture_ids: string[]    // Scripture references from enrichment
+  result_index: number       // Which result to reference (0-indexed)
+}
+
+export interface FlashCourseResponse {
+  course_title: string       // Main topic title
+  cards: FlashCard[]         // 5 cards
+  results: SearchResult[]    // Audio sources for playback
+}
+
+/**
+ * Generate a Flash Course - a structured learning experience with swipeable flash cards
+ */
+export async function flashCourseApi(
+  query: string,
+  queryHistory?: string[]
+): Promise<FlashCourseResponse> {
+  const response = await fetch(`${API_BASE}/api/flash-course`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      query,
+      query_history: queryHistory,
+    }),
+  })
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ detail: 'Flash course generation failed' }))
+    throw new Error(error.detail || 'Flash course generation failed')
+  }
+
+  return response.json()
+}

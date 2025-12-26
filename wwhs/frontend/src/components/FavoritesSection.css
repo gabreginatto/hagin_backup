@@ -354,6 +354,94 @@
   background: rgba(16, 185, 129, 0.15);
 }
 
+.flash-course-glow {
+  right: -60px;
+  top: -60px;
+  width: 160px;
+  height: 160px;
+  background: rgba(99, 102, 241, 0.1);
+}
+
+.flash-course-card:hover .flash-course-glow,
+.flash-course-card.expanded .flash-course-glow {
+  opacity: 1;
+  background: rgba(99, 102, 241, 0.2);
+}
+
+.flash-course-card .card-header {
+  cursor: pointer;
+}
+
+.flash-course-card:hover .expand-chevron,
+.flash-course-card.expanded .expand-chevron {
+  color: #818cf8;
+}
+
+/* Flash Course Topic Highlight */
+.flash-course-topic {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(99, 102, 241, 0.08);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.flash-course-topic .topic-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--fav-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.flash-course-topic .topic-value {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #818cf8;
+}
+
+/* Flash Course Footer */
+.flash-course-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Start Learning Button */
+.start-learning-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+}
+
+.start-learning-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(99, 102, 241, 0.4);
+}
+
+.start-learning-btn:active {
+  transform: scale(0.97);
+}
+
+.start-learning-btn .icon {
+  width: 18px;
+  height: 18px;
+}
+
 /* ==========================================================================
    CARD HEADER
    ========================================================================== */
@@ -413,6 +501,11 @@
 .sermon-badge {
   background: var(--fav-accent-emerald-dim);
   color: var(--fav-accent-emerald);
+}
+
+.flash-course-badge {
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
 }
 
 .card-badge .icon {

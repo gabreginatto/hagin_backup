@@ -1,33 +1,47 @@
 import { useState, useEffect } from 'react'
 import { useAudio } from '../../hooks/useAudio'
 import { getAudioUrl } from '../../api'
-import type { FeaturedSermon } from '../../types/home'
+import type { FeaturedSermon, HeroFlashCourse } from '../../types/home'
 import { formatDuration } from '../../data/mockData'
 import './SermonOfTheDay.css'
 
-interface SermonOfTheDayProps {
-  sermons: FeaturedSermon[]
-  isLoadingRecommendations?: boolean
+type HeroItem = FeaturedSermon | HeroFlashCourse
+
+function isFlashCourse(item: HeroItem): item is HeroFlashCourse {
+  return 'type' in item && item.type === 'flash_course'
 }
 
-export function SermonOfTheDay({ sermons, isLoadingRecommendations = false }: SermonOfTheDayProps) {
+interface SermonOfTheDayProps {
+  sermons: FeaturedSermon[]
+  flashCourses?: HeroFlashCourse[]
+  isLoadingRecommendations?: boolean
+  onOpenFlashCourse?: (query: string) => void
+}
+
+export function SermonOfTheDay({ sermons, flashCourses = [], isLoadingRecommendations = false, onOpenFlashCourse }: SermonOfTheDayProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isLoading, setIsLoading] = useState(false)
   const { play, currentPlayingId, isCurrentlyPlaying } = useAudio()
 
-  const currentSermon = sermons[currentIndex]
-  const isThisPlaying = currentPlayingId === `featured-${currentSermon?.id}` && isCurrentlyPlaying
+  // Combine flash courses (first) with sermons
+  const allItems: HeroItem[] = [...flashCourses, ...sermons]
+
+  const currentItem = allItems[currentIndex]
+  const currentIsFlashCourse = currentItem && isFlashCourse(currentItem)
+  const currentSermon = currentIsFlashCourse ? null : (currentItem as FeaturedSermon)
+  const currentFlashCourse = currentIsFlashCourse ? (currentItem as HeroFlashCourse) : null
+  const isThisPlaying = currentSermon && currentPlayingId === `featured-${currentSermon?.id}` && isCurrentlyPlaying
 
   // Auto-rotate carousel every 8 seconds (only if not playing)
   useEffect(() => {
-    if (isThisPlaying || sermons.length <= 1) return
+    if (isThisPlaying || allItems.length <= 1) return
 
     const timer = setInterval(() => {
-      setCurrentIndex(prev => (prev + 1) % sermons.length)
+      setCurrentIndex(prev => (prev + 1) % allItems.length)
     }, 8000)
 
     return () => clearInterval(timer)
-  }, [sermons.length, isThisPlaying])
+  }, [allItems.length, isThisPlaying])
 
   const handlePlay = async () => {
     if (!currentSermon || isLoading) return
@@ -48,17 +62,23 @@ export function SermonOfTheDay({ sermons, isLoadingRecommendations = false }: Se
   }
 
   const goToPrev = () => {
-    setCurrentIndex(prev => (prev - 1 + sermons.length) % sermons.length)
+    setCurrentIndex(prev => (prev - 1 + allItems.length) % allItems.length)
   }
 
   const goToNext = () => {
-    setCurrentIndex(prev => (prev + 1) % sermons.length)
+    setCurrentIndex(prev => (prev + 1) % allItems.length)
+  }
+
+  const handleFlashCourseClick = () => {
+    if (currentFlashCourse && onOpenFlashCourse) {
+      onOpenFlashCourse(currentFlashCourse.query)
+    }
   }
 
   // Check if this is a personalized recommendation (has recommendationReason)
   const isPersonalized = currentSermon && 'recommendationReason' in currentSermon
 
-  if (!currentSermon) return null
+  if (!currentItem) return null
 
   // Show loading skeleton while fetching recommendations
   if (isLoadingRecommendations) {
@@ -86,9 +106,9 @@ export function SermonOfTheDay({ sermons, isLoadingRecommendations = false }: Se
 
   return (
     <section className="sermon-of-day">
-      <div className="sermon-card">
+      <div className={`sermon-card ${currentIsFlashCourse ? 'flash-course-hero' : ''}`} onClick={currentIsFlashCourse ? handleFlashCourseClick : undefined}>
         {/* Animated gradient background */}
-        <div className="sermon-card-bg" />
+        <div className={`sermon-card-bg ${currentIsFlashCourse ? 'flash-course-bg' : ''}`} />
 
         {/* Waveform texture overlay */}
         <div className="sermon-card-texture" />
@@ -96,51 +116,78 @@ export function SermonOfTheDay({ sermons, isLoadingRecommendations = false }: Se
         {/* Content */}
         <div className="sermon-card-content">
           <div className="sermon-card-header">
-            <span className="sermon-badge">
-              <span className="sermon-badge-dot" />
-              {isPersonalized ? 'For You' : 'Sermon of the Day'}
-            </span>
+            {currentIsFlashCourse ? (
+              <span className="sermon-badge flash-course-badge">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12">
+                  <path d="M7 2v11h3v9l7-12h-4l4-8z" />
+                </svg>
+                Flash Course
+              </span>
+            ) : (
+              <span className="sermon-badge">
+                <span className="sermon-badge-dot" />
+                {isPersonalized ? 'For You' : 'Sermon of the Day'}
+              </span>
+            )}
           </div>
 
           <div className="sermon-card-body">
-            <h2 className="sermon-title">{currentSermon.title}</h2>
-            <p className="sermon-description">{currentSermon.description}</p>
+            <h2 className="sermon-title">{currentItem.title}</h2>
+            <p className="sermon-description">{currentItem.description}</p>
           </div>
 
           <div className="sermon-card-footer">
-            <button
-              className={`sermon-play-btn ${isThisPlaying ? 'playing' : ''} ${isLoading ? 'loading' : ''}`}
-              onClick={handlePlay}
-              disabled={isLoading}
-              aria-label={isThisPlaying ? 'Now playing' : 'Play sermon'}
-            >
-              {isLoading ? (
-                <span className="sermon-play-spinner" />
-              ) : isThisPlaying ? (
-                <span className="sermon-equalizer">
-                  <span /><span /><span />
-                </span>
-              ) : (
+            {currentIsFlashCourse ? (
+              <button
+                className="sermon-play-btn flash-course-start"
+                onClick={handleFlashCourseClick}
+                aria-label="Start Flash Course"
+              >
                 <svg viewBox="0 0 24 24" fill="currentColor">
                   <path d="M8 5v14l11-7z" />
                 </svg>
-              )}
-            </button>
+              </button>
+            ) : (
+              <button
+                className={`sermon-play-btn ${isThisPlaying ? 'playing' : ''} ${isLoading ? 'loading' : ''}`}
+                onClick={handlePlay}
+                disabled={isLoading}
+                aria-label={isThisPlaying ? 'Now playing' : 'Play sermon'}
+              >
+                {isLoading ? (
+                  <span className="sermon-play-spinner" />
+                ) : isThisPlaying ? (
+                  <span className="sermon-equalizer">
+                    <span /><span /><span />
+                  </span>
+                ) : (
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                )}
+              </button>
+            )}
             <div className="sermon-meta">
-              <span className="sermon-duration">{formatDuration(currentSermon.durationMinutes)}</span>
-              {currentSermon.topic && (
-                <span className="sermon-topic">#{currentSermon.topic}</span>
+              {currentIsFlashCourse ? (
+                <span className="sermon-topic flash-course-tap">Tap to start learning</span>
+              ) : currentSermon && (
+                <>
+                  <span className="sermon-duration">{formatDuration(currentSermon.durationMinutes)}</span>
+                  {currentSermon.topic && (
+                    <span className="sermon-topic">#{currentSermon.topic}</span>
+                  )}
+                </>
               )}
             </div>
           </div>
         </div>
 
         {/* Navigation arrows */}
-        {sermons.length > 1 && (
+        {allItems.length > 1 && (
           <>
             <button
               className="sermon-nav-btn sermon-nav-prev"
-              onClick={goToPrev}
+              onClick={(e) => { e.stopPropagation(); goToPrev(); }}
               aria-label="Previous sermon"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
@@ -149,7 +196,7 @@ export function SermonOfTheDay({ sermons, isLoadingRecommendations = false }: Se
             </button>
             <button
               className="sermon-nav-btn sermon-nav-next"
-              onClick={goToNext}
+              onClick={(e) => { e.stopPropagation(); goToNext(); }}
               aria-label="Next sermon"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
@@ -160,9 +207,9 @@ export function SermonOfTheDay({ sermons, isLoadingRecommendations = false }: Se
         )}
 
         {/* Carousel dots */}
-        {sermons.length > 1 && (
-          <div className="sermon-carousel-dots">
-            {sermons.map((_, index) => (
+        {allItems.length > 1 && (
+          <div className="sermon-carousel-dots" onClick={(e) => e.stopPropagation()}>
+            {allItems.map((_, index) => (
               <button
                 key={index}
                 className={`sermon-dot ${index === currentIndex ? 'active' : ''}`}

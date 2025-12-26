@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { useAuth } from '../../contexts/AuthContext'
 import { usePlaybackHistory } from '../../hooks/usePlaybackHistory'
 import { useFavorites } from '../../hooks/useFavorites'
@@ -11,7 +11,7 @@ import { HomeSearchBar } from './HomeSearchBar'
 import { TestimoniesDrawer } from './TestimoniesDrawer'
 import { TopicsDrawer } from './TopicsDrawer'
 import { ScriptureDrawer } from './ScriptureDrawer'
-import type { TestimonyCondition, TopicCategory } from '../../types/home'
+import type { TestimonyCondition, TopicCategory, HeroFlashCourse } from '../../types/home'
 import './HomePage.css'
 
 type ViewMode = 'home' | 'search' | 'favorites' | 'profile' | 'library' | 'history'
@@ -27,9 +27,10 @@ interface HomePageProps {
   onSearchWithFilter?: (filter: SearchFilter) => void
   onOpenChatHistory?: () => void
   onSeeAllHistory?: () => void
+  onOpenFlashCourse?: (query: string) => void
 }
 
-export function HomePage({ setViewMode, onSearchWithFilter, onOpenChatHistory, onSeeAllHistory }: HomePageProps) {
+export function HomePage({ setViewMode, onSearchWithFilter, onOpenChatHistory, onSeeAllHistory, onOpenFlashCourse }: HomePageProps) {
   const { user } = useAuth()
   const { getInProgress } = usePlaybackHistory()
   const { favorites } = useFavorites()
@@ -43,6 +44,20 @@ export function HomePage({ setViewMode, onSearchWithFilter, onOpenChatHistory, o
 
   // Use personalized recommendations if available, fallback to mock data
   const heroSermons = recommendations.length > 0 ? recommendations : mockFeaturedSermons
+
+  // Convert flash course favorites to hero items
+  const flashCourseHeroItems: HeroFlashCourse[] = useMemo(() => {
+    return favorites
+      .filter(f => f.type === 'flash_course')
+      .slice(0, 3) // Limit to 3 most recent
+      .map(f => ({
+        id: f.id,
+        type: 'flash_course' as const,
+        title: f.title || 'Flash Course',
+        description: `A structured learning experience exploring "${f.query || 'faith'}" through Kenneth Hagin's teachings.`,
+        query: f.query || ''
+      }))
+  }, [favorites])
 
   const handleFilterSelect = (categoryId: string) => {
     if (categoryId === 'stories') {
@@ -161,7 +176,12 @@ export function HomePage({ setViewMode, onSearchWithFilter, onOpenChatHistory, o
 
       {/* Main Content */}
       <main className="home-content">
-        <SermonOfTheDay sermons={heroSermons} isLoadingRecommendations={isLoadingRecommendations} />
+        <SermonOfTheDay
+          sermons={heroSermons}
+          flashCourses={flashCourseHeroItems}
+          isLoadingRecommendations={isLoadingRecommendations}
+          onOpenFlashCourse={onOpenFlashCourse}
+        />
 
         <QuickFilterButtons
           categories={mockFilterCategories}

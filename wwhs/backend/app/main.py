@@ -23,7 +23,8 @@ else:
     print("WARNING: GEMINI_API_KEY not set - search will fail!")
 
 from .core import store
-from .prompts import BASE_IDENTITY, STANDARD_TASK, DEEP_DIVE_TASK, JSON_FORMAT
+from .prompts import BASE_IDENTITY, STANDARD_TASK, DEEP_DIVE_TASK, JSON_FORMAT, FLASH_COURSE_CARD
+from collections import defaultdict
 
 app = FastAPI(title="WWHS API")
 
@@ -99,6 +100,22 @@ class TranscriptRequest(BaseModel):
 
 class GenerateTitleRequest(BaseModel):
     summary: str  # The summary text to generate a title from
+
+class FlashCourseRequest(BaseModel):
+    query: str
+    query_history: Optional[List[str]] = None
+
+class FlashCard(BaseModel):
+    title: str              # Chapter title (e.g., "The Role of Faith")
+    teaching: str           # ~100 word expanded teaching
+    quote: str              # Key quote from the clip
+    scripture_ids: List[str]  # Scripture references from enrichment
+    result_index: int       # Which result to reference (0-indexed)
+
+class FlashCourseResponse(BaseModel):
+    course_title: str             # Main topic title
+    cards: List[FlashCard]        # 5 cards
+    results: List[dict]           # Audio sources for playback
 
 # --- ROUTES ---
 
@@ -550,3 +567,137 @@ Output only the title, nothing else."""
     except Exception as e:
         print(f"Generate title error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/flash-course")
+async def flash_course(request: FlashCourseRequest):
+    """
+    Generate a Flash Course - a structured learning experience with 5 swipeable
+    flash cards, each containing a ~100 word teaching with one audio reference.
+
+    Uses enrichment data (parent_topics) to cluster results and pick diverse chapters.
+    """
+    try:
+        # 0. Handle query refinement if there's history
+        search_query = request.query
+        if request.query_history and len(request.query_history) > 0:
+            try:
+                rewriter = genai.GenerativeModel('gemini-2.5-flash-lite')
+                history_text = " -> ".join(f'"{q}"' for q in request.query_history)
+                prompt = f"""You are a search query optimizer for a sermon archive.
+The user has been refining their search with this chain:
+{history_text} -> "{request.query}"
+
+Combine these into a single, concise keyword search query.
+Output only the new query string, nothing else."""
+
+                rewrite_response = rewriter.generate_content(prompt)
+                search_query = rewrite_response.text.strip().strip('"')
+            except Exception as e:
+                print(f"Query rewrite failed: {e}")
+                search_query = " ".join(request.query_history + [request.query])
+
+        # 1. Embed the query
+        result = genai.embed_content(
+            model="models/text-embedding-004",
+            content=search_query,
+            task_type="retrieval_query"
+        )
+        query_vector = result['embedding']
+
+        # 2. Search for top 20 results
+        results = store.search(query_vector, top_k=20)
+
+        if not results:
+            raise HTTPException(status_code=404, detail="No results found for this topic")
+
+        # 3. Select chapters by clustering on parent_topics
+        chapters = select_flash_chapters(results)
+
+        if len(chapters) == 0:
+            raise HTTPException(status_code=404, detail="Could not generate course chapters")
+
+        # 4. Generate flash cards for each chapter using LLM
+        cards = []
+        model = genai.GenerativeModel(
+            'gemini-2.5-flash-lite',
+            generation_config=genai.GenerationConfig(
+                response_mime_type="application/json",
+                temperature=0.7,
+            )
+        )
+
+        for chapter in chapters:
+            result_data = chapter['result']
+            result_index = chapter['result_index']
+
+            # Build prompt with summary and transcript
+            prompt = f"""{FLASH_COURSE_CARD}
+
+Topic: {chapter['topic']}
+Pre-computed summary: {result_data.get('summary', 'No summary available')}
+Transcript: {result_data.get('text', '')}"""
+
+            try:
+                response = model.generate_content(prompt)
+                card_data = json.loads(response.text)
+
+                cards.append({
+                    "title": card_data.get("title", chapter['topic']),
+                    "teaching": card_data.get("teaching", result_data.get('summary', '')),
+                    "quote": card_data.get("quote", ""),
+                    "scripture_ids": result_data.get("scripture_ids", []),
+                    "result_index": result_index
+                })
+            except Exception as e:
+                print(f"Card generation error for chapter {chapter['topic']}: {e}")
+                # Fallback: use pre-computed summary
+                cards.append({
+                    "title": chapter['topic'],
+                    "teaching": result_data.get('summary', result_data.get('text', '')[:200]),
+                    "quote": "",
+                    "scripture_ids": result_data.get("scripture_ids", []),
+                    "result_index": result_index
+                })
+
+        # 5. Generate course title
+        course_title = search_query.title()
+
+        return {
+            "course_title": course_title,
+            "cards": cards,
+            "results": results  # Include all results for audio playback
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"Flash course error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+def select_flash_chapters(results: List[dict], max_chapters: int = 5) -> List[dict]:
+    """
+    Group results by parent_topics and pick the best clip from each cluster.
+    This ensures diversity across different teaching aspects.
+    """
+    # Group by primary topic (first in parent_topics list)
+    topic_groups = defaultdict(list)
+    for i, r in enumerate(results):
+        parent_topics = r.get('parent_topics', [])
+        primary_topic = parent_topics[0] if parent_topics else 'General'
+        topic_groups[primary_topic].append((i, r))
+
+    # Pick highest-scoring clip from each topic group
+    chapters = []
+    for topic, clips in topic_groups.items():
+        best_clip = max(clips, key=lambda x: x[1]['score'])
+        chapters.append({
+            'topic': topic,
+            'result_index': best_clip[0],
+            'result': best_clip[1]
+        })
+
+    # Sort by score and take top N
+    chapters.sort(key=lambda x: x['result']['score'], reverse=True)
+    return chapters[:max_chapters]

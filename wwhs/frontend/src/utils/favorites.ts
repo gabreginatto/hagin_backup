@@ -1,6 +1,6 @@
 import type { SearchResult } from '../api'
 
-export type FavoriteType = 'excerpt' | 'answer' | 'sermon'
+export type FavoriteType = 'excerpt' | 'answer' | 'sermon' | 'flash_course'
 
 export interface FavoriteItem {
   id: string
@@ -44,6 +44,8 @@ export function saveFavorite(item: Omit<FavoriteItem, 'id' | 'savedAt'>): Favori
   let id: string
   if (item.type === 'answer') {
     id = `answer_${Date.now()}`
+  } else if (item.type === 'flash_course') {
+    id = `flash_course_${Date.now()}`
   } else if (item.type === 'sermon') {
     id = `sermon_${item.file}`
   } else {
