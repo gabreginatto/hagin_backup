@@ -112,7 +112,13 @@
 }
 
 /* Show scrubber on hover/touch */
-.mini-player-progress:hover .mini-player-scrubber,
+@media (hover: hover) and (pointer: fine) {
+  .mini-player-progress:hover .mini-player-scrubber {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.2);
+  }
+}
+
 .mini-player-progress:active .mini-player-scrubber {
   opacity: 1;
   transform: translateX(-50%) scale(1.2);
@@ -137,9 +143,11 @@
   flex-shrink: 0;
 }
 
-.mini-player-expand:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--mp-accent);
+@media (hover: hover) and (pointer: fine) {
+  .mini-player-expand:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--mp-accent);
+  }
 }
 
 .mini-player-expand:active {
@@ -227,9 +235,11 @@
   transition: all 0.15s ease;
 }
 
-.mini-player-skip:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--mp-text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .mini-player-skip:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--mp-text-primary);
+  }
 }
 
 .mini-player-skip:active {
@@ -252,9 +262,11 @@
   transition: all 0.15s ease;
 }
 
-.mini-player-play:hover {
-  background: var(--mp-accent-hover);
-  box-shadow: 0 6px 16px var(--mp-accent-shadow-strong);
+@media (hover: hover) and (pointer: fine) {
+  .mini-player-play:hover {
+    background: var(--mp-accent-hover);
+    box-shadow: 0 6px 16px var(--mp-accent-shadow-strong);
+  }
 }
 
 .mini-player-play:active {
@@ -281,9 +293,11 @@
   margin-left: 2px;
 }
 
-.mini-player-close:hover {
-  background: rgba(239, 68, 68, 0.15);
-  color: #ef4444;
+@media (hover: hover) and (pointer: fine) {
+  .mini-player-close:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+  }
 }
 
 .mini-player-close:active {
@@ -422,10 +436,12 @@
   transition: all 0.15s ease;
 }
 
-.expanded-collapse-btn:hover,
-.expanded-more-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--mp-text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .expanded-collapse-btn:hover,
+  .expanded-more-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--mp-text-primary);
+  }
 }
 
 .expanded-collapse-btn:active,
@@ -476,9 +492,11 @@
   transition: all 0.15s ease;
 }
 
-.expanded-heart-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--mp-text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .expanded-heart-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--mp-text-primary);
+  }
 }
 
 .expanded-heart-btn:active {
@@ -489,8 +507,10 @@
   color: #ef4444;
 }
 
-.expanded-heart-btn.active:hover {
-  background: rgba(239, 68, 68, 0.15);
+@media (hover: hover) and (pointer: fine) {
+  .expanded-heart-btn.active:hover {
+    background: rgba(239, 68, 68, 0.15);
+  }
 }
 
 /* Share Button in Expanded Header */
@@ -508,9 +528,11 @@
   transition: all 0.15s ease;
 }
 
-.expanded-share-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--mp-accent);
+@media (hover: hover) and (pointer: fine) {
+  .expanded-share-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--mp-accent);
+  }
 }
 
 .expanded-share-btn:active {
@@ -580,8 +602,10 @@
   transition: opacity 0.5s ease;
 }
 
-.expanded-summary-card:hover .expanded-summary-glow {
-  opacity: 0.35;
+@media (hover: hover) and (pointer: fine) {
+  .expanded-summary-card:hover .expanded-summary-glow {
+    opacity: 0.35;
+  }
 }
 
 .expanded-summary-inner {
@@ -782,12 +806,14 @@
 }
 
 /* Hover state - show clickable */
-.transcript-sentence:hover:not(.current) {
-  color: rgba(255, 255, 255, 0.8);
-  background: rgba(255, 255, 255, 0.08);
-  padding: 2px 6px;
-  margin: -2px -6px;
-  border-radius: 6px;
+@media (hover: hover) and (pointer: fine) {
+  .transcript-sentence:hover:not(.current) {
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.08);
+    padding: 2px 6px;
+    margin: -2px -6px;
+    border-radius: 6px;
+  }
 }
 
 /* Loading skeleton */
@@ -924,7 +950,12 @@
   transition: transform 0.15s ease;
 }
 
-.expanded-progress:hover .expanded-progress-thumb,
+@media (hover: hover) and (pointer: fine) {
+  .expanded-progress:hover .expanded-progress-thumb {
+    transform: translateX(-50%) scale(1.2);
+  }
+}
+
 .expanded-progress:active .expanded-progress-thumb {
   transform: translateX(-50%) scale(1.2);
 }
@@ -964,8 +995,10 @@
   transition: all 0.15s ease;
 }
 
-.expanded-control-secondary:hover {
-  color: var(--mp-accent);
+@media (hover: hover) and (pointer: fine) {
+  .expanded-control-secondary:hover {
+    color: var(--mp-accent);
+  }
 }
 
 .expanded-control-secondary:active {
@@ -987,10 +1020,12 @@
   transition: all 0.2s ease;
 }
 
-.expanded-control-play:hover {
-  background: var(--mp-accent-hover);
-  box-shadow: 0 12px 32px var(--mp-accent-glow);
-  transform: scale(1.05);
+@media (hover: hover) and (pointer: fine) {
+  .expanded-control-play:hover {
+    background: var(--mp-accent-hover);
+    box-shadow: 0 12px 32px var(--mp-accent-glow);
+    transform: scale(1.05);
+  }
 }
 
 .expanded-control-play:active {
@@ -1028,9 +1063,11 @@
   transition: all 0.15s ease;
 }
 
-.expanded-speed-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--mp-text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .expanded-speed-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--mp-text-primary);
+  }
 }
 
 .expanded-speed-btn:active {
@@ -1052,9 +1089,11 @@
   transition: all 0.15s ease;
 }
 
-.expanded-download-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--mp-accent);
+@media (hover: hover) and (pointer: fine) {
+  .expanded-download-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--mp-accent);
+  }
 }
 
 .expanded-download-btn:active {
@@ -1071,9 +1110,11 @@
   background: var(--mp-accent-dim);
 }
 
-.expanded-download-btn.downloaded:hover {
-  background: rgba(239, 68, 68, 0.15);
-  color: #ef4444;
+@media (hover: hover) and (pointer: fine) {
+  .expanded-download-btn.downloaded:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+  }
 }
 
 .download-progress-text {

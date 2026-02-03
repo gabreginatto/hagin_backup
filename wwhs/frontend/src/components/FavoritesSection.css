@@ -107,9 +107,11 @@
   transition: all 0.15s ease;
 }
 
-.search-clear:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: var(--fav-text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .search-clear:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--fav-text-primary);
+  }
 }
 
 /* ==========================================================================
@@ -124,6 +126,7 @@
   margin-bottom: 24px;
   -ms-overflow-style: none;
   scrollbar-width: none;
+  touch-action: pan-x;
 }
 
 .favorites-filters::-webkit-scrollbar {
@@ -147,9 +150,11 @@
   white-space: nowrap;
 }
 
-.filter-pill:hover {
-  background: #1f1f23;
-  border-color: rgba(255, 255, 255, 0.15);
+@media (hover: hover) and (pointer: fine) {
+  .filter-pill:hover {
+    background: #1f1f23;
+    border-color: rgba(255, 255, 255, 0.15);
+  }
 }
 
 .filter-pill:active {
@@ -294,9 +299,11 @@
   box-shadow: none;
 }
 
-.favorite-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+@media (hover: hover) and (pointer: fine) {
+  .favorite-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
 }
 
 .favorite-card.expanded {
@@ -322,7 +329,13 @@
   background: var(--fav-accent-teal-dim);
 }
 
-.audio-card:hover .audio-glow,
+@media (hover: hover) and (pointer: fine) {
+  .audio-card:hover .audio-glow {
+    opacity: 1;
+    background: rgba(14, 165, 233, 0.15);
+  }
+}
+
 .audio-card.expanded .audio-glow {
   opacity: 1;
   background: rgba(14, 165, 233, 0.15);
@@ -336,7 +349,13 @@
   background: var(--fav-accent-purple-dim);
 }
 
-.deepdive-card:hover .deepdive-glow,
+@media (hover: hover) and (pointer: fine) {
+  .deepdive-card:hover .deepdive-glow {
+    opacity: 1;
+    background: rgba(168, 85, 247, 0.15);
+  }
+}
+
 .deepdive-card.expanded .deepdive-glow {
   opacity: 1;
   background: rgba(168, 85, 247, 0.15);
@@ -348,7 +367,13 @@
   background: var(--fav-accent-emerald-dim);
 }
 
-.sermon-card:hover .sermon-glow,
+@media (hover: hover) and (pointer: fine) {
+  .sermon-card:hover .sermon-glow {
+    opacity: 1;
+    background: rgba(16, 185, 129, 0.15);
+  }
+}
+
 .sermon-card.expanded .sermon-glow {
   opacity: 1;
   background: rgba(16, 185, 129, 0.15);
@@ -362,7 +387,13 @@
   background: rgba(99, 102, 241, 0.1);
 }
 
-.flash-course-card:hover .flash-course-glow,
+@media (hover: hover) and (pointer: fine) {
+  .flash-course-card:hover .flash-course-glow {
+    opacity: 1;
+    background: rgba(99, 102, 241, 0.2);
+  }
+}
+
 .flash-course-card.expanded .flash-course-glow {
   opacity: 1;
   background: rgba(99, 102, 241, 0.2);
@@ -372,7 +403,12 @@
   cursor: pointer;
 }
 
-.flash-course-card:hover .expand-chevron,
+@media (hover: hover) and (pointer: fine) {
+  .flash-course-card:hover .expand-chevron {
+    color: #818cf8;
+  }
+}
+
 .flash-course-card.expanded .expand-chevron {
   color: #818cf8;
 }
@@ -428,9 +464,11 @@
   box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
 }
 
-.start-learning-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(99, 102, 241, 0.4);
+@media (hover: hover) and (pointer: fine) {
+  .start-learning-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(99, 102, 241, 0.4);
+  }
 }
 
 .start-learning-btn:active {
@@ -531,9 +569,11 @@
   color: #ef4444;
 }
 
-.favorite-heart:hover {
-  background: rgba(239, 68, 68, 0.1);
-  transform: scale(1.1);
+@media (hover: hover) and (pointer: fine) {
+  .favorite-heart:hover {
+    background: rgba(239, 68, 68, 0.1);
+    transform: scale(1.1);
+  }
 }
 
 /* Card Actions Container - scoped to favorite cards only */
@@ -562,10 +602,12 @@
   transition: all 0.2s ease;
 }
 
-.favorite-share:hover {
-  background: rgba(14, 165, 233, 0.1);
-  color: var(--fav-accent-teal);
-  transform: scale(1.1);
+@media (hover: hover) and (pointer: fine) {
+  .favorite-share:hover {
+    background: rgba(14, 165, 233, 0.1);
+    color: var(--fav-accent-teal);
+    transform: scale(1.1);
+  }
 }
 
 /* Downloaded indicator icon */
@@ -583,10 +625,12 @@
   transition: all 0.2s ease;
 }
 
-.favorite-downloaded:hover {
-  background: rgba(239, 68, 68, 0.15);
-  color: #ef4444;
-  transform: scale(1.1);
+@media (hover: hover) and (pointer: fine) {
+  .favorite-downloaded:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    transform: scale(1.1);
+  }
 }
 
 /* Share Toast */
@@ -708,17 +752,32 @@
   transform: rotate(180deg);
 }
 
-.audio-card:hover .expand-chevron,
+@media (hover: hover) and (pointer: fine) {
+  .audio-card:hover .expand-chevron {
+    color: var(--fav-accent-teal);
+  }
+}
+
 .audio-card.expanded .expand-chevron {
   color: var(--fav-accent-teal);
 }
 
-.deepdive-card:hover .expand-chevron,
+@media (hover: hover) and (pointer: fine) {
+  .deepdive-card:hover .expand-chevron {
+    color: var(--fav-accent-purple);
+  }
+}
+
 .deepdive-card.expanded .expand-chevron {
   color: var(--fav-accent-purple);
 }
 
-.sermon-card:hover .expand-chevron,
+@media (hover: hover) and (pointer: fine) {
+  .sermon-card:hover .expand-chevron {
+    color: var(--fav-accent-emerald);
+  }
+}
+
 .sermon-card.expanded .expand-chevron {
   color: var(--fav-accent-emerald);
 }
@@ -823,10 +882,12 @@
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.play-button-large:hover {
-  background: #0284c7;
-  transform: scale(1.08);
-  box-shadow: 0 6px 28px rgba(14, 165, 233, 0.45);
+@media (hover: hover) and (pointer: fine) {
+  .play-button-large:hover {
+    background: #0284c7;
+    transform: scale(1.08);
+    box-shadow: 0 6px 28px rgba(14, 165, 233, 0.45);
+  }
 }
 
 .play-button-large:active {
@@ -889,10 +950,12 @@
   transition: all 0.2s ease;
 }
 
-.remove-action:hover {
-  background: rgba(239, 68, 68, 0.1);
-  border-color: rgba(239, 68, 68, 0.3);
-  color: var(--fav-danger);
+@media (hover: hover) and (pointer: fine) {
+  .remove-action:hover {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: var(--fav-danger);
+  }
 }
 
 .remove-action:active {
@@ -953,10 +1016,12 @@
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.play-button-sermon:hover {
-  background: #059669;
-  transform: scale(1.08);
-  box-shadow: 0 6px 28px rgba(16, 185, 129, 0.45);
+@media (hover: hover) and (pointer: fine) {
+  .play-button-sermon:hover {
+    background: #059669;
+    transform: scale(1.08);
+    box-shadow: 0 6px 28px rgba(16, 185, 129, 0.45);
+  }
 }
 
 .play-button-sermon:active {
@@ -986,9 +1051,11 @@
   box-shadow: 0 4px 20px rgba(14, 165, 233, 0.35);
 }
 
-.play-button-sermon.audio-play:hover {
-  background: #0284c7;
-  box-shadow: 0 6px 28px rgba(14, 165, 233, 0.45);
+@media (hover: hover) and (pointer: fine) {
+  .play-button-sermon.audio-play:hover {
+    background: #0284c7;
+    box-shadow: 0 6px 28px rgba(14, 165, 233, 0.45);
+  }
 }
 
 /* ==========================================================================
@@ -1137,6 +1204,8 @@
   border-radius: 3px;
 }
 
-.favorites-section::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+@media (hover: hover) and (pointer: fine) {
+  .favorites-section::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
 }

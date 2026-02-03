@@ -7,6 +7,7 @@
   scrollbar-width: none;
   -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
 }
 
 .suggestion-chips::-webkit-scrollbar {
@@ -33,9 +34,11 @@
   align-items: center;
 }
 
-.suggestion-chip:hover {
-  background: var(--surface-tertiary);
-  border-color: rgba(255, 255, 255, 0.25);
+@media (hover: hover) and (pointer: fine) {
+  .suggestion-chip:hover {
+    background: var(--surface-tertiary);
+    border-color: rgba(255, 255, 255, 0.25);
+  }
 }
 
 .suggestion-chip:active {
@@ -50,9 +53,11 @@
   box-shadow: 0 2px 8px rgba(168, 85, 247, 0.3);
 }
 
-.suggestion-chip.expand:hover {
-  background: linear-gradient(135deg, #9333ea 0%, var(--accent) 100%);
-  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);
+@media (hover: hover) and (pointer: fine) {
+  .suggestion-chip.expand:hover {
+    background: linear-gradient(135deg, #9333ea 0%, var(--accent) 100%);
+    box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);
+  }
 }
 
 /* Flash Course chip - indigo gradient */
@@ -63,7 +68,9 @@
   box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
 }
 
-.suggestion-chip.flash-course:hover {
-  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+@media (hover: hover) and (pointer: fine) {
+  .suggestion-chip.flash-course:hover {
+    background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+  }
 }

@@ -1,17 +1,30 @@
-import { useState, useCallback, useEffect, useMemo } from 'react'
+import { useState, useCallback, useEffect, useMemo, lazy, Suspense } from 'react'
 import './App.css'
 import SearchInput from './components/SearchInput'
 import ResultList from './components/ResultList'
 import { SuggestionChips } from './components/SuggestionChips'
 import { AnswerText } from './components/AnswerText'
-import { FavoritesSection } from './components/FavoritesSection'
-import { LibrarySection } from './components/LibrarySection'
 import { PlaybackHistoryDrawer } from './components/PlaybackHistoryDrawer'
 import { GlobalAudioPlayer } from './components/GlobalAudioPlayer'
-import { UserProfile } from './components/UserProfile'
 import { HomePage } from './components/home/HomePage'
 import { ChatHistoryDrawer } from './components/ChatHistoryDrawer'
-import FlashCourse from './components/FlashCourse'
+
+// Lazy load heavy components for better mobile performance
+const FlashCourse = lazy(() => import('./components/FlashCourse'))
+const LibrarySection = lazy(() => import('./components/LibrarySection').then(m => ({ default: m.LibrarySection })))
+const FavoritesSection = lazy(() => import('./components/FavoritesSection').then(m => ({ default: m.FavoritesSection })))
+const UserProfile = lazy(() => import('./components/UserProfile').then(m => ({ default: m.UserProfile })))
+
+// Simple loading fallback for lazy components
+const LoadingFallback = () => (
+  <div className="lazy-loading-fallback">
+    <div className="typing-indicator">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+)
 import { useFavorites } from './hooks/useFavorites'
 import { useRecentQueries } from './hooks/useRecentQueries'
 import { useChatHistory } from './hooks/useChatHistory'
@@ -453,23 +466,29 @@ function AppContent() {
             </div>
           </div>
         ) : viewMode === 'profile' ? (
-          <UserProfile />
+          <Suspense fallback={<LoadingFallback />}>
+            <UserProfile />
+          </Suspense>
         ) : viewMode === 'library' ? (
           <div className="library-container">
-            <LibrarySection />
+            <Suspense fallback={<LoadingFallback />}>
+              <LibrarySection />
+            </Suspense>
             <div className="library-player-dock">
               <GlobalAudioPlayer theme="emerald" forceExpanded={forcePlayerExpanded} onExpandedChange={handlePlayerExpandedChange} />
             </div>
           </div>
         ) : viewMode === 'favorites' ? (
           <div className="favorites-container">
-            <FavoritesSection
-              favorites={favorites}
-              onRemove={removeFavorite}
-              onOpenFlashCourse={(courseQuery) => {
-                setFlashCourseQuery({ query: courseQuery, history: [] })
-              }}
-            />
+            <Suspense fallback={<LoadingFallback />}>
+              <FavoritesSection
+                favorites={favorites}
+                onRemove={removeFavorite}
+                onOpenFlashCourse={(courseQuery) => {
+                  setFlashCourseQuery({ query: courseQuery, history: [] })
+                }}
+              />
+            </Suspense>
             <div className="favorites-player-dock">
               <GlobalAudioPlayer forceExpanded={forcePlayerExpanded} onExpandedChange={handlePlayerExpandedChange} />
             </div>

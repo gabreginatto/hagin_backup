@@ -58,9 +58,11 @@
   color: var(--text-gray);
 }
 
-.home-nav-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text-white);
+@media (hover: hover) and (pointer: fine) {
+  .home-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-white);
+  }
 }
 
 .home-nav-btn:active {

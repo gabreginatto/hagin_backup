@@ -41,6 +41,11 @@ p,
   user-select: text;
 }
 
+/* Improve mobile touch responsiveness - eliminate 300ms tap delay */
+button, a, [role="button"], input, select, textarea {
+  touch-action: manipulation;
+}
+
 html,
 body {
   margin: 0;
@@ -70,33 +75,24 @@ body {
   display: none;
 }
 
-/* --- ANIMATIONS (Restored for Equalizer) --- */
+/* --- ANIMATIONS (GPU-accelerated with transform) --- */
 
 @keyframes equalizer {
-  0% {
-    height: 4px;
+  0%, 100% {
+    transform: scaleY(0.17);
   }
 
   50% {
-    height: 100%;
-  }
-
-  /* or 24px */
-  100% {
-    height: 4px;
+    transform: scaleY(1);
   }
 }
 
 @keyframes equalizerHigh {
-  0% {
-    height: 8px;
+  0%, 100% {
+    transform: scaleY(0.33);
   }
 
   50% {
-    height: 100%;
-  }
-
-  100% {
-    height: 8px;
+    transform: scaleY(1);
   }
 }

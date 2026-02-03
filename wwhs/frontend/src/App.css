@@ -74,9 +74,11 @@
   transition: all 0.15s ease;
 }
 
-.header-chip-clear:hover {
-  background: rgba(255, 59, 48, 0.2);
-  color: #ff3b30;
+@media (hover: hover) and (pointer: fine) {
+  .header-chip-clear:hover {
+    background: rgba(255, 59, 48, 0.2);
+    color: #ff3b30;
+  }
 }
 
 /* Chat Toggle Button - in filter row, styled like nav buttons */
@@ -94,9 +96,11 @@
   transition: color 0.2s, background 0.2s;
 }
 
-.chat-toggle-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text-white);
+@media (hover: hover) and (pointer: fine) {
+  .chat-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-white);
+  }
 }
 
 /* When chat is hidden, show accent color to indicate active state */
@@ -133,9 +137,11 @@
   transition: color 0.2s, background 0.2s;
 }
 
-.new-chat-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text-white);
+@media (hover: hover) and (pointer: fine) {
+  .new-chat-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-white);
+  }
 }
 
 .new-chat-btn:active {
@@ -157,9 +163,11 @@
   transition: color 0.2s, background 0.2s;
 }
 
-.home-nav-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text-white);
+@media (hover: hover) and (pointer: fine) {
+  .home-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-white);
+  }
 }
 
 /* Library Nav Button */
@@ -177,8 +185,10 @@
   transition: color 0.2s, background 0.2s;
 }
 
-.library-nav-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+@media (hover: hover) and (pointer: fine) {
+  .library-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
 }
 
 .library-nav-btn.active {
@@ -201,8 +211,10 @@
   transition: color 0.2s, background 0.2s;
 }
 
-.favorites-nav-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+@media (hover: hover) and (pointer: fine) {
+  .favorites-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
 }
 
 .favorites-nav-btn.active {
@@ -243,8 +255,10 @@
   overflow: hidden;
 }
 
-.profile-nav-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+@media (hover: hover) and (pointer: fine) {
+  .profile-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
 }
 
 .profile-nav-btn.active {
@@ -446,9 +460,11 @@
   transition: all 0.15s ease;
 }
 
-.filter-context-clear:hover {
-  background: rgba(255, 59, 48, 0.2);
-  color: #ff3b30;
+@media (hover: hover) and (pointer: fine) {
+  .filter-context-clear:hover {
+    background: rgba(255, 59, 48, 0.2);
+    color: #ff3b30;
+  }
 }
 
 /* Conversation Thread */
@@ -524,10 +540,12 @@
   transition: all 0.2s ease;
 }
 
-.save-answer-btn:hover {
-  background: rgba(129, 140, 248, 0.2);
-  border-color: rgba(129, 140, 248, 0.4);
-  color: #A5B4FC;
+@media (hover: hover) and (pointer: fine) {
+  .save-answer-btn:hover {
+    background: rgba(129, 140, 248, 0.2);
+    border-color: rgba(129, 140, 248, 0.4);
+    color: #A5B4FC;
+  }
 }
 
 .save-answer-btn:active {
@@ -540,10 +558,12 @@
   color: #F472B6;
 }
 
-.save-answer-btn.saved:hover {
-  background: rgba(244, 114, 182, 0.2);
-  border-color: rgba(244, 114, 182, 0.5);
-  color: #F9A8D4;
+@media (hover: hover) and (pointer: fine) {
+  .save-answer-btn.saved:hover {
+    background: rgba(244, 114, 182, 0.2);
+    border-color: rgba(244, 114, 182, 0.5);
+    color: #F9A8D4;
+  }
 }
 
 .save-answer-btn svg {
@@ -585,9 +605,11 @@
   transition: all 0.2s ease;
 }
 
-.sources-toggle:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text-white);
+@media (hover: hover) and (pointer: fine) {
+  .sources-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-white);
+  }
 }
 
 .sources-toggle svg {
@@ -704,9 +726,11 @@
   justify-content: center;
 }
 
-.deep-dive-favorite-btn:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: var(--text-white);
+@media (hover: hover) and (pointer: fine) {
+  .deep-dive-favorite-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text-white);
+  }
 }
 
 .deep-dive-favorite-btn.active {
@@ -714,8 +738,10 @@
   background: rgba(239, 68, 68, 0.15);
 }
 
-.deep-dive-favorite-btn.active:hover {
-  background: rgba(239, 68, 68, 0.25);
+@media (hover: hover) and (pointer: fine) {
+  .deep-dive-favorite-btn.active:hover {
+    background: rgba(239, 68, 68, 0.25);
+  }
 }
 
 .deep-dive-answer p {
@@ -911,4 +937,13 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Lazy loading fallback */
+.lazy-loading-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  width: 100%;
 }

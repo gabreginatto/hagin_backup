@@ -28,10 +28,12 @@
   transition: all 0.2s ease;
 }
 
-.feed-card:hover {
-  background: var(--surface-tertiary);
-  border-color: rgba(255, 255, 255, 0.1);
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .feed-card:hover {
+    background: var(--surface-tertiary);
+    border-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+  }
 }
 
 .feed-card:active {
@@ -135,9 +137,11 @@
   transition: all 0.15s ease;
 }
 
-.play-btn:hover {
-  transform: scale(1.08);
-  background: #2563eb;
+@media (hover: hover) and (pointer: fine) {
+  .play-btn:hover {
+    transform: scale(1.08);
+    background: #2563eb;
+  }
 }
 
 .play-btn:active {
@@ -172,32 +176,31 @@
 
 .playing-bar {
   width: 3px;
+  height: 14px; /* Full height of container */
   background: #fff;
   border-radius: 1.5px;
+  transform-origin: bottom;
   animation: equalizer 0.6s ease-in-out infinite;
 }
 
 .playing-bar:nth-child(1) {
   animation-delay: 0s;
-  height: 5px;
 }
 
 .playing-bar:nth-child(2) {
   animation-delay: 0.15s;
-  height: 10px;
 }
 
 .playing-bar:nth-child(3) {
   animation-delay: 0.3s;
-  height: 7px;
 }
 
 @keyframes equalizer {
   0%, 100% {
-    height: 4px;
+    transform: scaleY(0.29);
   }
   50% {
-    height: 12px;
+    transform: scaleY(0.86);
   }
 }
 
@@ -216,10 +219,12 @@
   transition: all 0.2s ease;
 }
 
-.load-more-btn:hover {
-  background: var(--surface-tertiary);
-  border-color: var(--accent);
-  color: var(--text-white);
+@media (hover: hover) and (pointer: fine) {
+  .load-more-btn:hover {
+    background: var(--surface-tertiary);
+    border-color: var(--accent);
+    color: var(--text-white);
+  }
 }
 
 .load-more-btn:active {
@@ -319,9 +324,11 @@
   transition: all 0.15s ease;
 }
 
-.popup-action-btn:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: var(--text-white);
+@media (hover: hover) and (pointer: fine) {
+  .popup-action-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text-white);
+  }
 }
 
 .popup-action-btn.favorite-active {
@@ -344,9 +351,11 @@
   transition: all 0.15s ease;
 }
 
-.popup-close:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: var(--text-white);
+@media (hover: hover) and (pointer: fine) {
+  .popup-close:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text-white);
+  }
 }
 
 .popup-meta {
@@ -422,9 +431,11 @@
   transition: all 0.15s ease;
 }
 
-.popup-play-btn:hover {
-  background: #2563eb;
-  transform: scale(1.02);
+@media (hover: hover) and (pointer: fine) {
+  .popup-play-btn:hover {
+    background: #2563eb;
+    transform: scale(1.02);
+  }
 }
 
 .popup-play-btn:active {
